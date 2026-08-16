@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "description": "Opciones base de StoryGen para correr 10 generaciones con AOIs, modelos y temperaturas variadas.",
+  "character_pool": [
+    "Juana",
+    "Horacio",
+    "Delmira",
+    "Eugenia",
+    "Alfonsina",
+    "Julio",
+    "Eduardo"
+  ],
+  "storygen_options": [
+    {
+      "id": "sg-01",
+      "title": "Test 01",
+      "plot": "En una sociedad futurista, tecnología y naturaleza conviven precariamente; y el futuro de la sociedad depende de cómo se equilibren ambos.",
+      "genre": "Fantasia",
+      "arc": "reparacion",
+      "mode": "3",
+      "interleaving_strategy": "sequential",
+      "characters": [
+        "Juana",
+        "Horacio",
+        "Delmira"
+      ],
+      "characters_attributes": [
+        {
+          "name": "Juana",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 2,
+            "carisma": 3
+          },
+          "description": "Ingeniera joven e independiente, segura de si misma y exitosa."
+        },
+        {
+          "name": "Horacio",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 2
+          },
+          "description": "Botánico joven, extrovertido y confiado."
+        },
+        {
+          "name": "Delmira",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 4
+          },
+          "description": "Mujer mayor, sabia y reflexiva, con una vida llena de experiencias."
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "temperature": 0.45,
+      "max_tokens": 2500,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "JOURNEY",
+        "CONFLICT",
+        "DONOR"
+      ]
+    },
+    {
+      "id": "sg-02",
+      "title": "Test 02",
+      "plot": "Existe un secreto enterrado en piedra vieja; y quienes lo buscan no saben lo que se interpondrá en su camino.",
+      "genre": "misterio",
+      "arc": "descubrimiento",
+      "mode": "3",
+      "interleaving_strategy": "round_robin",
+      "characters": [
+        "Eugenia",
+        "Julio",
+        "Eduardo"
+      ],
+      "characters_attributes": [
+        {
+          "name": "Eugenia",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 2,
+            "astucia": 3,
+            "maldad": 3,
+            "carisma": 4
+          },
+          "description": "Mujer joven y aventurera, carismatica y arrogante."
+        },
+        {
+          "name": "Julio",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          },
+          "description": "Investigador privado joven, afable pero introvertido. No sale de su zona de confort a menos que sea absolutamente necesario."
+        },
+        {
+          "name": "Eduardo",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 4
+          },
+          "description": "Profesor anciano de historia antigua, con vasto conocimiento y experiencia."
+        }
+      ],
+      "model": "gpt-4o",
+      "temperature": 0.6,
+      "max_tokens": 2500,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "JOURNEY",
+        "CONFLICT",
+        "TASK"
+      ]
+    },
+    {
+      "id": "sg-03",
+      "title": "Test 03",
+      "plot": "Dos familias, una herida difícil de cerrar, y alguien que ya no quiere seguir peleando.",
+      "genre": "drama",
+      "arc": "reconciliacion",
+      "mode": "3",
+      "interleaving_strategy": "parallel",
+      "characters": [
+        "Alfonsina",
+        "Horacio",
+        "Eugenia"
+      ],
+      "characters_attributes": [
+        {
+          "name": "Alfonsina",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 3,
+            "maldad": 1,
+            "carisma": 4
+          },
+          "description": "Mediadora sensible y firme, cansada de tanto pelear."
+        },
+        {
+          "name": "Horacio",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 4,
+            "astucia": 2,
+            "maldad": 1,
+            "carisma": 5
+          },
+          "description": "Muchacho joven, extrovertido y confiado."
+        },
+        {
+          "name": "Eugenia",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 2,
+            "astucia": 3,
+            "maldad": 3,
+            "carisma": 5
+          },
+          "description": "Mujer joven, carismatica y un tanto arrogante."
+        }
+      ],
+      "model": "gpt-3.5-turbo",
+      "temperature": 0.8,
+      "max_tokens": 2500,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "RIVALRY",
+        "CONFLICT",
+        "REPENTANCE"
+      ]
+    },
+    {
+      "id": "sg-04",
+      "title": "Test 04",
+      "plot": "Alguien desaparece. Quienes lo buscan tienen más en juego de lo que dicen.",
+      "genre": "thriller",
+      "arc": "rescate",
+      "mode": "3",
+      "interleaving_strategy": "random",
+      "characters": [
+        "Juana",
+        "Eduardo",
+        "Julio"
+      ],
+      "characters_attributes": [
+        {
+          "name": "Juana",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 5,
+            "astucia": 3,
+            "maldad": 1,
+            "carisma": 4
+          },
+          "description": "Policía joven, valiente y decidida."
+        },
+        {
+          "name": "Eduardo",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 2,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 1
+          },
+          "description": "Empresario exitoso, aunque no muy querido."
+        },
+        {
+          "name": "Julio",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          },
+          "description": "Investigador joven, afable pero introvertido. No sale de su zona de confort a menos que sea absolutamente necesario."
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "max_tokens": 2500,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "KIDNAPPING",
+        "PURSUIT"
+      ]
+    },
+    {
+      "id": "sg-05",
+      "title": "Test 05",
+      "plot": "Una profecía cambiará el destino de los involucrados. Todos harán lo posible para salir vencedores.",
+      "genre": "fantasía",
+      "arc": "vocacion",
+      "mode": "3",
+      "interleaving_strategy": "llm",
+      "characters": [
+        "Delmira",
+        "Alfonsina",
+        "Horacio"
+      ],
+      "characters_attributes": [
+        {
+          "name": "Delmira",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 3
+          },
+          "description": "Oráculo misterioso, guía de los protagonistas en su viaje."
+        },
+        {
+          "name": "Alfonsina",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 3,
+            "astucia": 4,
+            "maldad": 3,
+            "carisma": 5
+          },
+          "description": "Muchacha joven, con determinación a ser la vencedora."
+        },
+        {
+          "name": "Horacio",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          },
+          "description": "Erudito joven, interesado en descubrir la verdad de la profecía."
+        }
+      ],
+      "model": "gpt-4o",
+      "temperature": 0.55,
+      "max_tokens": 2500,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "CALL TO ACTION REWARD",
+        "JOURNEY",
+        "TASK"
+      ]
+    }
+  ]
+}

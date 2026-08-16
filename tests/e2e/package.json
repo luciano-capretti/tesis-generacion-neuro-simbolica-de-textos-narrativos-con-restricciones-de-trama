@@ -1,0 +1,21 @@
+{
+  "name": "tesis-e2e",
+  "version": "1.0.0",
+  "description": "End-to-end tests del backend tesis: flujos reales contra la app + verificación en DB/disco.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "test:one": "playwright test --grep"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "pg": "^8.13.1",
+    "typescript": "^5.7.2"
+  }
+}

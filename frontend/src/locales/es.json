@@ -1,0 +1,1610 @@
+{
+  "cmdk": {
+    "placeholder": "Buscar un cuento, ir a una página, cambiar tema…",
+    "empty": "Sin resultados.",
+    "nav": "Navegación",
+    "stories": "Mis cuentos",
+    "actions": "Acciones",
+    "themeLight": "Cambiar a tema claro",
+    "themeDark": "Cambiar a tema oscuro",
+    "go": {
+      "home": "Inicio",
+      "requerimiento": "Requerimiento",
+      "evaluadores": "Evaluadores",
+      "evaluacion": "Evaluación",
+      "mygen": "Generaciones",
+      "docs": "Documentación",
+      "admin": "Admin"
+    }
+  },
+  "common": {
+    "navAria": "Principal",
+    "loading": "Cargando…",
+    "skipToContent": "Ir al contenido",
+    "navMenuToggle": "Abrir o cerrar menú",
+    "navMenuClose": "Cerrar menú",
+    "generationProgressLead": "Puede tardar unos segundos; el modelo está generando el texto.",
+    "refineProgressLead": "Aplicando tu pedido al fragmento seleccionado.",
+    "generationProgressAria": "Progreso de generación",
+    "generationStalled": "Está tardando más de lo normal.",
+    "retry": "Reintentar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "errorGeneric": "Error",
+    "dataTable": {
+      "empty": "Sin datos para mostrar.",
+      "page": "Página {{current}} de {{total}}",
+      "prev": "Página anterior",
+      "next": "Página siguiente"
+    }
+  },
+  "footer": {
+    "name": "Taller de cuentos"
+  },
+  "bookToolbar": {
+    "page": "Página",
+    "ofTotal": "· de {{total}}",
+    "prevPage": "Página anterior",
+    "nextPage": "Página siguiente"
+  },
+  "book": {
+    "pageOf": "Página {{n}} de {{total}}",
+    "cover": {
+      "brand": "Taller · de · cuentos",
+      "storyBy": "un cuento de {{author}}"
+    },
+    "backCover": {
+      "colophon": "Colofón · de · cierre",
+      "rubric": "Rúbrica",
+      "reader": "Lector",
+      "judge": "Juez",
+      "stats": "{{pages}} pág · {{words}} palabras",
+      "notEvaluated": "Esta obra aún no ha sido evaluada."
+    }
+  },
+  "export": {
+    "trigger": "Exportar",
+    "menuAria": "Opciones de exportación",
+    "markdown": "Descargar Markdown",
+    "markdownHint": "Descarga el cuento en formato .md.",
+    "pdf": "Descargar PDF",
+    "pdfHint": "Guarda el cuento en formato PDF.",
+    "pdfError": "No pudimos generar el PDF. Intentá de nuevo en un momento."
+  },
+  "routeError": {
+    "eyebrow": "Taller de cuentos",
+    "notFoundTitle": "Esta página no existe",
+    "notFoundBody": "La dirección que intentaste abrir no tiene ningún cuento. Quizá la borraste o el enlace cambió.",
+    "staleTitle": "Hay una versión nueva del taller",
+    "staleBody": "Publicamos una actualización mientras navegabas. Recargá para traer el último build.",
+    "genericTitle": "Algo se desarmó",
+    "genericBody": "Se interrumpió la carga de esta página. Volvé al inicio o intentá recargar.",
+    "goHome": "Volver al inicio",
+    "reload": "Recargar"
+  },
+  "nav": {
+    "home": "Inicio",
+    "requirements": "Requerimiento",
+    "evaluators": "Evaluadores",
+    "evaluation": "Evaluación",
+    "docs": "Docs",
+    "login": "Entrar",
+    "register": "Registro",
+    "logout": "Salir",
+    "changePassword": "Cambiar contraseña",
+    "myStories": "Generaciones",
+    "admin": "Panel",
+    "userMenuAria": "Menú de cuenta"
+  },
+  "auth": {
+    "loginTitle": "Entrar",
+    "loginLead": "Ingresá con tu email y contraseña.",
+    "registerTitle": "Crear cuenta",
+    "registerLead": "Registrate con email y contraseña.",
+    "email": "Email",
+    "password": "Contraseña",
+    "passwordHelp": "Mínimo 8 caracteres",
+    "passwordConfirm": "Repetir contraseña",
+    "passwordConfirmHelp": "Debe coincidir exactamente con la anterior.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "errors": {
+      "emailRequired": "Indicá tu email.",
+      "emailInvalid": "Ese email no tiene un formato válido.",
+      "passwordTooShort": "La contraseña debe tener al menos 8 caracteres.",
+      "currentPasswordRequired": "Indicá tu contraseña actual.",
+      "newPasswordSameAsCurrent": "La nueva contraseña debe ser distinta de la actual."
+    },
+    "showPassword": "Mostrar",
+    "hidePassword": "Ocultar",
+    "displayNameOptional": "Nombre para mostrar (opcional)",
+    "loginCta": "Entrar",
+    "registerCta": "Registrarme",
+    "working": "Procesando…",
+    "switchToRegisterButton": "Crear cuenta",
+    "myGenerationsTitle": "Mis generaciones",
+    "registerSuccessHint": "Cuenta creada. Ingresá con tu email y contraseña arriba para continuar.",
+    "changePasswordTitle": "Cambiar contraseña",
+    "changePasswordLead": "Actualizá tu contraseña. Vas a tener que volver a ingresar con la nueva.",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "newPasswordHelp": "Mínimo 8 caracteres, distinta de la actual.",
+    "newPasswordConfirm": "Repetir nueva contraseña",
+    "changePasswordCta": "Actualizar contraseña",
+    "changePasswordSuccess": "Contraseña actualizada. Ingresá con tu nueva contraseña.",
+    "tabsAria": "Login o crear cuenta"
+  },
+  "welcome": {
+    "eyebrow": "Tesis · herramienta de evaluación",
+    "title": "Bienvenida al estudio",
+    "p1": "Esta aplicación forma parte de una tesis de investigación sobre generación y evaluación de relatos con modelos de lenguaje.",
+    "p2": "Si accedés desde la convocatoria, fuiste invitado/a como evaluador/a para participar del estudio usando esta plataforma.",
+    "specimen": {
+      "mode": "Modo 03",
+      "aoi": "aoi-directo",
+      "tokens": "gpt-4 · 842 tk",
+      "avg": "Promedio · 5 criterios"
+    }
+  },
+  "brand": {
+    "taller": "Taller",
+    "deCuentos": "de cuentos"
+  },
+  "theme": {
+    "switchToLight": "Cambiar a modo claro",
+    "switchToDark": "Cambiar a modo oscuro"
+  },
+  "home": {
+    "eyebrow": "Número 003 · sesión nueva",
+    "heroTitle": "Generá, leé y <1>evaluá</1> cuentos <2>en un solo lugar</2>.",
+    "heroLead": "Armá una historia desde cero o cargá un experimento prearmado del backend. Después, <1>puntuá</1> cada cuento contra la rúbrica y comparálos.",
+    "flowsAria": "Elegí un flujo",
+    "flows": {
+      "manualTitle": "Crear tu <1>propia</1> historia",
+      "manualDesc": "Trama libre, personajes, arco y AOIs definidos por vos. Ideal para redactar rápido.",
+      "guidedTitle": "Correr un <1>experimento</1>",
+      "guidedDesc": "Casos prearmados para comparar modos, estrategias y modelos."
+    },
+    "ctaStart": "Empezar",
+    "specimenAria": "Ejemplo de salida",
+    "preview": {
+      "badge": "Ejemplo de salida",
+      "category": "Modo 03 · aoi-directo · interleaving A",
+      "storyId": "gpt-5.5 · 842 tk",
+      "avgLabel": "Score · promedio simple",
+      "title": "El faro que <1>hablaba</1> al océano",
+      "excerpt": "En una aldea pequeña rodeada de montañas, un aprendiz de botánica llamado Teo descubrió que las flores del valle reaccionaban a la música. Al principio lo tomó por casualidad: el viento movía los pétalos, las abejas dibujaban rutas que él confundía con respuestas.",
+      "criteria": {
+        "sensicality": "Sentido",
+        "novelty": "Originalidad",
+        "pragmaticality": "Naturalidad",
+        "desarrollo_personajes": "Personajes",
+        "cierre_resolucion": "Cierre"
+      },
+      "notes": {
+        "n1": {
+          "quote": "las flores del valle reaccionaban a la música",
+          "body": "AOI 'naturaleza' bien dramatizado — acá se vuelve motor de la trama."
+        }
+      }
+    },
+    "pipelineLabel": "Cómo funciona",
+    "pipeline": {
+      "step1Num": "Paso 01",
+      "step1Strong": "Configurar",
+      "step1Title": "Elegís <1>modo</1>, modelo y parámetros",
+      "step1Body": "Modo de creación, modelo LLM, estrategia de interleaving y qué AOIs querés activos.",
+      "step2Num": "Paso 02",
+      "step2Strong": "Generar",
+      "step2Title": "El backend <1>arma</1> el cuento",
+      "step2Body": "Se construye trama, personajes, género y arco, y se envía al LLM con el schema.",
+      "step3Num": "Paso 03",
+      "step3Strong": "Evaluar",
+      "step3Title": "Puntuás <1>contra</1> la rúbrica",
+      "step3Body": "0 a 10 por criterio. El score final es el promedio simple y queda archivado."
+    },
+    "bitacora": {
+      "folio": "Tu taller",
+      "logbook": "Bitácora",
+      "title": "Lo que llevás escrito",
+      "kpiStories": "Cuentos",
+      "delta": "+{{n}} esta semana",
+      "kpiWords": "Palabras",
+      "kpiTopMode": "Modo más usado",
+      "storiesFoot": "Últimas {{n}} corridas",
+      "wordsPages": "≈ {{n}} páginas",
+      "wordsNouvelle": "{{pct}}% de una nouvelle",
+      "modeFoot": "{{runs}} corridas · {{modes}} modos"
+    },
+    "library": {
+      "folio": "Lo que escribís queda",
+      "title": "Cada cuento, una <1>edición</1> en tu biblioteca.",
+      "lede": "Generás, evaluás y se acumulan solos: cada corrida deja un lomo con su color según modo y género, numerado con tu serie REQ-XXX. Volvés a leer, anotás y re-puntuás cuando quieras.",
+      "linkLibrary": "Ver mi biblioteca",
+      "linkShelf": "Abrir la estantería",
+      "stack": [
+        "El faro que hablaba",
+        "La sombra del relojero",
+        "Cartas para una aldea",
+        "Tres inviernos"
+      ],
+      "shelf": [
+        "El faro",
+        "La sombra",
+        "Tres inviernos",
+        "Cartas",
+        "La memoria",
+        "El pacto",
+        "Raíz y canto"
+      ]
+    },
+    "flowChosen": "Flujo elegido"
+  },
+  "formAside": {
+    "orderInProgress": "Pedido en curso",
+    "sections": "Secciones",
+    "completion": "Completitud",
+    "legend": {
+      "complete": "Completa",
+      "current": "Actual",
+      "pending": "Pendiente"
+    }
+  },
+  "character": {
+    "placeholderName": "Nombre del personaje…",
+    "placeholderRole": "rol del personaje",
+    "reorderTitle": "Reordenar",
+    "protagonist": "Protagonista",
+    "markProtagonist": "Marcar protagonista",
+    "remove": "quitar",
+    "traits": {
+      "valentia": "valentía",
+      "carisma": "carisma",
+      "bondad": "bondad",
+      "astucia": "astucia",
+      "maldad": "maldad"
+    },
+    "statTitle": "stat dominante: {{n}}/5",
+    "traitBarLabel": "{{trait}} de {{who}}",
+    "genderLabel": "Género del personaje",
+    "gender": {
+      "m": "Masculino",
+      "f": "Femenino"
+    }
+  },
+  "eval": {
+    "titleFallback": "Cuento generado",
+    "runEyebrow": "Corrida",
+    "runFallback": "sin corrida",
+    "emptyEyebrow": "Mesa de lectura",
+    "emptyTitle": "La mesa está <1>vacía</1>",
+    "emptyBody": "Sin un cuento la rúbrica espera. Generá uno — desde el flujo de <1>requerimiento</1> o desde la pantalla de <1>evaluadores</1> — y el texto va a aparecer acá listo para puntuar por criterio.",
+    "emptySteps": {
+      "step1": "Definís la <1>trama</1>, modo y personajes.",
+      "step2": "El backend genera el cuento y vuelve acá.",
+      "step3": "Puntuás los <1>cinco criterios</1> y dejás notas al margen."
+    },
+    "linkRequirements": "Escribir un cuento",
+    "linkEvaluators": "Evaluar un modo",
+    "gridEyebrow": "Biblioteca evaluada",
+    "gridTitle": "Cuentos que <1>ya puntuaste</1>",
+    "gridCount_one": "{{count}} cuento",
+    "gridCount_other": "{{count}} cuentos",
+    "gridCta": "¿Querés seguir evaluando? Generá uno nuevo o abrí el flujo de evaluadores.",
+    "hoverEvaluation": "Evaluación",
+    "hoverAvg": "Promedio",
+    "hoverNotes": "Notas",
+    "hoverMoreNotes": "más",
+    "hoverNoNotes": "Sin notas al margen.",
+    "regenerate": "Regenerar",
+    "saveEval": "Guardar evaluación",
+    "saving": "Guardando…",
+    "savedOk": "Evaluación guardada.",
+    "saveError": "No se pudo guardar la evaluación.",
+    "metaTitle": "Datos de la corrida",
+    "rubricTitle": "Evaluá la historia",
+    "rubricCriteriaCount": "5 criterios · /10",
+    "scoreFinal": "Score final",
+    "notesTitle": "Subrayados del evaluador",
+    "notesPlaceholder": "Tu observación sobre este pasaje…",
+    "notesHint": "Seleccioná un pasaje para anotar",
+    "notesCount_one": "{{count}} marca",
+    "notesCount_other": "{{count}} marcas",
+    "notesStackAria": "Pila de subrayados del evaluador",
+    "notesRemove": "Borrar marca",
+    "notesColorAria": "Color del post-it",
+    "notesPin": "Mantener desplegadas",
+    "notesUnpin": "Volver a apilar",
+    "candidatesNote": "Esta respuesta incluye {{count}} candidatos evaluados en el backend. Mostrando el cuento principal seleccionado.",
+    "meta": {
+      "runId": "corrida",
+      "judgeModel": "modelo juez",
+      "modo": "modo",
+      "modelo": "modelo",
+      "aois": "aois",
+      "interleaving": "interleaving",
+      "arc": "arco",
+      "genre": "género",
+      "fecha": "fecha"
+    },
+    "criteria": {
+      "sensicality": "Sentido",
+      "novelty": "Originalidad",
+      "pragmaticality": "Naturalidad",
+      "desarrollo_personajes": "Desarrollo de personajes",
+      "cierre_resolucion": "Cierre / resolución"
+    }
+  },
+  "unsavedChanges": {
+    "title": "Salir sin guardar",
+    "description": "Tenés cambios sin guardar. ¿Salir igual?",
+    "leave": "Salir",
+    "keepEditing": "Seguir editando",
+    "titleNeverSaved": "¿Salir sin guardar?",
+    "bodyNeverSaved": "Tenés cambios que no guardaste. Si salís ahora, se perderán por completo.",
+    "titleSinceSave": "¿Descartar cambios?",
+    "bodySinceSave": "Tenés cambios sin guardar desde el último guardado. Si salís ahora, se perderán esas modificaciones.",
+    "titleLeave": "Cambios sin guardar",
+    "bodySaveOrDiscard": "Podés guardar antes de salir o descartar los cambios y continuar hacia donde ibas.",
+    "discard": "Descartar y salir",
+    "discardOnly": "Descartar",
+    "saveAndLeave": "Guardar",
+    "savingLeave": "Guardando…",
+    "pendingCount_one": "{{count}} guardado en cola:",
+    "pendingCount_other": "{{count}} guardados en cola:",
+    "pendingOffline": "estás sin conexión; se enviarán cuando vuelva la red.",
+    "pendingRetrying": "se están reintentando en segundo plano."
+  },
+  "myGen": {
+    "listEyebrow": "Historial",
+    "listRunColumn": "Corrida",
+    "listLead": "Elegí una generación para leerla, editarla, marcar fragmentos y guardar borrador. Desde ahí podés abrir la evaluación con rúbrica o volver a requerimiento para regenerar.",
+    "emptyEyebrow": "Biblioteca vacía",
+    "emptyList": "Tu estantería está vacía",
+    "emptyListBody": "Generá tu primer cuento y va a aparecer acá como un lomo en la estantería, listo para leer, editar y evaluar.",
+    "emptyCtaRequerimiento": "Generar un cuento",
+    "emptyCtaEvaluadores": "Evaluar un modo",
+    "densityAria": "Densidad de la lista",
+    "densityComfy": "Cómoda",
+    "densityCompact": "Compacta",
+    "viewAria": "Vista de la biblioteca",
+    "viewList": "Lista",
+    "viewShelf": "Estantería",
+    "paginationAria": "Paginación del historial",
+    "paginationPrev": "Anterior",
+    "paginationNext": "Siguiente",
+    "paginationStatus": "Página {{page}} de {{total}} · {{items}} generaciones",
+    "filterSearchLabel": "Buscar en tus generaciones",
+    "filterSearchPlaceholder": "Buscar por texto…",
+    "filterModeLabel": "Filtrar por modo",
+    "filterModeAll": "Todos los modos",
+    "filterRangeAria": "Filtrar por fecha",
+    "filterRangeAll": "Todos",
+    "filterRangeToday": "Hoy",
+    "filterRange7d": "7 días",
+    "filterRange30d": "30 días",
+    "filterMonthAria": "Filtrar por mes",
+    "filterMonthPlaceholder": "Mes",
+    "filterMonthClear": "Quitar filtro de mes",
+    "filterOrderAria": "Orden del listado",
+    "filterOrderDesc": "Recientes",
+    "filterOrderAsc": "Antiguos",
+    "emptyFilteredTitle": "Sin resultados",
+    "emptyFilteredBody": "Ninguna generación coincide con los filtros aplicados.",
+    "emptyFilteredCta": "Limpiar filtros",
+    "backToList": "Volver al historial",
+    "bookTitleLabel": "Título del libro",
+    "bookTitlePlaceholder": "Opcional — cómo querés titular este cuento",
+    "bookTitleInputAria": "Título del libro (no modifica el identificador de corrida)",
+    "runIdLabel": "Corrida",
+    "metaToggleAria": "Ver datos técnicos (modo, modelo, fecha…)",
+    "metaPanelTitle": "Datos técnicos de la generación",
+    "metaEmpty": "No hay más datos técnicos para mostrar.",
+    "detailErrorTitle": "No se pudo cargar la generación",
+    "detailErrorBody": "Puede que el enlace sea viejo o que no tengas permiso.",
+    "saveDraft": "Guardar",
+    "savedOk": "Cambios guardados.",
+    "savedOkNotes": "Notas generales guardadas.",
+    "savedOkMarksWithNote": "Subrayados con nota guardados.",
+    "savedOkMarksWithoutNote": "Subrayados guardados.",
+    "saveError": "No se pudo guardar. Probá de nuevo.",
+    "savedOffline": "Guardado local. Se enviará al servidor cuando vuelva la conexión.",
+    "noDocument": "Esta generación no tiene documento editable asociado (registro anterior). Solo podés regenerar si tenés el pedido.",
+    "markBubbleTitle": "Subrayar fragmento",
+    "markHint": "Seleccioná un fragmento del cuento: en el panel de la derecha podés regenerarlo con el modelo o guardarlo como subrayado. Cerrás la selección con Escape.",
+    "viewEdit": "Edición",
+    "viewPreview": "Vista",
+    "viewBook": "Libro",
+    "loadingBook": "cargando libro…",
+    "untitled": "Sin título",
+    "viewHistory": "Historial",
+    "storyViewToggleAria": "Modo edición o vista  del cuento",
+    "markNoteLabel": "Nota de este subrayado",
+    "markNotePlaceholder": "Por qué lo marcaste, qué revisar…",
+    "refineWithLlm": "Regenerar",
+    "refineDialogTitle": "Mejorar fragmento con el modelo",
+    "refineInstructions": "Instrucciones para el modelo",
+    "refineInstructionsPh": "Ej.: más pausado, menos adjetivos, que el diálogo suene más natural…",
+    "refineWorking": "Generando…",
+    "refineBubbleBack": "Volver",
+    "refineGenerate": "Generar propuesta",
+    "refinePreviewTitle": "Cambio propuesto",
+    "refinePreviewLead": "Mismo flujo de lectura que el cuento: el tramo viejo en rojo (sin tachar), la propuesta en verde editable; abajo a la derecha, aceptar o descartar.",
+    "refineFloatingReject": "Descartar",
+    "refineFloatingAccept": "Aceptar cambio",
+    "refineRetry": "Reintentar",
+    "refineProposalTitle": "Propuesta del modelo",
+    "refineDelta": "{{count}} palabras Δ",
+    "refineSummaryOut": "sale {{count}} palabras",
+    "refineSummaryIn": "entra {{count}} palabras",
+    "refineSummaryRest": "el resto del cuento no cambia",
+    "refineRemovedLabel": "Se elimina",
+    "refineNewLabel": "Texto nuevo",
+    "favorite": "Agregar a favoritos",
+    "unfavorite": "Eliminar de favoritos",
+    "filterFavorites": "Favoritos",
+    "filterFavoritesAria": "Filtrar por favoritos",
+    "refineBackToPrompt": "Volver al pedido",
+    "refineRangeError": "La selección ya no coincide con el texto. Cerrá este diálogo y volvé a elegir el fragmento.",
+    "dialogMarkNote": "Nota asociada (opcional)",
+    "dialogMarkNotePh": "Recordatorio o comentario sobre este tramo…",
+    "dialogCancel": "Cancelar",
+    "dialogSaveMark": "Agregar",
+    "evalBarAria": "Rúbrica de evaluación",
+    "storyEditorAria": "Texto del cuento",
+    "previewMarks": "Vista con subrayados",
+    "previewMarkNoteEyebrow": "Nota",
+    "sidebarEyebrow": "Anotaciones",
+    "sidebarTitle": "Notas y marcas",
+    "notesLabel": "Notas generales",
+    "notesPlaceholder": "Ideas, dudas, recordatorios para la evaluación…",
+    "marksList": "Subrayados del texto",
+    "marksEmpty": "Todavía no hay subrayados.",
+    "marksHint": "Seleccioná un pasaje para anotar",
+    "criteriaCount": "{{count}} criterios",
+    "panelTabsAria": "Panel de anotación",
+    "tabRegenerar": "Regenerar",
+    "tabNotas": "Notas",
+    "tabSubrayados": "Subrayados",
+    "regenerarEmptyHint": "Seleccioná un pasaje del cuento para regenerarlo con el modelo.",
+    "refineFragmentLabel": "Fragmento elegido",
+    "refineRemoveSelection": "Quitar selección",
+    "refineSaveAsMark": "Guardar como subrayado",
+    "refineKbdHint": "⌘⏎ generar · Esc cancelar",
+    "removeMark": "Quitar"
+  },
+  "revisions": {
+    "timeline": {
+      "aria": "Histórico de revisiones del documento",
+      "eyebrow": "Histórico",
+      "empty": "Todavía no hay revisiones guardadas. Cada vez que guardás se agrega un punto a la línea.",
+      "revLabel": "Rev {{n}}",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "author": {
+        "user": "Vos",
+        "llm": "LLM",
+        "system": "Sistema"
+      },
+      "field": {
+        "body": "Cuerpo",
+        "aux": "Notas/marcas",
+        "title": "Título"
+      }
+    },
+    "diff": {
+      "initialEyebrow": "Creación inicial",
+      "metaChanges": "Cambios fuera del cuerpo",
+      "titleLabel": "Título",
+      "marksLabel": "Marcas",
+      "bodyEyebrow": "Cambios en el cuerpo",
+      "noBodyChange": "Sin cambios en el cuerpo del cuento.",
+      "emptyBody": "Cuento sin cuerpo todavía.",
+      "pickOne": "Elegí una revisión del histórico para ver el diff.",
+      "minimapAria": "Mapa de cambios — click en una banda salta al pasaje"
+    }
+  },
+  "ev": {
+    "sessionEyebrow": "Vista evaluadores",
+    "headTitle": "Describí la <1>historia</1>",
+    "headSub": "Solo trama, personajes opcionales y género. Sin opciones técnicas: generás y leés el cuento.",
+    "orderStamp": "Pedido",
+    "loading": "Cargando…",
+    "configErrorTitle": "No se pudo conectar al backend",
+    "generateError": "No se pudo generar el cuento",
+    "validation": {
+      "plotMin": "La descripción de la trama debe tener al menos 5 caracteres.",
+      "genre": "Indicá un género."
+    },
+    "steps": {
+      "modo": "Modo",
+      "plot": "Trama",
+      "characters": "Personajes",
+      "genre": "Género",
+      "aois": "AOIs"
+    },
+    "sections": {
+      "modo": {
+        "name": "Modo de creación",
+        "hint": "Modo 3 · por ejes / Modo 4 · por atributos"
+      },
+      "plot": {
+        "name": "Descripción de la trama",
+        "hint": "Qué ocurre y dónde"
+      },
+      "genre": {
+        "name": "Género",
+        "hint": "Tono y registro"
+      }
+    },
+    "fields": {
+      "mode": "Modo de creación",
+      "plot": "Trama",
+      "plotChars": "{{count}} caracteres",
+      "plotPlaceholder": "Contá en pocas frases la situación inicial y el conflicto…",
+      "genre": "Género narrativo",
+      "genrePlaceholder": "p. ej. Fantasía urbana",
+      "preset": "Cargar preset",
+      "presetPlaceholder": "Elegí un preset…",
+      "presetHint": "Reemplaza trama, personajes y AOIs. Podés editar todo después.",
+      "presetPrev": "Anterior",
+      "presetNext": "Siguiente"
+    },
+    "footer": {
+      "generate": "Generar cuento",
+      "generating": "Generando…",
+      "backEdit": "Volver a editar"
+    },
+    "receipt": {
+      "view": "Ver pedido",
+      "summary": "completitud {{pct}}%"
+    },
+    "drawer": {
+      "title": "Vista del pedido",
+      "live": "en vivo",
+      "desc": "Resumen del pedido antes de generar: modo, género, trama, elenco y AOIs."
+    },
+    "preview": {
+      "mode": "modo",
+      "genre": "género",
+      "arc": "arco",
+      "plot": "Trama",
+      "chars": "Elenco",
+      "aois": "AOIs activos",
+      "noName": "Sin nombre",
+      "protagonist": "protagonista",
+      "secondary": "secundario",
+      "emDash": "—"
+    }
+  },
+  "req": {
+    "steps": {
+      "config": "Configuración",
+      "plot": "Trama",
+      "characters": "Personajes",
+      "forma": "Forma",
+      "aois": "AOIs"
+    },
+    "arcs": {
+      "viaje": "Viaje del héroe",
+      "viaje_del_heroe": "Viaje del héroe (variante experimento)",
+      "maduracion": "Maduración",
+      "busqueda": "Búsqueda",
+      "tragedia": "Tragedia clásica",
+      "espiral": "Espiral descendente",
+      "redencion": "Redención"
+    },
+    "sessionRestore": "Restaurar pedido",
+    "sessionGuided": "Experimento · sesión guiada",
+    "sessionManual": "Nuevo pedido · sesión manual",
+    "headTitle": "Armá el <1>pedido</1> del cuento",
+    "headSub": "Definí los parámetros. El panel lateral muestra el resumen mientras completás.",
+    "modeLabelFallback": "Modo {{id}}",
+    "modeNames": {
+      "0": "Modo 0 · Generación directa",
+      "1": "Modo 1 · Esquema narrativo asistido",
+      "2": "Modo 2 · Pipeline neuro-simbólico",
+      "3": "Modo 3 · Composición por ejes",
+      "4": "Modo 4 · Composición por atributos"
+    },
+    "modeCard": {
+      "eyebrow": "Modo {{n}}"
+    },
+    "modeDesc": {
+      "0": "Prompt directo al LLM: trama, género y arco narrativo. Los personajes son opcionales (si no cargás nombres, el modelo inventa todo a partir de la trama).",
+      "1": "Como el 0, pero el prompt incluye un Plot Schema (JSON) armado con AOIs y la strategy que elijas; guiá la estructura sin escribir el schema a mano. Personajes opcionales.",
+      "2": "Pipeline de dos llamadas al LLM: primero el modelo planifica un Plot Schema integrando los Plot Spans de los AOIs que elijas, y luego redacta el cuento a partir de ese esquema. Personajes opcionales.",
+      "3": "Elegís qué AOIs usar y la estrategia de interleaving; el Plot Schema se genera solo y el cuento sale de ahí. Personajes opcionales (si no hay lista, el backend usa placeholders).",
+      "4": "Igual que el 3 en AOIs e interleaving, pero cada personaje lleva atributos 1–5 (valentía, bondad, etc.) para asignar mejor los nombres del formulario a roles del schema. Requiere al menos un personaje con nombre."
+    },
+    "mode0Caption": "Solo se usa la trama que escribís abajo y el modelo que elijas. No se envían género, arco, personajes ni AOIs.",
+    "mode1Caption": "Se arma un Plot Schema con la estrategia y los AOIs que elijas (si no elegís ninguno, el backend propone ejes con un llamado al modelo). La trama, género y arco entran en la descripción del schema y en el prompt.",
+    "orderStamp": "Pedido",
+    "loading": "Cargando opciones del backend…",
+    "configErrorTitle": "No se pudo conectar al backend",
+    "configErrorLine": "Asegurate de tener FastAPI en {{host}} ({{cmd}} desde la raíz del proyecto tesis).",
+    "experimentFallback": "Experimento",
+    "nextExperiment": "Siguiente experimento",
+    "noExperiments": "No hay experimentos en el backend.",
+    "validation": {
+      "plotMin": "La trama debe tener al menos 5 caracteres.",
+      "aois34": "Elegí al menos un AOI para los modos 3 y 4.",
+      "mode4Chars": "Modo 4 requiere al menos un personaje con nombre.",
+      "genre": "Completá el género en la sección Forma."
+    },
+    "generateError": "Error al generar",
+    "sections": {
+      "config": {
+        "name": "Configuración",
+        "hint": "modo · modelo · estrategia",
+        "hintMode0": "modo · modelo",
+        "hintMode1": "modo · modelo · estrategia del Plot Schema"
+      },
+      "plot": {
+        "name": "Trama",
+        "hint": "premisa · mín. 5 car.",
+        "hintMode0": "todo el contexto del cuento va acá (mín. 5 caracteres)",
+        "hintMode1": "base del cuento; el schema la complementa con ejes (AOIs)"
+      },
+      "characters": {
+        "name": "Personajes",
+        "hintOptional": "Opcional en modos 0–3: nombre y rol si querés fijar el reparto; podés vaciar tarjetas o dejarlas como guía.",
+        "hintMode4": "Obligatorio: al menos un nombre. Ajustá los rasgos 1–5 para que el backend asigne roles del schema."
+      },
+      "forma": {
+        "name": "Forma",
+        "hint": "género · arco · extensión"
+      },
+      "aois": {
+        "name": "AOIs",
+        "hint": "nombres del registry",
+        "hintMode1": "Opcional: si no marcás ninguno, el backend elige ejes vía modelo (según trama, género y arco)."
+      }
+    },
+    "fields": {
+      "mode": "Modo de creación",
+      "model": "Modelo LLM",
+      "modelDefault": "(default)",
+      "judgeModel": "Modelo evaluador",
+      "judgeModelDefault": "(default)",
+      "genMethod": "Método de generación",
+      "genMethodPlaceholder": "Elegí uno…",
+      "strategyBase": "Estrategia base",
+      "temperature": "Temperatura",
+      "temperatureMin": "determinista",
+      "temperatureMax": "creativo",
+      "plotLabel": "Descripción de la trama",
+      "plotChars": "{{count}} caracteres",
+      "plotPlaceholder": "Describí la trama…",
+      "genre": "Género",
+      "genrePlaceholder": "Fantasía, policial, ciencia ficción…",
+      "arc": "Arco narrativo",
+      "aoisActive": "Ejes activos",
+      "aoisSelected": "{{count}} seleccionados",
+      "storyTitle": "Título del cuento",
+      "storyTitleHint": "opcional · nombre de archivo",
+      "storyTitlePlaceholder": "Ej. El faro y la marea",
+      "preset": "Cargar preset de interleaving",
+      "presetPlaceholder": "Elegí un preset…",
+      "presetHint": "Reemplaza trama y personajes con los del preset. Podés editar todo después.",
+      "presetPrev": "Preset anterior",
+      "presetNext": "Preset siguiente"
+    },
+    "addCharacter": "Agregar otro personaje",
+    "preview": {
+      "headLabel": "Vista del pedido",
+      "live": "en vivo",
+      "mode": "modo",
+      "model": "modelo",
+      "judgeModel": "evaluador",
+      "strategy": "estrategia",
+      "allStrategies": "todas (comparadas)",
+      "plot": "Trama",
+      "chars": "Elenco",
+      "aois": "AOIs activos",
+      "noName": "Sin nombre",
+      "protagonist": "protagonista",
+      "secondary": "secundario",
+      "confirmReview": "Confirmá abajo para enviar a revisión.",
+      "generating": "Generando cuento…",
+      "defaultModel": "(default)",
+      "emDash": "—"
+    },
+    "footer": {
+      "backEdit": "Volver a editar",
+      "confirmGenerate": "Confirmar y generar"
+    },
+    "receipt": {
+      "view": "Ver pedido",
+      "summary": "completitud {{pct}}%"
+    },
+    "drawer": {
+      "title": "Vista del pedido",
+      "live": "en vivo",
+      "desc": "Resumen del pedido del cuento antes de generar: modo, modelo, trama, elenco y AOIs."
+    }
+  },
+  "doc": {
+    "tocIndex": "En esta página",
+    "breadcrumbTaller": "Taller",
+    "breadcrumbDoc": "Documentación",
+    "headerTitle": "Documentación del <1>taller</1>.",
+    "headerLead": "Esta página reúne los conceptos que vas a ver repetidos en la app: modos de generación, criterios de evaluación, axis of interest y arcos narrativos. Pensada para leer de corrido la primera vez y consultar puntualmente después.",
+    "search": {
+      "placeholder": "Buscar en la documentación…",
+      "kbd": "⌘K"
+    },
+    "scope": {
+      "heading": "En este documento",
+      "sections": "secciones",
+      "terms": "términos",
+      "modes": "modos",
+      "flows": "flujos"
+    },
+    "toc": {
+      "glosario": "Glosario",
+      "modos": "Modos de generación",
+      "rubrica": "Rúbrica de evaluación",
+      "aois": "Axis of Interest",
+      "arcs": "Arcos narrativos",
+      "experimentos": "Experimentos"
+    },
+    "glossary": {
+      "eyebrow": "01 · Conceptos",
+      "title": "Glosario",
+      "lede": "Vocabulario mínimo para moverse por los dos flujos. Los términos aparecen con la misma forma en los formularios, en la evaluación y en las respuestas del backend.",
+      "items": [
+        {
+          "term": "Modo 1",
+          "strong": "Texto libre.",
+          "def": "Trama + personajes como prompt directo al LLM, sin schema. Máxima libertad narrativa, mínima estructura."
+        },
+        {
+          "term": "Modo 2",
+          "strong": "Gramática o AOI directo.",
+          "def": "Schema JSON que describe AOIs y valores. Respuesta estructurada."
+        },
+        {
+          "term": "Modo 3",
+          "strong": "Spans interleaved.",
+          "def": "Fragmentos de varios AOIs con estrategia de combinación configurable."
+        },
+        {
+          "term": "Modo 4",
+          "strong": "Personajes con atributos.",
+          "def": "Cada personaje con rasgos numéricos 1–5 (valentía, curiosidad, etc.)."
+        },
+        {
+          "term": "AOI",
+          "strong": "Axis of Interest.",
+          "def": "Eje temático (naturaleza, vínculo, pérdida…) valor 0–1."
+        },
+        {
+          "term": "Arco",
+          "strong": "Estructura narrativa.",
+          "def": "Plantilla: viaje del héroe, maduración, búsqueda, venganza, tragedia, redención."
+        },
+        {
+          "term": "Rúbrica",
+          "strong": "5 criterios, escala 1–10.",
+          "def": "Sentido, originalidad, naturalidad, desarrollo de personajes, cierre. Se promedian."
+        },
+        {
+          "term": "Experimento",
+          "strong": "Caso prearmado.",
+          "def": "Combinación trama + AOIs + arco + modo guardada en backend."
+        },
+        {
+          "term": "Corrida",
+          "strong": "Una ejecución.",
+          "def": "Llamada al LLM + cuento resultante + evaluación. Unidad comparable."
+        }
+      ]
+    },
+    "modes": {
+      "eyebrow": "02 · Flujos",
+      "title": "Modos de generación",
+      "lede": "Los cinco modos representan niveles crecientes de estructura simbólica que le pasamos al LLM. Del prompt directo al pipeline que planifica el esquema de trama antes de redactar.",
+      "items": [
+        {
+          "num": "Modo 0",
+          "title": "Generación directa.",
+          "body": [
+            "Prompt directo al LLM con la trama, el género y el arco narrativo. Los personajes son opcionales: si no cargás nombres, el modelo inventa todo a partir de la trama. Sirve como baseline sin estructura simbólica."
+          ],
+          "io": "Input: plot, genre, arc · Output: text/plain",
+          "meta": "Cuándo usarlo — Baseline, prototipado rápido, exploración de estilo."
+        },
+        {
+          "num": "Modo 1",
+          "title": "Esquema narrativo asistido.",
+          "body": [
+            "Como el modo 0, pero el prompt incluye un Plot Schema (JSON) armado automáticamente con los AOIs y la estrategia que elijas: guía la estructura sin escribir el schema a mano."
+          ],
+          "io": "Input: plot, aois[], strategy · Output: text/plain",
+          "meta": "Cuándo usarlo — Estructura guiada en una sola llamada al modelo."
+        },
+        {
+          "num": "Modo 2",
+          "title": "Pipeline neuro-simbólico.",
+          "body": [
+            "Dos llamadas al modelo: primero planifica un Plot Schema integrando los Plot Spans de los AOIs que elijas, luego redacta el cuento a partir de ese esquema."
+          ],
+          "io": "Input: plot, aois[], arc · Output: text/plain + metadata",
+          "meta": "Cuando querés separar la planificación de la trama de su redacción."
+        },
+        {
+          "num": "Modo 3",
+          "title": "Composición por ejes.",
+          "body": [
+            "Elegís los AOIs y la estrategia de interleaving (secuencial, alternada, ponderada); el Plot Schema se genera solo y el cuento sale de ahí. Soporta generación directa por AOIs o vía gramática."
+          ],
+          "io": "Params: aois[], strategy, generation_method",
+          "meta": "Cuentos con tensión entre múltiples ejes."
+        },
+        {
+          "num": "Modo 4",
+          "title": "Composición por atributos.",
+          "body": [
+            "Igual que el modo 3 en AOIs e interleaving, pero cada personaje lleva atributos 1–5 (valentía, bondad, astucia, maldad, carisma) que guían la asignación de nombres a roles del schema y se dramatizan en acciones y diálogo. Requiere al menos un personaje con nombre."
+          ],
+          "io": "Input extra: characters[].traits{}",
+          "meta": "Foco en personajes, consistencia interna."
+        }
+      ],
+      "calloutLabel": "Nota",
+      "calloutBody": "Los modos no son exclusivos: un mismo experimento puede comparar la misma trama ejecutada en modo 0 vs modo 4 para medir el impacto de la estructura en los scores."
+    },
+    "rubric": {
+      "eyebrow": "03 · Evaluación",
+      "title": "Rúbrica de criterios",
+      "lede": "Cinco criterios, escala entera de 1 a 10, se promedian para el score final. La misma rúbrica se aplica a la evaluación humana y a la del juez automático. El ejemplo muestra qué resta puntos en cada criterio.",
+      "penaltyLabel": "Resta:",
+      "items": [
+        {
+          "num": "01",
+          "name": "Sentido",
+          "desc": "¿El cuento se entiende por sí solo, sin contradicciones ni saltos lógicos?",
+          "lowAnchor": "sin sentido",
+          "highAnchor": "prosa cristalina",
+          "penalty": "contradicciones, saltos lógicos o personajes que cambian de nombre."
+        },
+        {
+          "num": "02",
+          "name": "Originalidad",
+          "desc": "¿Propone imágenes, ideas o giros frescos, evitando los clichés?",
+          "lowAnchor": "cliché",
+          "highAnchor": "sorprende",
+          "penalty": "giros previsibles, imágenes gastadas y finales telegrafiados."
+        },
+        {
+          "num": "03",
+          "name": "Naturalidad",
+          "desc": "¿Fluye natural? ¿Las partes encajan entre sí y con la trama?",
+          "lowAnchor": "robótico",
+          "highAnchor": "transiciones invisibles",
+          "penalty": "saltos de tono, transiciones forzadas y muletillas de IA."
+        },
+        {
+          "num": "04",
+          "name": "Desarrollo de personajes",
+          "desc": "¿Tienen profundidad, motivaciones claras y un arco propio?",
+          "lowAnchor": "planos",
+          "highAnchor": "arco completo",
+          "penalty": "figurantes sin motivación propia que solo empujan la trama."
+        },
+        {
+          "num": "05",
+          "name": "Cierre / resolución",
+          "desc": "¿El final cierra las tensiones planteadas y se siente satisfactorio?",
+          "lowAnchor": "se corta",
+          "highAnchor": "cierra con elegancia",
+          "penalty": "finales colgados, cortes abruptos o \"y todo fue un sueño\"."
+        }
+      ]
+    },
+    "aoiGroups": {
+      "eyebrow": "04 · Taxonomía",
+      "title": "Axis of Interest",
+      "lede": "Inventario actual de AOIs agrupados por familia. Se pueden combinar libremente; cada corrida declara qué subconjunto usar.",
+      "groups": [
+        {
+          "title": "Familia · vínculos",
+          "chips": [
+            [
+              "v01",
+              "Amistad"
+            ],
+            [
+              "v02",
+              "Familia"
+            ],
+            [
+              "v03",
+              "Pareja"
+            ],
+            [
+              "v04",
+              "Mentor–discípulo"
+            ],
+            [
+              "v05",
+              "Rivalidad"
+            ]
+          ]
+        },
+        {
+          "title": "Familia · mundo",
+          "chips": [
+            [
+              "m01",
+              "Naturaleza"
+            ],
+            [
+              "m02",
+              "Pueblo"
+            ],
+            [
+              "m03",
+              "Ciudad"
+            ],
+            [
+              "m04",
+              "Viaje"
+            ],
+            [
+              "m05",
+              "Frontera"
+            ]
+          ]
+        },
+        {
+          "title": "Familia · conflicto interno",
+          "chips": [
+            [
+              "i01",
+              "Duelo"
+            ],
+            [
+              "i02",
+              "Culpa"
+            ],
+            [
+              "i03",
+              "Curiosidad"
+            ],
+            [
+              "i04",
+              "Miedo"
+            ],
+            [
+              "i05",
+              "Vocación"
+            ]
+          ]
+        },
+        {
+          "title": "Familia · sociedad",
+          "chips": [
+            [
+              "s01",
+              "Justicia"
+            ],
+            [
+              "s02",
+              "Poder"
+            ],
+            [
+              "s03",
+              "Tradición"
+            ],
+            [
+              "s04",
+              "Cambio"
+            ],
+            [
+              "s05",
+              "Trabajo"
+            ]
+          ]
+        }
+      ]
+    },
+    "arcs": {
+      "eyebrow": "05 · Estructura",
+      "title": "Arcos narrativos",
+      "lede": "Plantillas de progresión disponibles. El arco elegido condiciona la distribución de tensión a lo largo del relato — la curva muestra esa forma.",
+      "axisStart": "inicio",
+      "axisEnd": "final",
+      "items": [
+        {
+          "term": "Viaje del héroe",
+          "def": "Llamado · prueba · retorno. Estructura clásica en tres actos; pico de tensión en el segundo."
+        },
+        {
+          "term": "Maduración",
+          "def": "Partida de un estado ingenuo hacia uno consciente. Progresión acumulativa sin un único clímax."
+        },
+        {
+          "term": "Búsqueda",
+          "def": "Objetivo concreto · obstáculos · resolución. Arco lineal con foco en el objeto deseado."
+        },
+        {
+          "term": "Venganza",
+          "def": "Agravio · planificación · ejecución. Suele cerrar con ambigüedad sobre el costo."
+        },
+        {
+          "term": "Tragedia",
+          "def": "Ascenso · caída. El protagonista pierde por una falla interna, no por un antagonista."
+        },
+        {
+          "term": "Redención",
+          "def": "Caída · reconocimiento · reparación. Contrapeso natural de la tragedia."
+        }
+      ]
+    },
+    "experiments": {
+      "eyebrow": "06 · Flujo guiado",
+      "title": "Experimentos prearmados",
+      "lede": "Un experimento es una configuración guardada en el backend que precarga los campos del formulario. Pensados para comparar sistemáticamente una misma trama en distintos modos, o distintas distribuciones de AOIs bajo el mismo modo.",
+      "calloutLabel": "Tip",
+      "calloutBody": "Desde la landing, el <1>Flujo guiado</1> carga un experimento y después sigue al formulario con los campos ya rellenados — podés editarlos antes de ejecutar."
+    }
+  },
+  "admin": {
+    "eyebrow": "Panel de control · observabilidad",
+    "titlePart1": "Taller",
+    "titlePart2": "administrado",
+    "lead": "Métricas en vivo del producto: usuarios, cuentos generados, evaluaciones humanas y del juez, y salud del pipeline async.",
+    "refresh": "Actualizar",
+    "live": "En vivo",
+    "toolbar": {
+      "clearSearch": "Limpiar búsqueda"
+    },
+    "backToList": "Volver a la tabla",
+    "userDetailEyebrow": "perfil",
+    "userDetailJoined": "alta",
+    "userDetailContribEyebrow": "Contribuciones · 12 meses",
+    "userDetailContribTitle": "Mapa de actividad",
+    "userDetailShelfEyebrow": "Biblioteca",
+    "userDetailShelfTitle": "Estantería",
+    "userDetailShelfCount": "{{n}} libros",
+    "userDetailNoBooks": "Este usuario todavía no generó cuentos.",
+    "nav": {
+      "pairs": "Pares evaluados",
+      "balance": "Balanceo"
+    },
+    "loadError": "Error cargando el panel",
+    "activityLoadError": "Error cargando actividad",
+    "usersLoadError": "Error cargando usuarios",
+    "roleChangeError": "Error cambiando el rol",
+    "selfRevokeError": "No podés revocar tu propio rol",
+    "roleGranted": "{{email}} fue autorizado como admin",
+    "roleRevoked": "{{email}} ya no es admin",
+    "range": {
+      "1d": "1d",
+      "2d": "2d",
+      "4d": "4d",
+      "7d": "7d",
+      "30d": "30d",
+      "90d": "90d",
+      "days1": "1 día",
+      "days2": "2 días",
+      "days4": "4 días",
+      "days7": "7 días",
+      "days30": "30 días",
+      "days90": "90 días"
+    },
+    "stats": {
+      "users": "Usuarios",
+      "generations": "Generaciones",
+      "evaluations": "Evaluaciones",
+      "activeJobs": "Jobs activos",
+      "usersHint": "activos 30d: {{active}}",
+      "generationsHint": "últimos 7d: {{last7d}}",
+      "evaluationsHint": "humanas {{human}} · juez {{judge}}",
+      "jobsHint": "queue: {{queued}} · run: {{running}}"
+    },
+    "series": {
+      "eyebrow": "Serie diaria",
+      "titlePart1": "Generaciones",
+      "titlePart2": "y",
+      "titlePart3": "evaluaciones",
+      "rangeLabel": "últimos {{days}} días · {{label}}",
+      "generations": "Generaciones",
+      "evaluations": "Evaluaciones"
+    },
+    "breakdown": {
+      "eyebrow": "Breakdown",
+      "bySource": "Por origen",
+      "byModel": "Por modelo",
+      "empty": "Sin datos todavía",
+      "count": "Cuentos"
+    },
+    "jobs": {
+      "eyebrow": "Pipeline asíncrono",
+      "title": "Salud de jobs",
+      "completed24h": "Completados 24h",
+      "queued": "En cola",
+      "running": "Corriendo",
+      "failed24h": "Fallados 24h"
+    },
+    "tabs": {
+      "activity": "Actividad reciente",
+      "users": "Usuarios",
+      "endpoints": "Errores",
+      "stories": "Cuentos",
+      "summary": "Resumen",
+      "experiment": "Experimento",
+      "collection": "Recolección",
+      "system": "Sistema",
+      "pairs": "Pares",
+      "balance": "Balanceo",
+      "loading": "cargando…",
+      "live": "actualizado en vivo"
+    },
+    "experiment": {
+      "empty": "Sin pares evaluados todavía.",
+      "modeLabel": "Modo {{mode}}",
+      "sampleN": "n={{n}}",
+      "ties": "Empates",
+      "winRate": {
+        "eyebrow": "Resultados · head-to-head",
+        "title": "Win-rate por tipo de par"
+      },
+      "dimensions": {
+        "eyebrow": "Promedios · rúbrica",
+        "title": "Dimensiones por grupo",
+        "groupBy": "Agrupar por"
+      },
+      "by": {
+        "mode": "Modo",
+        "method": "Método",
+        "strategy": "Estrategia",
+        "model": "Modelo"
+      }
+    },
+    "collection": {
+      "empty": "Sin datos de recolección todavía.",
+      "funnel": {
+        "eyebrow": "Embudo · pares",
+        "title": "Creados vs evaluados",
+        "byPairType": "Por tipo de par",
+        "created": "Creados",
+        "evaluated": "Evaluados",
+        "pending": "Pendientes",
+        "conversion": "Conversión",
+        "createdHint": "pares del flujo público",
+        "evaluatedHint": "respondidos por evaluadores",
+        "pendingHint": "esperando evaluador",
+        "conversionHint": "evaluados / creados"
+      },
+      "evaluators": {
+        "eyebrow": "Evaluadores",
+        "timesTitle": "Tiempo dedicado por segmento",
+        "unique": "Únicos",
+        "repeat": "Repetidores",
+        "total": "Evaluaciones",
+        "anonymous": "Sin huella",
+        "perEvaluatorHint": "por huella del navegador (aprox.)",
+        "configSegment": "Trama + personajes",
+        "readevalSegment": "Leer + puntuar",
+        "suspicious": "{{n}} evaluación(es) por debajo de {{secs}}s",
+        "noTiming": "Sin telemetría de tiempo todavía."
+      },
+      "surveys": {
+        "eyebrow": "Encuesta",
+        "title": "Comentarios",
+        "count": "{{n}} respuestas",
+        "liked": "Le gustó",
+        "disliked": "No le gustó",
+        "comments": "Comentarios",
+        "empty": "Sin comentarios todavía.",
+        "noComments": "Sin comentarios"
+      },
+      "buckets": {
+        "lt30": "< 30 s",
+        "b30_60": "30–60 s",
+        "b1_2m": "1–2 min",
+        "b2_5m": "2–5 min",
+        "gt5m": "> 5 min"
+      }
+    },
+    "system": {
+      "tokens": {
+        "eyebrow": "Tokens · uso",
+        "title": "Uso de tokens (30 días)",
+        "total": "Total",
+        "prompt": "Prompt",
+        "completion": "Completion",
+        "model": "Modelo",
+        "generations": "Generaciones",
+        "empty": "Sin tokens registrados todavía."
+      },
+      "failures": {
+        "eyebrow": "Fallos · finish_reason",
+        "title": "Cortes y refusals",
+        "summary": "{{rate}}% de fallos ({{failed}}/{{total}}) · {{unknown}} sin finish_reason",
+        "model": "Modelo",
+        "total": "Total",
+        "failed": "Fallos",
+        "unknown": "Desconocido",
+        "rate": "Tasa",
+        "empty": "Sin generaciones todavía."
+      },
+      "latency": {
+        "eyebrow": "Latencia · generación",
+        "title": "Latencia por modelo",
+        "note": "Latencia del modelo escribiendo el cuento (no incluye el tiempo del evaluador).",
+        "model": "Modelo",
+        "empty": "Sin datos de latencia todavía."
+      }
+    },
+    "storiesLoadError": "No se pudieron cargar los cuentos",
+    "stories": {
+      "eyebrow": "Cuentos generados",
+      "totalLabel": "{{n}} totales",
+      "empty": "Aún no hay cuentos generados",
+      "headStory": "Cuento",
+      "headUser": "Usuario",
+      "publicUser": "(público)",
+      "headMode": "Modo",
+      "headGenModel": "Modelo creador",
+      "headJudgeModel": "Modelo juez",
+      "headJudgeScores": "Scores juez",
+      "headHumanScores": "Scores humanos",
+      "judgeAvg": "avg",
+      "humanAvg": "avg",
+      "noJudge": "sin evaluación",
+      "noHuman": "sin rúbrica",
+      "filterGen": "Modelo creador",
+      "filterJudge": "Modelo juez",
+      "filterMode": "Modo",
+      "searchPlaceholder": "Buscar cuento…"
+    },
+    "filters": {
+      "activityPlaceholder": "Buscar por email o path…",
+      "activityAria": "Buscar actividad",
+      "usersPlaceholder": "Buscar por email o nombre…",
+      "usersAria": "Buscar usuarios",
+      "all": "Todos",
+      "status": "Status",
+      "admins": "Admins",
+      "usersOnly": "Usuarios",
+      "clear": "Limpiar"
+    },
+    "activity": {
+      "eyebrow": "Últimas 24 horas",
+      "title": "Actividad de API",
+      "headTimestamp": "Timestamp",
+      "openGeneration": "Abrir generación",
+      "headUser": "Usuario",
+      "headMethod": "Método",
+      "headPath": "Path",
+      "headStatus": "Status",
+      "headDuration": "Duración",
+      "empty": "Sin resultados para los filtros seleccionados"
+    },
+    "users": {
+      "headEmail": "Email",
+      "headName": "Nombre",
+      "headGens": "Cuentos",
+      "headEvals": "Evals",
+      "headJoined": "Se unió",
+      "headRole": "Rol",
+      "headActions": "Acciones",
+      "roleAdmin": "admin",
+      "roleUser": "user",
+      "authorize": "Autorizar",
+      "revoke": "Revocar",
+      "cannotRevokeSelf": "No podés revocar tu propio rol",
+      "viewActivity": "Actividad",
+      "viewActivityTitle": "Ver actividad de este usuario",
+      "openDrilldown": "Ver detalle de {{email}}",
+      "empty": "Sin resultados para los filtros seleccionados"
+    },
+    "pagination": {
+      "empty": "0 resultados",
+      "range": "{{from}}–{{to}} de {{total}}",
+      "prev": "Página anterior",
+      "next": "Página siguiente"
+    },
+    "topEndpoints": {
+      "eyebrow": "Últimas 24 horas",
+      "title": "Top endpoints",
+      "empty": "Sin requests en las últimas 24 horas",
+      "headPath": "Path",
+      "headCount": "Count",
+      "headAvg": "Avg",
+      "headErrors": "Errors"
+    },
+    "pairs": {
+      "title": "Pares de evaluación pública",
+      "eyebrow": "Evaluación pública",
+      "panelTitle": "Pares generados",
+      "backToAdmin": "← Admin",
+      "loading": "Cargando…",
+      "count": "{{n}} pares generados desde el flujo público",
+      "loadError": "No se pudieron cargar los pares",
+      "empty": "Todavía no hay pares.",
+      "colPairType": "Tipo",
+      "colPreset": "Preset",
+      "colAMode": "A (modo)",
+      "colBMode": "B (modo)",
+      "colJudgeA": "LaaJ A",
+      "colJudgeB": "LaaJ B",
+      "colHumanA": "Humano A",
+      "colHumanB": "Humano B",
+      "colCreatedAt": "Generado",
+      "colDetail": "Detalle",
+      "colView": "Ver"
+    },
+    "balance": {
+      "title": "Balanceo del evaluador",
+      "eyebrow": "Evaluador · Balanceo",
+      "titlePart1": "Ajuste del",
+      "titlePart2": "reparto",
+      "mustSum": "debe sumar 100%",
+      "backToAdmin": "← Admin",
+      "lead": "Ajustá hacia qué presets, tipos de consigna y modelo se inclina la asignación del evaluador público. Por defecto se reparte parejo solo; personalizá una dimensión para sesgarla hacia la distribución que quieras (debe sumar 100%).",
+      "loading": "Cargando…",
+      "loadError": "No se pudo cargar la configuración de balanceo",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saved": "Configuración de balanceo actualizada",
+      "saveError": "No se pudo guardar la configuración",
+      "customize": "Personalizar",
+      "autoTag": "Automático · equiprobable",
+      "summary": "{{n}} de {{total}} dimensiones personalizadas",
+      "tabCustom": "Personalizada",
+      "tabInvalid": "Revisar: no suma 100%",
+      "sum": "Σ {{n}}%",
+      "normalize": "Normalizar a 100%",
+      "normalizeHint": "Reescala los valores actuales manteniendo sus proporciones para que sumen 100%.",
+      "equalize": "Igualar",
+      "actual": "actual {{n}}%",
+      "targetFor": "Objetivo para {{option}}",
+      "invalidSums": "Cada dimensión personalizada debe sumar 100%.",
+      "tab": {
+        "presets": "Presets",
+        "pairTypes": "Consigna",
+        "models": "Modelo"
+      },
+      "dim": {
+        "presets": "Presets (trama)",
+        "pairTypes": "Tipo de consigna",
+        "models": "Modelo generador"
+      },
+      "desc": {
+        "presets": "Cuánto peso recibe cada preset del catálogo.",
+        "pairTypes": "Reparto entre 0v3 / 0v4 / 3v4.",
+        "models": "Reparto entre los modelos del pool (OpenAI / Gemini)."
+      }
+    },
+    "drilldown": {
+      "generations": "Cuentos",
+      "humanEvals": "Evals humanas",
+      "judgeEvals": "Evals juez",
+      "lastEvaluations": "Últimas evaluaciones humanas",
+      "recent": "Recientes",
+      "noEvaluations": "Sin evaluaciones todavía",
+      "lastActivity": "Actividad reciente",
+      "apiRecent": "API · 20 últimos",
+      "noActivity": "Sin actividad registrada"
+    },
+    "heatmap": {
+      "title": "Contribuciones · últimos 12 meses",
+      "totals": "{{total}} cuentos · pico {{peak}}",
+      "less": "Menos",
+      "more": "Más",
+      "story": "cuento",
+      "stories": "cuentos",
+      "empty": "Sin actividad de generación todavía."
+    }
+  },
+  "adminStoryDetail": {
+    "back": "Volver al panel",
+    "mode": "Modo",
+    "creator": "Creador",
+    "judge": "Juez",
+    "judgeSection": "Evaluación del juez",
+    "judgeAvg": "Promedio juez",
+    "judgeSummary": "Resumen general del juez",
+    "humanSection": "Evaluaciones humanas",
+    "storySection": "Cuento generado",
+    "whyScore": "Por qué este puntaje",
+    "missingForTen": "Qué le falta para llegar a 10",
+    "noRationale": "El juez no devolvió justificación para esta dimensión.",
+    "noJudge": "Sin evaluación del juez todavía.",
+    "noHuman": "Sin evaluaciones humanas todavía.",
+    "publicEvalTitle": "Evaluador público · par {{pairType}} · cuento {{side}}",
+    "noScores": "Sin scores guardados",
+    "emptyStory": "(sin texto)",
+    "loadError": "No se pudo cargar el detalle del cuento",
+    "comparisonSection": "Comparación de estrategias",
+    "comparisonHint": "El backend generó un cuento por cada estrategia de interleaving y el juez eligió al ganador. Cambiá la pestaña para ver el cuento y la justificación del juez para cada uno.",
+    "winnerBadge": "Ganador",
+    "candidateStrategy": "Estrategia",
+    "candidateNoStory": "(este candidato no devolvió texto)"
+  },
+  "adminPairDetail": {
+    "loading": "Cargando…",
+    "loadError": "Error cargando par",
+    "back": "Volver",
+    "backToList": "Lista",
+    "headerTitle": "Par {{pairType}}",
+    "modesHint": "A: modo {{aMode}} · B: modo {{bMode}}",
+    "storyHeader": "Cuento {{side}} · modo {{mode}} · {{model}}",
+    "temperature": "Temperatura",
+    "interleaving": "Interleaving",
+    "judgeLabel": "LaaJ",
+    "humanLabel": "Humano",
+    "noText": "(sin texto)",
+    "surveyHeading": "Encuesta del evaluador",
+    "survey": {
+      "liked": "Le gustó",
+      "disliked": "No le gustó",
+      "comments": "Comentarios"
+    },
+    "generated": "generado",
+    "userInput": {
+      "heading": "Input del usuario",
+      "title": "Trama y elenco",
+      "plot": "Trama",
+      "characters": "Personajes",
+      "noPlot": "(sin trama)",
+      "noCharacters": "(sin personajes)"
+    }
+  },
+  "evaluator": {
+    "brand": {
+      "taller": "Taller",
+      "deCuentos": "de cuentos"
+    },
+    "steps": {
+      "consigna": "Consigna",
+      "generando": "Generando",
+      "leer": "Leer + evaluar",
+      "encuesta": "Encuesta",
+      "gracias": "Gracias",
+      "despedida": "Despedida"
+    },
+    "topbar": {
+      "skip": "Saltar"
+    },
+    "landing": {
+      "eyebrow": "Bienvenido · evaluador invitado",
+      "eyebrowRight": "Antes de generar",
+      "title": "Tu lectura marca el rumbo.",
+      "lead1": "Como evaluador, vas a generar pares de cuentos desde el taller y puntuarlos en cinco criterios. Tu mirada nos sirve para calibrar la herramienta y va a ser clave para los análisis posteriores.",
+      "lead2": "Tu evaluación queda anónima.",
+      "h1": "Tu consigna",
+      "sublead": "Revisá la trama y los personajes antes de generar. Podés ajustar lo que veas si querés orientar la generación.",
+      "loadingPresets": "Cargando consignas…",
+      "presetLabel": "Consigna",
+      "presetPrev": "Consigna anterior",
+      "presetNext": "Consigna siguiente",
+      "presetCount": "{{i}} de {{n}}",
+      "tramaLabel": "Trama",
+      "tramaPlaceholder": "Editá la trama si querés.",
+      "charactersLabel": "Personajes",
+      "characterDescPlaceholder": "Describí en una frase a este personaje (opcional).",
+      "cta": "Generar los dos cuentos",
+      "ctaNote": "La generación tarda alrededor de un minuto",
+      "steps": {
+        "1": "Revisás la consigna",
+        "2": "Leés los dos cuentos",
+        "3": "Puntuás 5 criterios"
+      }
+    },
+    "generating": {
+      "eyebrow": "El taller trabaja",
+      "title": "Escribiendo tu par de cuentos…",
+      "sub": "Misma consigna, dos plumas distintas. No cierres la pestaña.",
+      "bookA": "Cuento A",
+      "bookB": "Cuento B",
+      "fases": {
+        "consigna": "Armando la consigna",
+        "cuentoA": "Escribiendo el cuento A",
+        "cuentoB": "Escribiendo el cuento B",
+        "lectura": "Preparando la lectura"
+      },
+      "percent": "{{n}} %"
+    },
+    "context": {
+      "eyebrow": "La consigna que elegiste",
+      "tramaUsed": "Trama",
+      "characters": "Personajes"
+    },
+    "story": {
+      "titleA": "Cuento A",
+      "titleB": "Cuento B",
+      "readMark": "Lo leí",
+      "readDone": "Leído",
+      "eyebrow": "Tu par · listo",
+      "sectionTitle": "Leé los dos cuentos",
+      "sectionSub": "Tomate tu tiempo. La rúbrica espera abajo.",
+      "tabsLabel": "Elegir cuento",
+      "shortA": "A",
+      "shortB": "B"
+    },
+    "refcon": {
+      "summary": "Recordá la consigna"
+    },
+    "rubric": {
+      "title": "Tu evaluación",
+      "subtitle": "Puntuá cada cuento en los cinco criterios.",
+      "criterion": "Criterio",
+      "labels": {
+        "sensicality": "Sentido",
+        "novelty": "Originalidad",
+        "pragmaticality": "Naturalidad",
+        "desarrollo_personajes": "Desarrollo de personajes",
+        "cierre_resolucion": "Cierre / Resolución"
+      },
+      "hints": {
+        "sensicality": "¿El cuento se entiende por sí solo, sin contradicciones ni saltos lógicos?",
+        "novelty": "¿Propone imágenes, ideas o giros frescos, evitando los clichés?",
+        "pragmaticality": "¿Fluye natural? ¿Las partes encajan entre sí y con la trama?",
+        "desarrollo_personajes": "¿Los personajes tienen profundidad, motivaciones claras y un arco propio?",
+        "cierre_resolucion": "¿El final cierra las tensiones planteadas y se siente satisfactorio?"
+      },
+      "missing": "Faltan {{n}} de 10 puntuaciones",
+      "ready": "Listo para enviar",
+      "submit": "Enviar evaluación",
+      "submitting": "Enviando…",
+      "confirmTitle": "¿Enviar la evaluación?",
+      "confirmLead": "Una vez enviada no podés cambiar las puntuaciones. La evaluación es anónima.",
+      "confirmBack": "Volver",
+      "confirmSend": "Sí, enviar",
+      "unrated": "Sin puntuar",
+      "scored": "Puntuado"
+    },
+    "sendbar": {
+      "sub": "Puntuá cada cuento en los cinco criterios",
+      "readySub": "Los diez folios están puntuados"
+    },
+    "toast": {
+      "thanks": "¡Gracias por tu evaluación!",
+      "alreadyEvaluated": "Este par ya fue evaluado. Generá uno nuevo.",
+      "errGen": "No se pudo generar el par. Probá de nuevo.",
+      "errSubmit": "No se pudo enviar la evaluación.",
+      "errPresets": "No se pudieron cargar las consignas.",
+      "surveyError": "No se pudo guardar la encuesta, pero tu evaluación quedó registrada."
+    },
+    "help": {
+      "fab": "Ver cómo funciona"
+    },
+    "thanks": {
+      "eyebrow": "Evaluación recibida",
+      "issueMark": "Evaluación Nº {{n}}",
+      "seal": "Evaluación archivada",
+      "title": "Gracias por leer.",
+      "titleDone": "Sesión completa. Gracias.",
+      "lead1": "Tu evaluación quedó guardada en el taller. Esa lectura nos sirve para calibrar la herramienta y alimentar los análisis que siguen.",
+      "lead2": "Lo enviado es anónimo y no podés modificarlo.",
+      "goalLabel": "Tu sesión · meta de {{n}} evaluaciones",
+      "progressEncourage": "Si podés sumar otra ronda, sería de gran ayuda. Quedan {{remaining}} para llegar a la meta.",
+      "progressLastOne": "Te queda solo una para llegar a la meta. Vale muchísimo.",
+      "progressDone": "Llegaste a la meta. Si querés seguir leyendo, te lo agradecemos doble.",
+      "ctaAgain": "Evaluar otro par",
+      "ctaAgainAfterGoal": "Evaluar uno más",
+      "ctaFinish": "Terminar por ahora",
+      "farewellEyebrow": "Hasta acá",
+      "farewellTitle": "Gracias por tu tiempo.",
+      "farewellLead": "Podés cerrar la pestaña con tranquilidad: todo lo que enviaste ya quedó archivado. Si te quedan ganas de una ronda más, te esperamos.",
+      "farewellAgain": "Volver al taller"
+    },
+    "survey": {
+      "eyebrow": "Último paso",
+      "title": "Una última cosa antes de terminar",
+      "lead": "Tres preguntas rápidas sobre tu experiencia. Nos ayudan a mejorar la herramienta.",
+      "progress": "{{n}} de {{total}} respondidas",
+      "placeholder": "Escribí lo que se te ocurra…",
+      "liked": "¿Qué te gustó?",
+      "disliked": "¿Qué no te gustó?",
+      "comments": "Comentarios",
+      "cta": "Enviar y terminar",
+      "skipFull": "Saltar la encuesta"
+    }
+  }
+}

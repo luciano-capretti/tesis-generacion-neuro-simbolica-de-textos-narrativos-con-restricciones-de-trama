@@ -1,0 +1,434 @@
+{
+  "note": "Baseline del guardrail anti-arbitrarios de Tailwind. NO editar a mano: regenerar con `node scripts/lint-tailwind-arbitrary.mjs --update` tras migrar una tanda. Cada entrada es un arbitrary value tolerado temporalmente; el objetivo es que esta lista llegue a 0.",
+  "count": 107,
+  "entries": [
+    {
+      "file": "src/components/AppToaster.tsx",
+      "token": "backdrop-blur-[2px]"
+    },
+    {
+      "file": "src/components/AppToaster.tsx",
+      "token": "bg-[oklch(0.96_0.04_150)]"
+    },
+    {
+      "file": "src/components/AppToaster.tsx",
+      "token": "bg-[oklch(0.99_0.01_25)]"
+    },
+    {
+      "file": "src/components/AppToaster.tsx",
+      "token": "border-[oklch(0.55_0.12_150/.35)]"
+    },
+    {
+      "file": "src/components/AppToaster.tsx",
+      "token": "border-[oklch(0.55_0.12_25/.22)]"
+    },
+    {
+      "file": "src/components/AppToaster.tsx",
+      "token": "text-[oklch(0.42_0.055_152)]"
+    },
+    {
+      "file": "src/components/CharacterBlock.tsx",
+      "token": "shadow-[0_2px_8px_oklch(0_0_0_/0.06),0_12px_32px_oklch(0.22_0.02_75_/0.12)]"
+    },
+    {
+      "file": "src/components/CharacterBlock.tsx",
+      "token": "tracking-[-2px]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "border-[var(--cover-bg)]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "h-[7px]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "rounded-[1px]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "shadow-[inset_-3px_-4px_6px_oklch(0_0_0_/_0.25),inset_2px_2px_3px_oklch(1_0_0_/_0.18),0_3px_8px_oklch(0_0_0_/_0.25)]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "shadow-[inset_0_0_0_1px_oklch(0_0_0_/_0.04)]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "shadow-[inset_0_0_0_1px_oklch(0_0_0_/_0.08)]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "shadow-[inset_0_1px_0_oklch(1_0_0_/_0.15)]"
+    },
+    {
+      "file": "src/components/evaluacion/EvaluatedCoversGrid.tsx",
+      "token": "w-[3px]"
+    },
+    {
+      "file": "src/components/evaluator/EvaluatorGenerating.tsx",
+      "token": "bg-[linear-gradient(170deg,oklch(0.52_0.12_42),oklch(0.43_0.11_38))]"
+    },
+    {
+      "file": "src/components/evaluator/EvaluatorGenerating.tsx",
+      "token": "left-[9px]"
+    },
+    {
+      "file": "src/components/evaluator/EvaluatorGenerating.tsx",
+      "token": "rounded-[4px_8px_8px_4px]"
+    },
+    {
+      "file": "src/components/evaluator/EvaluatorRubric.tsx",
+      "token": "mt-[7px]"
+    },
+    {
+      "file": "src/components/evaluator/EvaluatorTopbar.tsx",
+      "token": "h-[3px]"
+    },
+    {
+      "file": "src/components/evaluator/ScoreGauge.tsx",
+      "token": "border-[1.5px]"
+    },
+    {
+      "file": "src/components/evaluator/ScoreGauge.tsx",
+      "token": "gap-[3px]"
+    },
+    {
+      "file": "src/components/ExportMenu.tsx",
+      "token": "ring-[3px]"
+    },
+    {
+      "file": "src/components/FormAside.tsx",
+      "token": "border-[1.5px]"
+    },
+    {
+      "file": "src/components/FormAside.tsx",
+      "token": "shadow-[inset_0_0_0_3px_var(--color-accent)]"
+    },
+    {
+      "file": "src/components/FormAside.tsx",
+      "token": "text-[9px]"
+    },
+    {
+      "file": "src/components/home/HomeBitacora.tsx",
+      "token": "rounded-[1.5px]"
+    },
+    {
+      "file": "src/components/home/HomeBitacora.tsx",
+      "token": "text-[8px]"
+    },
+    {
+      "file": "src/components/home/HomeLibrary.tsx",
+      "token": "bg-[linear-gradient(180deg,oklch(0.40_0.05_55),oklch(0.30_0.04_50))]"
+    },
+    {
+      "file": "src/components/home/HomeLibrary.tsx",
+      "token": "bg-[radial-gradient(ellipse_at_70%_0%,oklch(0_0_0/0.12),transparent_70%)]"
+    },
+    {
+      "file": "src/components/home/HomeLibrary.tsx",
+      "token": "shadow-[0_6px_14px_-4px_oklch(0.2_0.02_60/0.4)]"
+    },
+    {
+      "file": "src/components/home/HomeLibrary.tsx",
+      "token": "shadow-[inset_-3px_0_0_oklch(0_0_0/0.14)]"
+    },
+    {
+      "file": "src/components/home/HomeLibrary.tsx",
+      "token": "shadow-[inset_0_-3px_0_oklch(0_0_0/0.18)]"
+    },
+    {
+      "file": "src/components/layout/Header.tsx",
+      "token": "shadow-[0_1px_0_var(--color-line)]"
+    },
+    {
+      "file": "src/components/library/BookSpine.tsx",
+      "token": "shadow-[inset_2px_0_0_oklch(1_0_0_/_0.08),inset_-2px_0_0_oklch(0_0_0_/_0.14),0_4px_10px_oklch(0_0_0_/_0.10)]"
+    },
+    {
+      "file": "src/components/library/BookSpine.tsx",
+      "token": "shadow-[inset_2px_0_0_oklch(1_0_0_/_0.16),inset_-2px_0_0_oklch(0_0_0_/_0.22),0_22px_40px_oklch(0_0_0_/_0.22),0_8px_16px_oklch(0_0_0_/_0.14)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "bg-[linear-gradient(180deg,oklch(0.95_0.085_95)_0%,oklch(0.92_0.100_92)_100%)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "bg-[oklch(0.22_0.03_55)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "bg-[oklch(0.32_0.04_55)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "bg-[oklch(0.90_0.015_85_/_0.75)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "bg-[oklch(0.92_0.08_92)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "border-[oklch(0.40_0.06_55_/_0.45)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "shadow-[0_14px_28px_oklch(0.22_0.02_75_/_0.22),0_4px_10px_oklch(0.2_0.02_75_/_0.14)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "shadow-[0_2px_4px_oklch(0_0_0_/_0.08)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "text-[oklch(0.22_0.03_55)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "text-[oklch(0.28_0.04_55)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "text-[oklch(0.30_0.03_55)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "text-[oklch(0.40_0.08_60)]"
+    },
+    {
+      "file": "src/components/library/LibraryEmpty.tsx",
+      "token": "text-[oklch(0.97_0.015_85)]"
+    },
+    {
+      "file": "src/components/library/Shelf.tsx",
+      "token": "shadow-[inset_0_2px_0_oklch(0.6_0.05_60_/_0.5),0_12px_22px_-8px_oklch(0.18_0.02_50_/_0.55),0_4px_8px_oklch(0.15_0.02_50_/_0.3)]"
+    },
+    {
+      "file": "src/components/library/ShelfSkeleton.tsx",
+      "token": "shadow-[inset_2px_0_0_oklch(1_0_0_/_0.08),inset_-2px_0_0_oklch(0_0_0_/_0.10)]"
+    },
+    {
+      "file": "src/components/misGeneraciones/HistoryTimeline.tsx",
+      "token": "bg-[var(--bg)]"
+    },
+    {
+      "file": "src/components/misGeneraciones/MyGenerationsToolbar.tsx",
+      "token": "ring-[3px]"
+    },
+    {
+      "file": "src/components/misGeneraciones/MyGenerationsToolbar.tsx",
+      "token": "ring-[oklch(0.58_0.12_40_/.18)]"
+    },
+    {
+      "file": "src/components/misGeneraciones/RevisionDiff.tsx",
+      "token": "underline-offset-[3px]"
+    },
+    {
+      "file": "src/components/misGeneraciones/StoryMarksPreview.tsx",
+      "token": "bg-[var(--mark-bg)]"
+    },
+    {
+      "file": "src/components/misGeneraciones/StoryMarksPreview.tsx",
+      "token": "shadow-[0_2px_8px_oklch(0_0_0_/0.06),0_18px_44px_oklch(0.22_0.02_75_/0.12)]"
+    },
+    {
+      "file": "src/components/misGeneraciones/StoryMarksPreview.tsx",
+      "token": "text-[color:inherit]"
+    },
+    {
+      "file": "src/components/MonthPicker.tsx",
+      "token": "ring-[3px]"
+    },
+    {
+      "file": "src/components/MonthPicker.tsx",
+      "token": "ring-[oklch(0.58_0.12_40_/.18)]"
+    },
+    {
+      "file": "src/components/NoteBox.tsx",
+      "token": "border-l-[3px]"
+    },
+    {
+      "file": "src/components/PreviewCard.tsx",
+      "token": "bg-[image:var(--note-bg)]"
+    },
+    {
+      "file": "src/components/PreviewCard.tsx",
+      "token": "leading-[0.82]"
+    },
+    {
+      "file": "src/components/PreviewCard.tsx",
+      "token": "rounded-[1px]"
+    },
+    {
+      "file": "src/components/PreviewCard.tsx",
+      "token": "shadow-[0_1px_3px_oklch(0_0_0/0.12)]"
+    },
+    {
+      "file": "src/components/PreviewCard.tsx",
+      "token": "shadow-[0_3px_8px_-3px_oklch(0_0_0/0.2)]"
+    },
+    {
+      "file": "src/components/primitives/Spinner.tsx",
+      "token": "border-[3px]"
+    },
+    {
+      "file": "src/components/story-book/BookBackCover.tsx",
+      "token": "border-[1.5px]"
+    },
+    {
+      "file": "src/components/story-book/BookBackCover.tsx",
+      "token": "shadow-[inset_0_1px_0_oklch(1_0_0_/_0.15)]"
+    },
+    {
+      "file": "src/components/story-book/BookCover.tsx",
+      "token": "shadow-[inset_0_1px_0_oklch(1_0_0_/_0.15)]"
+    },
+    {
+      "file": "src/components/story-book/BookLeaf.tsx",
+      "token": "bg-[linear-gradient(to_bottom,transparent,var(--color-leaf-lo))]"
+    },
+    {
+      "file": "src/components/story-book/BookLeaf.tsx",
+      "token": "leading-[1.78]"
+    },
+    {
+      "file": "src/components/story-book/BookLeaf.tsx",
+      "token": "text-[15.5px]"
+    },
+    {
+      "file": "src/components/story-book/HardcoverFrame.tsx",
+      "token": "shadow-[inset_0_0_0_1px_oklch(0_0_0_/_0.08)]"
+    },
+    {
+      "file": "src/components/TopProgressBar.tsx",
+      "token": "shadow-[0_0_8px_var(--accent)]"
+    },
+    {
+      "file": "src/hooks/useListDensity.ts",
+      "token": "[ListDensity, (next: ListDensity) => void, () => void]"
+    },
+    {
+      "file": "src/lib/exportStory.ts",
+      "token": "[\\w\\-:/ .]"
+    },
+    {
+      "file": "src/pages/Acceso.tsx",
+      "token": "rounded-[1px]"
+    },
+    {
+      "file": "src/pages/Acceso.tsx",
+      "token": "shadow-[0_18px_40px_oklch(0_0_0_/_0.22),0_4px_10px_oklch(0_0_0_/_0.14)]"
+    },
+    {
+      "file": "src/pages/admin/Dashboard/shared.ts",
+      "token": "-[0-9a-f]"
+    },
+    {
+      "file": "src/pages/admin/StoryDetail.tsx",
+      "token": "leading-[0.8]"
+    },
+    {
+      "file": "src/pages/Documentacion/index.tsx",
+      "token": "py-[11px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/Callout.tsx",
+      "token": "w-[3px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/ModesSection.tsx",
+      "token": "text-[var(--doc-mode-num)]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/Ornament.tsx",
+      "token": "h-[3px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/Ornament.tsx",
+      "token": "h-[5px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/Ornament.tsx",
+      "token": "w-[3px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/Ornament.tsx",
+      "token": "w-[5px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/ReadingProgress.tsx",
+      "token": "h-[3px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/RubricSection.tsx",
+      "token": "h-[13px]"
+    },
+    {
+      "file": "src/pages/Documentacion/parts/RubricSection.tsx",
+      "token": "rounded-[1px]"
+    },
+    {
+      "file": "src/pages/Evaluacion.tsx",
+      "token": "pt-[3px]"
+    },
+    {
+      "file": "src/pages/Evaluacion.tsx",
+      "token": "ring-[3px]"
+    },
+    {
+      "file": "src/pages/Evaluacion.tsx",
+      "token": "ring-[oklch(0.58_0.12_40_/.2)]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "bg-[color-mix(in_oklch,var(--accent)_4%,var(--bg))]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "bg-[color-mix(in_oklch,var(--accent)_8%,var(--bg))]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "border-[oklch(0.97_0.012_75/0.18)]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "inset-[2.5px]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "inset-[5px]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "text-[oklch(0.92_0.03_60)]"
+    },
+    {
+      "file": "src/pages/EvaluatorApp.tsx",
+      "token": "w-[3px]"
+    },
+    {
+      "file": "src/pages/Home.tsx",
+      "token": "[font-style:italic]"
+    },
+    {
+      "file": "src/pages/MisGeneraciones/Detail.tsx",
+      "token": "decoration-[3px]"
+    },
+    {
+      "file": "src/pages/MisGeneraciones/Detail.tsx",
+      "token": "decoration-[var(--diff-del-strike)]"
+    },
+    {
+      "file": "src/pages/MisGeneraciones/Detail.tsx",
+      "token": "ring-[3px]"
+    },
+    {
+      "file": "src/pages/MisGeneraciones/Detail.tsx",
+      "token": "ring-[oklch(0.58_0.12_40_/.2)]"
+    }
+  ]
+}

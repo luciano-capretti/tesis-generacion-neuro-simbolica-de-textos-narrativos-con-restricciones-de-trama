@@ -1,0 +1,17 @@
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.git
+.gitignore
+venv
+frontend/node_modules
+**/node_modules
+frontend/dist
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info

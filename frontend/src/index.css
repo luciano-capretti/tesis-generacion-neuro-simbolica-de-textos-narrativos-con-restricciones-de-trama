@@ -1,0 +1,2334 @@
+@import "tailwindcss";
+
+/* Animations utilities (animate-in, slide-in-from-*, fade-in-*,
+   zoom-in-*, etc.) — necesarias para que Sheet/Dialog/Popover/Sonner
+   abran sin quedarse en el frame inicial offscreen. En Tailwind v4
+   el plugin clasico tailwindcss-animate v1 NO tira las keyframes
+   correctamente (es v3-only); el reemplazo es tw-animate-css que
+   se importa como CSS directo (no via @plugin). */
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ────────────────────────────────────────────────────────────────────────── */
+/* GLOBAL STYLES · index.css */
+/* ────────────────────────────────────────────────────────────────────────── */
+
+/* ─── MOBILE GLOBALS ──────────────────────────────────────────────────────────
+   - overflow-x: clip corta cualquier scroll horizontal accidental
+     (un grid mal calculado, un texto con whitespace-nowrap, etc.) sin
+     crear un nuevo scroll context — `hidden` en html+body rompe el
+     scroll vertical en algunos browsers porque el viewport deja de
+     ser el scroller raiz.
+   - overscroll-behavior-y: none evita el "rebote" de Safari mobile
+     que muestra el background del browser al hacer pull-down.
+   - iOS Safari hace zoom in al focusear cualquier input/textarea/select
+     con font-size < 16px. Forzamos 16px en mobile (max-width:1023px)
+     en todos los campos para evitar el zoom intrusivo. En desktop
+     respetamos el font-size del DS. */
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+@media (max-width: 1023px) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* ─── DESIGN TOKENS ──────────────────────────────────────────────────────── */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Valores reconciliados con el handoff del rediseño v2 (fase 0):
+     paleta cálida más suave (ink sube de L0.14→0.23), acento terracota
+     recalibrado (hue 38→42), warning nuevo. */
+  --color-bg: oklch(0.975 0.008 75);
+  --color-bg-sunk: oklch(0.958 0.01 75);
+  --color-surface: oklch(0.992 0.004 75);
+  --color-surface-raised: oklch(1 0 0);
+  --color-ink: oklch(0.23 0.014 60);
+  --color-ink-soft: oklch(0.4 0.014 60);
+  --color-ink-mute: oklch(0.55 0.012 60);
+  --color-ink-faint: oklch(0.72 0.01 60);
+  --color-line: oklch(0.88 0.01 70);
+  --color-line-soft: oklch(0.93 0.008 70);
+  --color-line-strong: oklch(0.8 0.012 70);
+  --color-accent: oklch(0.55 0.15 42);
+  --color-accent-ink: oklch(0.46 0.15 42);
+  --color-accent-soft: oklch(0.93 0.045 45);
+  --color-accent-fog: oklch(0.965 0.02 50);
+  --color-accent-cool: oklch(0.52 0.13 165);
+  --color-accent-cool-ink: oklch(0.42 0.13 165);
+  --color-accent-cool-soft: oklch(0.93 0.04 165);
+  --color-accent-cool-fog: oklch(0.97 0.02 165);
+  --color-mark: oklch(0.92 0.085 92);
+  --color-danger: oklch(0.53 0.17 27);
+  --color-success: oklch(0.52 0.11 150);
+  --color-warning: oklch(0.7 0.13 75);
+
+  /* Paleta fija del aside editorial de /login y del specimen card. Es
+     intencional que NO se override en dark mode: el aside tiene fondo
+     terracota fijo y necesita texto "papel" en ambos themes. Centraliza
+     los oklch literales que antes vivían como arbitrary values en JSX. */
+  --color-acceso-paper: oklch(0.98 0.015 85);
+  --color-acceso-ink: oklch(0.14 0.015 75);
+  --color-acceso-ink-mute: oklch(0.46 0.015 75);
+  --color-acceso-accent: oklch(0.46 0.12 38);
+  --color-acceso-card-bg: oklch(0.98 0.012 85);
+  --color-acceso-card-header: oklch(0.96 0.015 85);
+  --color-acceso-rating-on: oklch(0.58 0.12 40);
+
+  /* Banner de "registro exitoso": verde fijo en ambos themes para que el
+     hint se distinga del alertClass terracota. */
+  --color-acceso-success-border: oklch(0.55 0.08 145 / 0.25);
+  --color-acceso-success-bg: oklch(0.97 0.02 145);
+
+  /* Paleta del libro (story-book + miniaturas de tapa). Mismo patrón que
+     `--color-acceso-*`: centraliza los oklch literales del aesthetic editorial
+     del libro (crema/papel, foil dorado, ink oscuro) que vivían como arbitrary
+     values en el JSX. Fija en ambos themes (las tapas tienen color propio).
+     Los amarillos de las tapas reusan `--color-mark`; el blanco/negro de los
+     overlays van por `text-white/N` · `bg-black/N`. */
+  --color-book-paper: oklch(0.98 0.015 85);
+  --color-book-foil: oklch(0.92 0.04 70);
+  --color-book-ink: oklch(0.15 0.02 70);
+
+  /* Papel de las HOJAS internas del libro (distinto de la TAPA de arriba).
+     El papel es papel: queda CLARO también en dark (cf. `.page` del prototipo
+     11-Libro). Por eso NO se overridean en el bloque dark — son constantes en
+     ambos themes. Genera bg/text-leaf-{hi,lo,ink,mute,accent}. */
+  --color-leaf-hi: oklch(0.985 0.008 85);
+  --color-leaf-lo: oklch(0.965 0.012 80);
+  --color-leaf-ink: oklch(0.25 0.015 60);
+  --color-leaf-mute: oklch(0.55 0.012 60);
+  --color-leaf-accent: oklch(0.46 0.15 42);
+
+  /* Colores del post-it del specimen (PreviewCard marginalia). El resto de la
+     paleta --note-* (gradiente de fondo, sombra, bordes) sigue en :root porque
+     no son colores planos / no necesitan utility. Override dark más abajo.
+     Genera text-note-fg · bg-note-tape · text-note-quote. */
+  --color-note-fg: oklch(0.26 0.04 60);
+  --color-note-tape: oklch(0.9 0.015 85 / 0.72);
+  --color-note-quote: oklch(0.32 0.04 50);
+
+  /* Card del score final de /evaluacion (ink en claro, invierte a surface-raised
+     + borde en dark) y anillo de foco warm. Promovidos de :root (--score-final-*
+     / --focus) a @theme para generar utilities bg/text/border-score-final-* y
+     ring-focus. Override dark más abajo. */
+  --color-score-final-bg: var(--color-ink);
+  --color-score-final-fg: var(--color-bg);
+  --color-score-final-border: transparent;
+  --color-focus: oklch(0.55 0.15 42 / 0.35);
+
+  /* Radii escalados para compat con el nuevo DS (editorial, menos
+     cuadrado). Se mantienen xs/sm/md/lg; se agrega xl. */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Piso a11y subido de 10.5→12px (fix INFORME §1.3 / handoff). */
+  --text-xxs: 12px;
+  --text-xxs--line-height: 1.4;
+
+  /* Escala decorativa de micro-tipografía SOLO para miniaturas aria-hidden
+     (lomos del estante, mini-tapas del grid del evaluador). Exenta del piso
+     a11y de 12px: son representaciones decorativas de libros, no contenido
+     legible. Genera text-micro / text-mini. NO usar en texto real. */
+  --text-micro: 8px;
+  --text-mini: 10px;
+
+  /* Tracking para labels/eyebrows en mayúsculas. La escala default de
+     Tailwind llega hasta tracking-widest (0.1em); estos tokens cubren el
+     patrón uppercase del DS (genera tracking-caps / tracking-eyebrow) sin
+     recurrir a arbitrary values como tracking-[0.18em]. */
+  --tracking-caps: 0.14em;
+  --tracking-eyebrow: 0.2em;
+  /* Tracking "letterpress" extra-ancho de las tapas de libro (brand/serial),
+     más allá de eyebrow (0.2em). Genera tracking-book. */
+  --tracking-book: 0.3em;
+
+  /* Sombras del DS. Viven en @theme (no en :root) para que Tailwind genere
+     las utilities shadow-sm/md/lg, además de exponer las CSS vars
+     var(--shadow-*) que consume algún bloque de CSS crudo. Reemplazan los
+     shadow-[0_..._oklch(...)] arbitrarios repartidos por el JSX. */
+  --shadow-sm: 0 1px 2px oklch(0.2 0.02 75 / 0.04);
+  --shadow-md: 0 4px 12px oklch(0.2 0.02 75 / 0.06), 0 1px 2px oklch(0.2 0.02 75 / 0.04);
+  --shadow-lg: 0 20px 40px oklch(0.2 0.02 75 / 0.1), 0 8px 16px oklch(0.2 0.02 75 / 0.06);
+  --shadow-inset: inset 0 1px 0 oklch(1 0 0 / 0.6);
+  /* Elevación de popovers/menús/selects (DropdownMenu, Select, MonthPicker):
+     una sola capa más difusa que `md`. Sin override dark (matchea el uso previo
+     del arbitrario, que no lo tenía). Reemplaza 5 usos repetidos. */
+  --shadow-popover: 0 12px 32px oklch(0.2 0.02 75 / 0.14);
+  /* Superficies de elevación flotante (drop shadows reusables como superficie:
+     card, tooltip, modal, overlay de command palette, baseline del estante).
+     Sin override dark (matchea el uso previo de los arbitrarios, que eran
+     single-value). Reemplazan shadow-[0_..._oklch(...)] del JSX. */
+  --shadow-card: 0 2px 6px oklch(0 0 0 / 0.1), 0 14px 32px oklch(0 0 0 / 0.14);
+  --shadow-tooltip: 0 6px 16px oklch(0 0 0 / 0.35);
+  --shadow-modal: 0 16px 48px oklch(0.2 0.02 75 / 0.2);
+  --shadow-overlay:
+    0 48px 96px oklch(0 0 0 / 0.26), 0 16px 32px oklch(0 0 0 / 0.14),
+    0 2px 4px oklch(0 0 0 / 0.06);
+  --shadow-shelf: 0 10px 20px oklch(0.15 0.02 70 / 0.28), 0 3px 6px oklch(0.15 0.02 70 / 0.2);
+  /* Halo de foco de inputs: glow accent + inset top. Compone los tokens
+     existentes; sigue sus overrides dark. Reemplaza 2 usos (Field primitives). */
+  --shadow-input-focus: var(--shadow-focus-warm), var(--shadow-inset);
+
+  /* Curvas de easing del DS como utilities (genera ease-smooth / ease-spring).
+     `smooth` es la misma curva que `--ease-out` de :root (que consume el CSS
+     crudo bajo ese nombre); no se llama `--ease-out` acá porque chocaría con el
+     default de Tailwind y con los usos planos de `ease-out`. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── shadcn/ui theme bridge ──────────────────────────────────────────────────
+   Expone los alias como tokens Tailwind v4, para que las utilidades
+   `bg-background`, `text-foreground`, `border-border`, `bg-card`,
+   etc. que generan los componentes shadcn resuelvan a nuestros
+   tokens oklch. Las vars reales se definen en `:root` más abajo. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  /* Nota: `--color-accent` ya existe en el @theme de arriba (brand
+     blue, oklch(0.52 0.14 38)). No lo redefinimos. Los componentes
+     shadcn que quieran "accent subtle bg" usan `bg-muted` en su
+     lugar; si hacen hover con bg-accent, heredarán nuestro brand. */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-lg-ui: var(--radius);
+  --radius-md-ui: calc(var(--radius) - 2px);
+  --radius-sm-ui: calc(var(--radius) - 4px);
+  --radius-xl-ui: calc(var(--radius) + 4px);
+}
+
+/* ─── CSS CUSTOM PROPERTIES (for raw CSS classes) ────────────────────────── */
+:root {
+  --paper: var(--color-bg);
+  --paper-2: var(--color-bg-sunk);
+  --card: var(--color-surface);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-soft);
+  --ink-3: var(--color-ink-mute);
+  --ink-4: var(--color-ink-faint);
+  --rule: var(--color-line);
+  --rule-soft: var(--color-line-soft);
+  --accent: var(--color-accent);
+  --accent-ink: var(--color-accent-ink);
+  --accent-soft: var(--color-accent-soft);
+  --accent-fog: var(--color-accent-fog);
+  --mark: var(--color-mark);
+  --mark-bg: color-mix(in oklch, oklch(0.92 0.1 95) 60%, transparent);
+
+  /* Post-its decorativos del specimen (PreviewCard) — themeados acá en vez de
+     hardcodear oklch en className. Los colores planos (fg/tape/quote) viven en
+     @theme como --color-note-*; acá quedan el gradiente, la sombra y los bordes.
+     Override dark más abajo. */
+  --note-bg: linear-gradient(180deg, oklch(0.95 0.085 95) 0%, oklch(0.92 0.1 92) 100%);
+  --note-shadow: 0 2px 4px oklch(0 0 0 / 0.08), 0 12px 22px oklch(0.22 0.02 75 / 0.14);
+  --note-tape-border: oklch(0 0 0 / 0.05);
+  --note-quote-border: oklch(0.52 0.13 40 / 0.7);
+  --note-quote-mark: oklch(0.88 0.12 90 / 0.55);
+  --note-body-fg: oklch(0.22 0.04 55);
+  --rule-strong: var(--color-line-strong);
+
+  /* Diff de regenerar (pantalla 10): tints tenues rojo/verde con borde + label,
+     swap por data-theme (override dark más abajo). */
+  --diff-del-bg: oklch(0.96 0.025 25);
+  --diff-del-border: oklch(0.88 0.06 25);
+  --diff-del-label: oklch(0.5 0.16 25);
+  /* Tachado del texto eliminado: rojo vivo y grueso para que se distinga del
+     texto muteado (la raya tenue del border casi no se veía). */
+  --diff-del-strike: oklch(0.58 0.22 25);
+  --diff-add-bg: oklch(0.95 0.05 150);
+  --diff-add-border: oklch(0.85 0.09 150);
+  --diff-add-label: oklch(0.42 0.12 150);
+  --diff-add-mark: oklch(0.82 0.14 150 / 0.5);
+
+  /* Número gigante de las tarjetas de Modo (documentación): tinte accent
+     terracota visible (más saturado que el `--accent-soft` del prototipo, que
+     quedaba lavado). Override dark más abajo. */
+  --doc-mode-num: oklch(0.72 0.135 45);
+
+  --surface-raised: var(--color-surface-raised);
+  --accent-cool: var(--color-accent-cool);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --focus-cool: oklch(0.52 0.13 165 / 0.22);
+
+  /* ─── Shadows ───────────────────────────────────────────────────────────────
+     sm/md/lg/inset viven en @theme (generan las utilities shadow-* y también
+     se emiten como var(--shadow-*) a :root). Acá quedan solo los que se
+     consumen exclusivamente como CSS vars en CSS crudo (focus rings). */
+  --shadow-focus-warm: 0 0 0 4px color-mix(in oklch, var(--accent) 22%, transparent);
+  --shadow-focus-cool: 0 0 0 4px color-mix(in oklch, var(--accent-cool) 22%, transparent);
+
+  /* ─── Motion (Linear / Raycast-ish curves) ─────────────────────────────── */
+  /* --ease-out lo consume el CSS crudo; misma curva que el token @theme
+     --ease-smooth (utility ease-smooth). --ease-spring vive en @theme. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+
+  /* ─── shadcn/ui alias layer ─────────────────────────────────────────────────
+     Los componentes shadcn leen estas vars; las mapeamos 1-a-1 a
+     nuestros tokens oklch para que hereden el design system actual. */
+  --background: var(--color-bg);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-ink);
+  --primary-foreground: var(--color-bg);
+  --secondary: var(--color-bg-sunk);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-bg-sunk);
+  --muted-foreground: var(--color-ink-mute);
+  /* NO redefinir `--accent` acá: ya está apuntando al brand blue en
+     la declaración de más arriba en este mismo :root y varias reglas
+     CSS del DS lo leen directamente vía var(--accent). Los componentes
+     shadcn que querían "accent subtle bg" fueron parcheados a
+     bg-muted/text-foreground, por lo que no necesitamos redireccionar
+     la variable. */
+  --destructive: var(--color-danger);
+  --destructive-foreground: var(--color-bg);
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-accent);
+  --radius: 0.375rem;
+
+  /* Paletas para charts (Recharts / shadcn chart). Cinco tonos
+     tomados del mismo espacio oklch: accent, ink, mute + dos
+     complementarios suaves. */
+  --chart-1: oklch(0.55 0.15 42);
+  --chart-2: oklch(0.48 0.1 150);
+  --chart-3: oklch(0.55 0.12 250);
+  --chart-4: oklch(0.65 0.14 95);
+  --chart-5: oklch(0.45 0.15 330);
+
+  /* Sidebar tokens (opcionales, por si se usa <Sidebar> de shadcn) */
+  --sidebar: var(--color-surface);
+  --sidebar-foreground: var(--color-ink);
+  --sidebar-primary: var(--color-ink);
+  --sidebar-primary-foreground: var(--color-bg);
+  --sidebar-accent: var(--color-bg-sunk);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-line);
+  --sidebar-ring: var(--color-accent);
+
+  color-scheme: light;
+}
+
+/* ─── DARK MODE ───────────────────────────────────────────────────────────────
+   Warm-dark (no black puro). Tokens overrideados; el resto del CSS
+   lee las mismas vars y se adapta automáticamente. Acentos subidos
+   a L~0.72 para legibilidad; sombras con más densidad. */
+html[data-theme="dark"] {
+  --color-bg: oklch(0.205 0.012 65);
+  --color-bg-sunk: oklch(0.175 0.012 65);
+  --color-surface: oklch(0.235 0.013 65);
+  --color-surface-raised: oklch(0.265 0.014 65);
+  --color-ink: oklch(0.95 0.006 70);
+  --color-ink-soft: oklch(0.8 0.008 70);
+  --color-ink-mute: oklch(0.66 0.01 70);
+  --color-ink-faint: oklch(0.5 0.01 70);
+  --color-line: oklch(0.34 0.012 65);
+  --color-line-soft: oklch(0.28 0.012 65);
+  --color-line-strong: oklch(0.42 0.014 65);
+  --color-accent: oklch(0.68 0.165 45);
+  --color-accent-ink: oklch(0.74 0.155 47);
+  --color-accent-soft: oklch(0.35 0.075 42);
+  --color-accent-fog: oklch(0.27 0.04 45);
+  --color-accent-cool: oklch(0.7 0.15 165);
+  --color-accent-cool-ink: oklch(0.8 0.13 165);
+  --color-accent-cool-soft: oklch(0.28 0.07 165);
+  --color-accent-cool-fog: oklch(0.22 0.04 165);
+  --color-mark: oklch(0.62 0.12 92);
+  --color-danger: oklch(0.68 0.17 28);
+  --color-success: oklch(0.7 0.13 152);
+  --color-warning: oklch(0.78 0.13 78);
+
+  --mark-bg: color-mix(in oklch, oklch(0.7 0.14 95) 40%, transparent);
+
+  --note-bg: linear-gradient(180deg, oklch(0.55 0.12 90) 0%, oklch(0.48 0.13 88) 100%);
+  --color-note-fg: oklch(0.96 0.02 85);
+  --note-shadow: 0 2px 6px oklch(0 0 0 / 0.38), 0 16px 28px oklch(0 0 0 / 0.42);
+  --color-note-tape: oklch(0.72 0.04 75 / 0.4);
+  --note-tape-border: oklch(1 0 0 / 0.08);
+  --color-note-quote: oklch(0.94 0.02 85);
+  --note-quote-border: oklch(0.8 0.12 40 / 0.8);
+  --note-quote-mark: oklch(0.8 0.14 90 / 0.42);
+  --note-body-fg: oklch(0.92 0.02 85);
+  --color-score-final-bg: var(--color-surface-raised);
+  --color-score-final-fg: var(--color-ink);
+  --color-score-final-border: var(--color-line-strong);
+  --diff-del-bg: oklch(0.28 0.05 25);
+  --diff-del-border: oklch(0.4 0.08 25);
+  --diff-del-label: oklch(0.72 0.14 25);
+  --diff-del-strike: oklch(0.72 0.19 25);
+  --diff-add-bg: oklch(0.3 0.06 150);
+  --diff-add-border: oklch(0.42 0.09 150);
+  --diff-add-label: oklch(0.7 0.13 150);
+  --diff-add-mark: oklch(0.55 0.13 150 / 0.45);
+  --doc-mode-num: oklch(0.62 0.14 45);
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35);
+  --shadow-md: 0 4px 12px oklch(0 0 0 / 0.45), 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-lg: 0 20px 40px oklch(0 0 0 / 0.55), 0 8px 16px oklch(0 0 0 / 0.35);
+  --shadow-inset: inset 0 1px 0 oklch(1 0 0 / 0.06);
+
+  --color-focus: oklch(0.68 0.165 45 / 0.45);
+  --focus-cool: oklch(0.7 0.15 165 / 0.3);
+
+  color-scheme: dark;
+}
+/* Paper texture: más sutil en dark (multiply se ve muy fuerte sobre
+   fondos oscuros). Reducimos opacity + usamos lighten. */
+html[data-theme="dark"] body::before {
+  opacity: 0.15;
+  mix-blend-mode: screen;
+}
+
+/* ─── THEME SWAP — smooth transition ──────────────────────────────────────────
+   Dos caminos: (1) View Transitions API nativa (preferida) con un
+   cross-fade un poco más lento y controlado; (2) fallback CSS con
+   una clase transient en <html> que transiciona color / bg / border
+   / fill / stroke globalmente durante 300ms. Ambos quedan inhibidos
+   por `prefers-reduced-motion`. */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 280ms var(--ease-out),
+    color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out),
+    fill 280ms var(--ease-out),
+    stroke 280ms var(--ease-out) !important;
+  /* No transicionamos box-shadow porque puede costar en cards
+     complejas; el cambio visual es ínfimo. */
+}
+/* View Transitions — crossfade + easing alineado al DS. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* ─── BASE ───────────────────────────────────────────────────────────────── */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Reserva el ancho de la barra de scroll para evitar el shift horizontal
+   cuando Radix Dialog abre/cierra y bloquea el scroll del body. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Radix (react-remove-scroll) suma `margin-right: <scrollbar>` al body al
+   bloquear el scroll, para compensar la barra que oculta. Pero con
+   `scrollbar-gutter: stable` ese ancho YA está reservado → la compensación es
+   doble y corre toda la UI hacia la izquierda al abrir cualquier Select /
+   DropdownMenu / Dialog. Neutralizamos el margin inyectado: el gutter ya hace
+   el trabajo.
+   El selector lleva `html` adelante a propósito: react-remove-scroll inyecta su
+   regla `body[data-scroll-locked]` en runtime (después de este archivo), así que
+   con misma especificidad ganaría por orden; `html body[...]` la supera por
+   especificidad y gana siempre. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
+  /* react-remove-scroll también pone `overflow: hidden` en el body, lo que lo
+     vuelve un scroll-container: el header `position: sticky` deja de referirse
+     al viewport y, estando scrolleado, salta fuera de vista al abrir cualquier
+     Select / DropdownMenu / Dialog (y el menú abierto cae bajo el cursor →
+     click-through). `overflow: clip` clippea igual (sin scrollbar ni scroll)
+     pero NO crea scroll-container, así el sticky sigue pineado; el lock se
+     mantiene porque react-remove-scroll además bloquea el scroll vía eventos. */
+  overflow: clip !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-feature-settings: "ss01", "ss03", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  touch-action: manipulation;
+}
+
+#main-content,
+#acceso-main {
+  scroll-margin-top: 0.75rem;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  clip: auto;
+  overflow: visible;
+  white-space: nowrap;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-sm, 5px);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 20px oklch(0.2 0.02 75 / 0.12);
+}
+
+/* Paper texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.025 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+/* Levanta el contenido de la app por encima del grano (body::before, z-index 0).
+   Acotado a #root: si se usara `body > *`, los overlays portaleados de Radix
+   (Sheet/Dialog/AlertDialog/toasts, hijos directos de body) heredarían
+   `position: relative` y, al ser una regla sin capa, le ganaría a la utility
+   `fixed`/`z-50` de Tailwind (las reglas sin `@layer` vencen a las de capa) →
+   el drawer caía al flujo normal en vez de quedar fijo. Los overlays ya traen
+   su propio z-index alto, así que quedan sobre el grano sin necesitar este lift. */
+body > #root {
+  position: relative;
+  z-index: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+/* ─── PRINT (Ctrl+P fallback) ─────────────────────────────────────────────────
+   La exportación a PDF ahora se hace 100% server-side (GET
+   /api/my/generations/:id/export.pdf con WeasyPrint). Igualmente
+   dejamos un @media print mínimo para que un usuario que haga Ctrl+P
+   no vea la UI completa: solo oculta decoraciones y controles. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  [data-sonner-toaster],
+  [data-radix-tooltip-content] {
+    display: none !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+
+/* ─── REDUCED MOTION — catch-all ──────────────────────────────────────────────
+   WCAG 2.2.2 / 2.3.3: respetar la preferencia del sistema para quitar
+   animaciones (parpadeos, shimmer, transitions largas). Reglas puntuales
+   por componente viven en sus bloques; este fallback cubre el resto. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── KBD ────────────────────────────────────────────────────────────────── */
+kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 5px;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--ink);
+  margin: 0 2px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ─── FOCUS ──────────────────────────────────────────────────────────────── */
+/* Botones y links: outline terracota (warm). */
+:where(button, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Inputs/textarea/select: usan su propio sistema de focus del DS
+   (border + shadow definido en components/Field.tsx, inputSkinBase).
+   Sin outline duplicado para no mostrar dos colores al mismo tiempo. */
+:where(input, textarea, select):focus-visible {
+  outline: none;
+}
+
+/* ─── TABULAR NUMS ───────────────────────────────────────────────────────── */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── AUTH OVERLAY ───────────────────────────────────────────────────────── */
+/* Dos radiales sobrepuestos que pintan el fondo de Acceso. Se mueve
+   acá desde un `style={{}}` inline en la page; el visual queda igual.
+   Si el día de mañana hace falta variar por theme, override con un
+   selector `html[data-theme="dark"] .bg-auth-overlay { ... }`. */
+.bg-auth-overlay {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.92 0.04 38 / 0.35), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, oklch(0.94 0.02 85 / 0.5), transparent 50%);
+}
+
+/* ─── SKELETONS ──────────────────────────────────────────────────────────── */
+.skeleton {
+  background-color: var(--rule-soft);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(1 0 0 / 0.55) 50%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  background-position: -150% 0;
+  animation: skeleton-shimmer 1.25s ease-in-out infinite;
+  will-change: background-position;
+}
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background-image: none;
+  }
+}
+
+/* ─── APP MARK (pluma de escriba) ────────────────────────────────────────── */
+.app-mark {
+  display: inline-block;
+  line-height: 0;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.app-mark svg {
+  display: block;
+  overflow: visible;
+}
+
+/* pluma: balanceo suave, pivote en la punta (coords del viewBox) */
+.app-mark__quill {
+  transform-origin: 5px 19px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+  animation: appmark-sway 4.2s ease-in-out infinite;
+}
+a:hover .app-mark .app-mark__quill,
+button:hover .app-mark .app-mark__quill,
+.app-mark:hover .app-mark__quill {
+  transform: rotate(-8deg);
+  animation-play-state: paused;
+}
+
+/* línea base: se dibuja como un trazo de escritura */
+.app-mark__line {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 12;
+  animation: appmark-write 4.2s ease-in-out infinite;
+}
+
+/* punto de tinta: aparece cuando el trazo termina */
+.app-mark__ink {
+  transform-origin: center;
+  transform-box: fill-box;
+  opacity: 0;
+  animation: appmark-ink 4.2s ease-in-out infinite;
+}
+
+@keyframes appmark-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  55% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes appmark-write {
+  0%,
+  10% {
+    stroke-dashoffset: 12;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 12;
+  }
+}
+@keyframes appmark-ink {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Sin animación bajo reduced-motion o en modo estático */
+.app-mark--static .app-mark__quill,
+.app-mark--static .app-mark__line,
+.app-mark--static .app-mark__ink {
+  animation: none !important;
+  stroke-dashoffset: 0 !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-mark .app-mark__quill,
+  .app-mark .app-mark__line,
+  .app-mark .app-mark__ink {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
+
+.mygen-list > .mygen-list__item {
+  /* `content-visibility: auto` aplicaba `contain: paint`, lo que clippeaba
+     el borde superior de la card al hacer translateY(-1px) en hover. Se retira
+     el content-visibility; la ganancia era marginal para listas de este tamaño. */
+}
+
+/* Párrafos del cuento en Evaluación/MisGeneraciones: skipear render off-screen
+   cuando hay muchos párrafos (cuentos largos). */
+.story-paragraph {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 80px;
+}
+
+/* Card de cada generación en la lista.
+   Uso borde/hover acá y no en .mygen-list__item para que el foco se vea sobre
+   el <a> real (mejor accesibilidad). */
+.mygen-card {
+  background-color: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease;
+}
+.mygen-card:hover {
+  background-color: color-mix(in oklch, var(--card) 92%, var(--accent-fog) 8%);
+  border-color: color-mix(in oklch, var(--rule) 55%, var(--ink) 45%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px oklch(0.2 0.02 75 / 0.07);
+}
+.mygen-card:focus-visible {
+  outline: none;
+  background-color: color-mix(in oklch, var(--card) 92%, var(--accent-fog) 8%);
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 6px 20px oklch(0.2 0.02 75 / 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mygen-card {
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .mygen-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ─── MODAL / OVERLAY ANIMATIONS ─────────────────────────────────────────── */
+@keyframes appFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes appModalIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 6px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+.app-overlay-enter {
+  animation: appFadeIn 0.15s ease-out both;
+}
+.app-modal-enter {
+  animation: appModalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-overlay-enter,
+  .app-modal-enter {
+    animation: none;
+  }
+}
+
+/* Drop cap (cuento · vista previa, evaluación) — Instrument Serif, terracota */
+article.drop-cap {
+  display: flow-root;
+}
+article.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3.45em;
+  font-weight: 400;
+  float: left;
+  line-height: 0.74;
+  padding: 0.05em 0.12em 0 0;
+  margin: 0 0.04em 0 0;
+  color: var(--accent-ink);
+}
+
+/* ─── REDUCED MOTION ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+}
+
+/* ─── STORYBOOK — solo lo que Tailwind no puede expresar ──────────────────────
+   El resto de la composición vive en los sub-componentes
+   `components/story-book/*` con clases Tailwind. Este bloque cubre:
+     · hardcover: gradient dinámico con oklch(from var(--accent)...)
+     · tapa::after (pseudo-element) como canto del lomo
+     · drop cap via ::first-letter (selector no generable en JSX)
+     · highlights en marks via descendant selector
+     · pointer-events override al wrapper .stf__block de la lib */
+
+/* Hardcover — gradient + relieve via inset shadows. */
+.storybook-cover {
+  background:
+    radial-gradient(ellipse at 30% 0%, oklch(1 0 0 / 0.06) 0%, transparent 55%),
+    linear-gradient(
+      135deg,
+      oklch(from var(--accent) calc(l - 0.02) c h) 0%,
+      oklch(from var(--accent) calc(l - 0.22) c h) 100%
+    );
+  box-shadow:
+    inset -16px 0 28px oklch(0 0 0 / 0.28),
+    inset 2px 2px 0 oklch(1 0 0 / 0.1),
+    inset 0 -2px 0 oklch(0 0 0 / 0.22);
+}
+.storybook-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+}
+/* Radius asimétrico de tapa dura: lomo recto, canto redondeado
+   (cf. `.cover` del prototipo 11-Libro). */
+.storybook-cover[data-spine="left"] {
+  border-radius: 4px 14px 14px 4px;
+}
+.storybook-cover[data-spine="right"] {
+  border-radius: 14px 4px 4px 14px;
+}
+/* Front cover: lomo a la izquierda (adjacent al binding). */
+.storybook-cover[data-spine="left"]::after {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    oklch(0 0 0 / 0.28) 0%,
+    oklch(0 0 0 / 0.15) 60%,
+    oklch(0 0 0 / 0.38) 100%
+  );
+}
+/* Back cover: lomo a la derecha. */
+.storybook-cover[data-spine="right"]::after {
+  right: 0;
+  background: linear-gradient(
+    90deg,
+    oklch(0 0 0 / 0.38) 0%,
+    oklch(0 0 0 / 0.15) 40%,
+    oklch(0 0 0 / 0.28) 100%
+  );
+}
+
+/* ── Papel de las páginas ─────────────────────────────────────────────────────
+   Los colores del papel viven en @theme como `--color-leaf-*` (claros en ambos
+   themes — ver allí). Se referencian acá para el gradiente/dropcap que Tailwind
+   no expresa, y como utilities text-leaf-* en el JSX de las hojas. */
+.storybook-leaf {
+  background: linear-gradient(135deg, var(--color-leaf-hi), var(--color-leaf-lo));
+}
+.storybook-leaf[data-side="L"] {
+  border-radius: 10px 2px 2px 10px;
+}
+.storybook-leaf[data-side="R"] {
+  border-radius: 2px 10px 10px 2px;
+}
+/* Canal del lomo — sombra suave hacia el binding. */
+.storybook-leaf[data-side="L"]::after,
+.storybook-leaf[data-side="R"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.storybook-leaf[data-side="L"]::after {
+  background: linear-gradient(to right, transparent 86%, oklch(0 0 0 / 0.11));
+}
+.storybook-leaf[data-side="R"]::after {
+  background: linear-gradient(to left, transparent 86%, oklch(0 0 0 / 0.13));
+}
+/* Canto de hojas apiladas en el borde externo (adentro del overflow). */
+.storybook-leaf::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 6px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    oklch(0.88 0.01 75) 0 1px,
+    oklch(0.97 0.008 80) 1px 2.5px
+  );
+}
+.storybook-leaf[data-side="L"]::before {
+  left: 0;
+}
+.storybook-leaf[data-side="R"]::before {
+  right: 0;
+}
+/* Cinta marcadora — cae desde el canto superior de la primera página
+   derecha (el top negativo queda recortado por el overflow: flush). */
+.storybook-ribbon {
+  position: absolute;
+  top: -6px;
+  right: 13%;
+  width: 22px;
+  height: 88px;
+  background: linear-gradient(180deg, oklch(0.5 0.15 40), oklch(0.42 0.14 38));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  box-shadow: 0 4px 8px -3px oklch(0 0 0 / 0.3);
+}
+
+/* Typography de párrafos — Tailwind no expresa ::first-letter. */
+.storybook-leaf__p {
+  margin: 0 0 0.9em;
+  text-indent: 1.5em;
+}
+.storybook-leaf__p:first-child {
+  text-indent: 0;
+}
+.storybook-leaf__body--drop > .storybook-leaf__p[data-first="true"]::first-letter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3.6em;
+  font-weight: 400;
+  float: left;
+  line-height: 0.78;
+  padding: 0.05em 0.12em 0 0;
+  margin: 0 0.04em 0 0;
+  color: var(--color-leaf-accent);
+}
+.storybook-leaf__body mark {
+  /* Sobre papel siempre claro, el highlight usa el valor light fijo
+     (el --mark-bg de dark está pensado para fondos oscuros). */
+  background: color-mix(in oklch, oklch(0.92 0.1 95) 60%, transparent);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* React-pageflip inyecta un wrapper (.stf__wrapper) + overlay
+   (.stf__block) absolutos por encima del contenido. Con useMouseEvents
+   off no los necesitamos para detectar drag — flip va por botones +
+   teclado. Los volvemos transparentes a eventos para que mousedown/up
+   lleguen al texto y se pueda seleccionar con drag (marcar / regenerar).
+   Los hijos del texto restauran pointer-events y user-select. */
+.html-flipbook .stf__wrapper,
+.html-flipbook .stf__block {
+  pointer-events: none !important;
+}
+.html-flipbook .storybook-leaf,
+.html-flipbook .storybook-leaf__body,
+.html-flipbook .storybook-leaf__p,
+.html-flipbook .storybook-leaf__p * {
+  pointer-events: auto !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+/* ── Posicionador de tres estados (cover / spread / back) ─────────────────────
+   El bookwrap calza EXACTO con el libro que computa react-pageflip en
+   stretch (aspect 1.44 = spread 1440×1000): así translateX(±25%) centra
+   la mitad visible (tapa o contratapa) y la sombra de mesa puede medirse
+   en % del libro real. El sizing usa container units del stage
+   (container-type: size) para ajustar a ambos ejes sin JS. */
+.storybook-stage {
+  container-type: size;
+}
+.storybook-bookwrap {
+  position: relative;
+  aspect-ratio: 1.44;
+  width: min(94cqw, calc(86cqh * 1.44));
+  /* maxWidth de la lib es 900px/página: más allá el libro deja de crecer
+     y el % del translate se desalinearía. */
+  max-width: 1800px;
+}
+/* Sombra de mesa — vive en el wrap (no viaja con el translate) y sigue
+   la posición del libro: angosta y corrida cuando está cerrado. */
+.storybook-bookwrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  width: 74%;
+  height: 30px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, oklch(0 0 0 / 0.3), transparent 68%);
+  filter: blur(9px);
+  pointer-events: none;
+  transition:
+    transform 650ms var(--ease-out),
+    width 650ms var(--ease-out);
+}
+.storybook-bookwrap[data-pos="cover"]::after {
+  transform: translateX(calc(-50% - 12%));
+  width: 42%;
+}
+.storybook-bookwrap[data-pos="back"]::after {
+  transform: translateX(calc(-50% + 12%));
+  width: 42%;
+}
+/* El libro desliza para centrar la mitad visible; 650ms = flippingTime
+   de la lib, así el slide acompaña al giro de la hoja (fix del handoff:
+   sin esto el bloque salta de posición y la hoja se ve "despegada"). */
+.storybook-book {
+  position: absolute;
+  inset: 0;
+  transition: transform 650ms var(--ease-out);
+}
+.storybook-bookwrap[data-pos="cover"] .storybook-book {
+  transform: translateX(-25%);
+}
+.storybook-bookwrap[data-pos="back"] .storybook-book {
+  transform: translateX(25%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .storybook-book,
+  .storybook-bookwrap::after {
+    transition: none;
+  }
+}
+.html-flipbook {
+  width: 100%;
+  height: 100%;
+}
+/* React-pageflip posiciona páginas no visibles absolutas fuera del box.
+   Usamos `contain: layout paint` para que esas páginas no contribuyan al
+   scrollHeight del documento sin cortar el flip animado (que depende de
+   3D transforms que pueden extenderse ligeramente fuera del box). */
+.storybook-stage,
+.html-flipbook {
+  contain: layout paint;
+}
+
+/* Escenario "escritorio" (cf. `.stage` del prototipo 11-Libro): luz
+   cálida desde arriba + caída hacia un plano más oscuro que el papel,
+   para que el curl del flip y las sombras del libro tengan contraste.
+   El padding superior reserva el carril del pager flotante. */
+.storybook-stage {
+  padding: 56px 32px 48px;
+  min-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(0.94 0.025 60), transparent 60%),
+    linear-gradient(180deg, var(--color-bg-sunk), oklch(0.93 0.018 65));
+}
+html[data-theme="dark"] .storybook-stage {
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(0.27 0.03 55), transparent 60%),
+    linear-gradient(180deg, var(--color-bg-sunk), oklch(0.16 0.012 65));
+}
+
+/* Cada hoja (soft page y tapa) con drop-shadow leve: el papel se ve
+   como levantado sobre el escritorio, y los shadows del pageflip
+   rebotan naturalmente sobre esta elevación. */
+.html-flipbook .storybook-leaf,
+.html-flipbook .storybook-cover {
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.12),
+    0 10px 24px oklch(0 0 0 / 0.14);
+}
+html[data-theme="dark"] .html-flipbook .storybook-leaf,
+html[data-theme="dark"] .html-flipbook .storybook-cover {
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.4),
+    0 10px 24px oklch(0 0 0 / 0.48);
+}
+
+/* Fase 6 — Home + Acceso refresh.
+   Keyframe "stamp": la card aparece como si una sello cayera sobre el
+   papel (scale down desde 1.08 + rotate leve + fade). Respeta
+   prefers-reduced-motion. */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.08) rotate(-1.2deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.985) rotate(0.15deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+/* Biblioteca · lomos con patrones decorativos (v9). Los estantes le
+   dan la perspective; los lomos hacen el tilt 3D en hover. */
+.shelf__row {
+  perspective: 900px;
+}
+.book-spine__body.book-spine--dots {
+  background-image: radial-gradient(circle, var(--spine-foil) 1.2px, transparent 1.5px);
+  background-size: 8px 8px;
+  background-color: var(--spine-bg);
+  background-blend-mode: normal;
+}
+.book-spine__body.book-spine--lines::before {
+  content: "";
+  position: absolute;
+  inset: 6px 4px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--spine-foil),
+    var(--spine-foil) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
+.book-spine__body.book-spine--waves::before {
+  content: "";
+  position: absolute;
+  inset: 8px 2px;
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--spine-foil) 0.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, var(--spine-foil) 0.5px, transparent 1.5px);
+  background-size: 8px 16px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Eval mosaic cards: abrir la tapa como un libro al hover.
+   La bisagra está en el lomo (transformOrigin: left center). El panel
+   de evaluación vive detrás y queda visible cuando la tapa se abre.
+   Subimos z-index + overflow:visible en hover para que la tapa no
+   quede clippeada por la columna del masonry.
+   Nota: `columns` aplica un overflow:hidden implícito a los items; por
+   eso el hover-lift saca el `break-inside-avoid` del flujo. */
+.eval-card .eval-card__cover {
+  will-change: transform;
+}
+.eval-card:hover,
+.eval-card:focus-visible {
+  z-index: 5;
+}
+.eval-card:hover .eval-card__cover,
+.eval-card:focus-visible .eval-card__cover {
+  transform: rotateY(-112deg);
+  /* box-shadow no se transiciona — se pinta en CPU por frame y era
+     el costo mas alto del hover 3D. La sombra del cover rotado la
+     provee el viewport del browser automaticamente via perspective. */
+}
+.eval-card:hover .eval-card__panel,
+.eval-card:focus-visible .eval-card__panel {
+  box-shadow: var(--shadow-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eval-card:hover .eval-card__cover,
+  .eval-card:focus-visible .eval-card__cover {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   COMMAND PALETTE (⌘K) — overlay suave + panel centrado con
+   focus state editorial (halo accent sobre el input).
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Overlay: velo muy leve para NO oscurecer de más la pantalla.
+   Luz: ink 18% + blur 4px (solo un "empañado"). Dark: más negro pero
+   todavía traslúcido. */
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: oklch(0.14 0.015 75 / 0.18);
+  backdrop-filter: blur(4px) saturate(1.05);
+  -webkit-backdrop-filter: blur(4px) saturate(1.05);
+  animation: cmdk-overlay-in 160ms var(--ease-out) both;
+}
+html[data-theme="dark"] .cmdk-overlay {
+  background: oklch(0 0 0 / 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.cmdk-overlay[data-state="closed"] {
+  animation: cmdk-overlay-out 120ms var(--ease-out) both;
+}
+@keyframes cmdk-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cmdk-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Wrapper: flex fijo a toda la viewport, centra el panel. Los clicks
+   pasan al overlay detrás (pointer-events:none aquí) salvo sobre el
+   panel mismo (que restaura pointer-events con pointer-events-auto). */
+.cmdk-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: none;
+}
+
+/* Input wrapper — hairline inferior que cambia de gray a accent cuando
+   tenés focus adentro. Además un halo leve (box-shadow abajo) para
+   que el foco se SIENTA sin necesidad de outline sobre el input. */
+.cmdk-input-wrap {
+  position: relative;
+  transition: background-color 160ms var(--ease-out);
+}
+.cmdk-input-wrap::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transition:
+    background-color 200ms var(--ease-out),
+    height 200ms var(--ease-out);
+}
+.cmdk-input-wrap:focus-within::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 14%,
+    var(--accent) 86%,
+    transparent 100%
+  );
+  height: 1.5px;
+}
+.cmdk-input-wrap:focus-within svg {
+  color: var(--accent-ink);
+}
+.cmdk-input-wrap:focus-within {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent-soft), transparent 60%) 0%,
+    transparent 90%
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HOME FILLERS — 3 variantes (A/B/C) entre hero y pipeline para
+   elegir la que queda en producción. Todo book-themed.
+   ────────────────────────────────────────────────────────────────────────── */
+.home-filler {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 24px;
+  display: grid;
+  gap: 28px;
+  margin: 0;
+}
+.home-filler + .home-filler {
+  margin-top: 18px;
+}
+.home-filler--a {
+  grid-template-columns: 1fr 420px;
+  align-items: center;
+}
+.home-filler--b {
+  grid-template-columns: 1fr 280px;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .home-filler--a,
+  .home-filler--b {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-filler__text {
+  max-width: 44ch;
+}
+.home-filler__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.home-filler__eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+}
+.home-filler__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  max-width: 22ch;
+}
+.home-filler__title em {
+  font-style: italic;
+  color: var(--accent-ink);
+}
+.home-filler__lede {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.home-filler__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-ink);
+  padding-bottom: 1px;
+}
+.home-filler__cta:hover {
+  border-bottom-style: dashed;
+}
+
+/* ─── A · PILA DE LIBROS ACOSTADOS ───────────────────────────────────────── */
+/* La escena contiene la lámpara a la izquierda + la pila a la derecha,
+   relacionadas visualmente por el halo cálido que cae sobre los libros. */
+.book-pile-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px;
+  align-items: end;
+  min-height: 260px;
+  padding: 16px 0 4px;
+  overflow: visible;
+  /* Aísla las 3 capas blur+mix-blend de la lámpara del layout/paint
+     del resto de la página — scroll y hover fuera de esta sección no
+     dirtan los layers GPU de la luz. */
+  contain: paint;
+}
+.desk-lamp {
+  position: relative;
+  align-self: end;
+  justify-self: end;
+  z-index: 2;
+  filter: drop-shadow(0 6px 8px oklch(0 0 0 / 0.22));
+}
+.desk-lamp__svg {
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+/* ── FÍSICA DE LA LUZ ─────────────────────────────────────────────────────────
+   Dos capas para simular cómo alumbra la lámpara sobre la pila:
+     (1) HOTSPOT — "mancha" elíptica caliente donde el haz impacta la
+                 cara de los libros. Más brillante cerca del punto de
+                 incidencia, con fade radial.
+     (2) HALO — luz rebotada: difusa, amplia, de baja intensidad.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Mancha circular cálida sobre la pila. En light mode subimos el
+   amarillo (chroma .24, hue 92) para que se NOTE sobre el card claro
+   — antes con .20 en hue 85 se comía con el fondo crema. */
+.desk-lamp__hotspot {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  left: 165px;
+  top: 175px;
+  width: 200px;
+  height: 85px;
+  background: radial-gradient(
+    ellipse 90px 28px at 28% 40%,
+    oklch(0.94 0.24 92 / 0.82) 0%,
+    oklch(0.86 0.24 88 / 0.58) 28%,
+    oklch(0.76 0.22 80 / 0.28) 55%,
+    transparent 90%
+  );
+  transform: rotate(-4deg);
+  mix-blend-mode: multiply;
+  filter: blur(5px);
+}
+html[data-theme="dark"] .desk-lamp__hotspot {
+  background: radial-gradient(
+    ellipse 90px 28px at 28% 40%,
+    oklch(0.96 0.22 85 / 0.9) 0%,
+    oklch(0.84 0.22 75 / 0.5) 28%,
+    oklch(0.7 0.22 68 / 0.18) 55%,
+    transparent 90%
+  );
+  mix-blend-mode: screen;
+}
+
+.desk-lamp__halo {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  left: 120px;
+  top: 120px;
+  width: 320px;
+  height: 220px;
+  background: radial-gradient(
+    ellipse 280px 170px at 22% 28%,
+    oklch(0.92 0.2 92 / 0.36) 0%,
+    oklch(0.85 0.2 85 / 0.18) 45%,
+    transparent 85%
+  );
+  mix-blend-mode: multiply;
+  filter: blur(14px);
+}
+html[data-theme="dark"] .desk-lamp__halo {
+  background: radial-gradient(
+    ellipse 280px 170px at 22% 28%,
+    oklch(0.84 0.18 85 / 0.3) 0%,
+    oklch(0.72 0.2 75 / 0.16) 45%,
+    transparent 85%
+  );
+  mix-blend-mode: screen;
+}
+
+.book-pile {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto 0 0;
+}
+.book-pile__book {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30px;
+  border-radius: 2px 3px 3px 2px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: oklch(0.98 0.015 85);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--book-c), white 4%) 0%,
+    var(--book-c) 45%,
+    color-mix(in oklch, var(--book-c), black 22%) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.16),
+    inset 0 -2px 0 oklch(0 0 0 / 0.18),
+    0 3px 7px oklch(0 0 0 / 0.14);
+}
+/* canto de páginas a la derecha */
+.book-pile__book::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 3px 0;
+  right: -4px;
+  width: 5px;
+  background: linear-gradient(180deg, oklch(0.97 0.006 85) 0%, oklch(0.88 0.02 80) 100%);
+  border-radius: 1px 2px 2px 1px;
+  box-shadow: inset 0 0 0 0.5px oklch(0 0 0 / 0.14);
+}
+.book-pile__book::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 5px;
+  bottom: 5px;
+  width: 5px;
+  background-image: repeating-linear-gradient(
+    0deg,
+    oklch(0.7 0.02 80) 0,
+    oklch(0.7 0.02 80) 0.5px,
+    transparent 0.5px,
+    transparent 2px
+  );
+  opacity: 0.35;
+}
+.book-pile__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.book-pile__serial {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: oklch(1 0 0 / 0.72);
+  white-space: nowrap;
+}
+.book-pile__book--1 {
+  bottom: 0;
+  transform: translateX(2px) rotate(0.8deg);
+}
+.book-pile__book--2 {
+  bottom: 34px;
+  transform: translateX(-5px) rotate(-1.4deg);
+  width: 96%;
+}
+.book-pile__book--3 {
+  bottom: 68px;
+  transform: translateX(3px) rotate(0.4deg);
+  width: 102%;
+}
+.book-pile__book--4 {
+  bottom: 102px;
+  transform: translateX(-2px) rotate(-0.7deg);
+  width: 94%;
+}
+/* Top: mismo shadow que el resto para que no se vea "pesado"; sólo un
+   pelo más de lift por la cinta marcadora. */
+.book-pile__book--5 {
+  bottom: 136px;
+  transform: translateX(4px) rotate(1.2deg);
+  width: 98%;
+}
+/* Cinta marcadora roja: sale del tope del libro de arriba hacia
+   abajo, como un señalador dentro de un libro cerrado. */
+.book-pile__ribbon {
+  position: absolute;
+  top: 26px;
+  left: 42px;
+  width: 8px;
+  height: 58px;
+  background: linear-gradient(
+    180deg,
+    oklch(0.72 0.16 35) 0%,
+    oklch(0.55 0.18 32) 60%,
+    oklch(0.42 0.16 30) 100%
+  );
+  border-radius: 1px 1px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+  box-shadow:
+    inset 1px 0 0 oklch(1 0 0 / 0.18),
+    inset -1px 0 0 oklch(0 0 0 / 0.22),
+    0 3px 5px oklch(0 0 0 / 0.22);
+  z-index: 3;
+  transform: rotate(1.2deg);
+  transform-origin: top center;
+}
+.book-pile::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -10px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--ink-4) 30%,
+    var(--ink-4) 70%,
+    transparent 100%
+  );
+  opacity: 0.24;
+}
+
+/* ─── B · MINI ESTANTERÍA ────────────────────────────────────────────────── */
+.shelf-mini {
+  position: relative;
+  height: 170px;
+  padding: 0 6px 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.shelf-mini__plank {
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--ink), white 16%) 0%,
+    var(--ink) 100%
+  );
+  box-shadow:
+    0 8px 14px oklch(0 0 0 / 0.14),
+    0 2px 4px oklch(0 0 0 / 0.08);
+}
+html[data-theme="dark"] .shelf-mini__plank {
+  background: linear-gradient(180deg, oklch(0.32 0.01 70) 0%, oklch(0.14 0.008 70) 100%);
+}
+.shelf-mini__spine {
+  position: relative;
+  width: 20px;
+  border-radius: 1px 1px 0 0;
+  background: var(--spine-c);
+  box-shadow:
+    inset 1px 0 0 oklch(1 0 0 / 0.12),
+    inset -1px 0 0 oklch(0 0 0 / 0.18),
+    0 2px 4px oklch(0 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0 4px;
+}
+.shelf-mini__foil {
+  width: 6px;
+  height: 1px;
+  background: var(--spine-foil);
+  opacity: 0.75;
+}
+.shelf-mini__label {
+  flex: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 7.5px;
+  color: var(--spine-foil);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-height: 130px;
+  padding: 4px 0;
+}
+.shelf-mini__band {
+  width: 100%;
+  height: 5px;
+  background: color-mix(in oklch, var(--spine-c), black 22%);
+}
+
+/* Acceso (login / registro) — shell split-screen con panel editorial
+   terracota a la izquierda. Usa gradient + textura noise idéntica al
+   escritorio del book mode para que se sienta parte de la misma
+   familia visual. */
+.acceso-shell {
+  background: var(--card);
+}
+.acceso-left {
+  background:
+    radial-gradient(ellipse at 30% 0%, oklch(1 0 0 / 0.06) 0%, transparent 60%),
+    linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--accent) 70%, black 8%) 0%,
+      color-mix(in oklch, var(--accent) 78%, black 28%) 100%
+    );
+  min-height: 520px;
+}
+.acceso-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.96  0 0 0 0.04 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .acceso-left {
+    min-height: 0;
+    padding-bottom: 28px;
+  }
+}
+
+/* View Transition shelf → book: easing y duración más dramáticos que
+   el default (250ms linear) para que el lomo "se abra" sobre la tapa. */
+::view-transition-old(book-jump),
+::view-transition-new(book-jump) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* El old (lomo) se desvanece un pelo antes para dejar entrar al new. */
+::view-transition-old(book-jump) {
+  animation-duration: 380ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(book-jump),
+  ::view-transition-new(book-jump) {
+    animation: none;
+  }
+}
+
+/* ───────────── Stack de notas de evaluación ──────────────────────────────────
+   Post-its apilados estilo widget de iPhone. Colapsado: cada nota
+   se monta arriba de la anterior con un "peek" de ~16px. Hover /
+   focus-within: se abanican en columna. La altura del contenedor
+   animata sola gracias a margin-top transitions. */
+.note-stack {
+  --peek: 22px;
+  --nh: 132px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+}
+.note-card {
+  --rot: 0deg;
+  /* Paleta editorial muted — default amarillo. Las variantes nth-child
+     debajo sobreescriben estas vars con mint/rose/lavender/peach. */
+  --note-from: oklch(0.95 0.085 95);
+  --note-to: oklch(0.92 0.1 92);
+  --note-ink: oklch(0.26 0.04 60);
+  --note-quote-ink: oklch(0.22 0.04 50);
+  --note-border: oklch(0.18 0.04 60);
+  position: relative;
+  height: var(--nh);
+  margin-top: calc(-1 * var(--nh) + var(--peek));
+  overflow: hidden;
+  transform-origin: top center;
+  transform: rotate(var(--rot)) scale(calc(1 - min(var(--i, 0), 3) * 0.028));
+  /* z-index bajo a proposito: las cards solo necesitan ordenarse
+     entre si (la mas nueva arriba). Antes era 100 y tapaba el Header
+     sticky (z-40) cuando la pila se desplegaba. */
+  z-index: calc(10 - var(--i, 0));
+  transition:
+    margin-top var(--dur-slow, 380ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform var(--dur-slow, 380ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    height var(--dur-slow, 380ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow var(--dur-base, 200ms) var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  background: linear-gradient(180deg, var(--note-from) 0%, var(--note-to) 100%);
+  color: var(--note-ink);
+  /* Border 1px del DS — ink oscuro en light, cream en dark. clip-path
+     no clipea el border en los bordes rectos (top/left/right/bottom-
+     izquierdo); solo el corte diagonal de la esquina queda sin border,
+     que es justo el efecto de "papel doblado" que queremos. */
+  border: var(--note-border-w, 1px) solid var(--note-border);
+  padding: 14px 36px 14px 16px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.5;
+  box-shadow:
+    0 2px 4px oklch(0 0 0 / 0.08),
+    0 12px 22px oklch(0.22 0.02 75 / 0.14);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+/* Cinco variantes opt-in via data-color. Default (sin attr) = amarillo. */
+.note-card[data-color="mint"] {
+  --note-from: oklch(0.92 0.06 165);
+  --note-to: oklch(0.88 0.075 162);
+}
+.note-card[data-color="rose"] {
+  --note-from: oklch(0.93 0.06 25);
+  --note-to: oklch(0.89 0.08 22);
+}
+.note-card[data-color="lavender"] {
+  --note-from: oklch(0.92 0.05 295);
+  --note-to: oklch(0.88 0.07 292);
+}
+.note-card[data-color="peach"] {
+  --note-from: oklch(0.93 0.075 60);
+  --note-to: oklch(0.89 0.085 55);
+}
+.note-card:first-child {
+  margin-top: 0;
+  transform: none;
+}
+/* El pasaje citado ya vive sobre fondo amarillo (la propia card),
+   así que un highlight amarillo encima sería "yellow-on-yellow". En
+   cambio uso una barra accent a la izquierda + ink oscuro: contrasta
+   bien y se lee como "marginalia editorial". */
+.note-card__quote {
+  margin: 0 0 8px;
+  padding-left: 10px;
+  border-left: 2px solid oklch(0.52 0.13 40 / 0.78);
+  font-style: italic;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: oklch(0.22 0.04 50);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.note-card__note {
+  width: 100%;
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: oklch(0.22 0.04 50);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.note-card__note::placeholder {
+  font-style: italic;
+  color: oklch(0.42 0.05 60 / 0.7);
+}
+.note-card__actions {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--dur-base, 200ms) var(--ease-out);
+}
+.note-card__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.note-card__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid oklch(0.18 0.04 60 / 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    transform var(--dur-fast, 120ms) var(--ease-out),
+    border-color var(--dur-fast, 120ms) var(--ease-out);
+}
+.note-card__swatch:hover,
+.note-card__swatch:focus-visible {
+  transform: scale(1.15);
+  border-color: oklch(0.18 0.04 60);
+  outline: none;
+}
+.note-card__swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--note-border, oklch(0.18 0.04 60));
+}
+.note-card__swatch[data-color="yellow"] {
+  background: oklch(0.93 0.1 95);
+}
+.note-card__swatch[data-color="mint"] {
+  background: oklch(0.9 0.07 165);
+}
+.note-card__swatch[data-color="rose"] {
+  background: oklch(0.91 0.07 25);
+}
+.note-card__swatch[data-color="lavender"] {
+  background: oklch(0.9 0.06 295);
+}
+.note-card__swatch[data-color="peach"] {
+  background: oklch(0.91 0.08 60);
+}
+html[data-theme="dark"] .note-card__swatch {
+  border-color: oklch(0.18 0.04 60 / 0.55);
+}
+html[data-theme="dark"] .note-card__swatch:hover,
+html[data-theme="dark"] .note-card__swatch:focus-visible {
+  border-color: oklch(0.1 0.04 60);
+}
+.note-stack:hover .note-card__actions,
+.note-stack:focus-within .note-card__actions,
+.note-stack--pinned .note-card__actions {
+  opacity: 1;
+}
+.note-card__regen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid oklch(0.32 0.04 50 / 0.32);
+  background: oklch(1 0 0 / 0.45);
+  color: oklch(0.22 0.04 50);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast, 120ms) var(--ease-out),
+    border-color var(--dur-fast, 120ms) var(--ease-out),
+    color var(--dur-fast, 120ms) var(--ease-out);
+}
+.note-card__regen:hover,
+.note-card__regen:focus-visible {
+  background: oklch(0.22 0.04 50);
+  border-color: oklch(0.22 0.04 50);
+  color: oklch(0.97 0.005 85);
+  outline: none;
+}
+.note-card__regen[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+html[data-theme="dark"] .note-card__regen {
+  border-color: oklch(0.2 0.05 50 / 0.42);
+  background: oklch(0 0 0 / 0.1);
+  color: oklch(0.18 0.04 55);
+}
+html[data-theme="dark"] .note-card__regen:hover,
+html[data-theme="dark"] .note-card__regen:focus-visible {
+  background: oklch(0.18 0.04 55);
+  border-color: oklch(0.18 0.04 55);
+  color: oklch(0.95 0.18 100);
+}
+.note-card__remove {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: transparent;
+  color: oklch(0.32 0.04 50 / 0.7);
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  transition:
+    opacity var(--dur-base, 200ms) var(--ease-out),
+    background var(--dur-fast, 120ms) var(--ease-out);
+}
+.note-card__remove:hover,
+.note-card__remove:focus-visible {
+  background: oklch(0 0 0 / 0.06);
+  color: oklch(0.22 0.05 40);
+  opacity: 1;
+}
+.note-stack:hover .note-card,
+.note-stack:focus-within .note-card,
+.note-stack--pinned .note-card {
+  margin-top: 10px;
+  height: auto;
+  transform: none;
+}
+.note-stack:hover .note-card:first-child,
+.note-stack:focus-within .note-card:first-child,
+.note-stack--pinned .note-card:first-child {
+  margin-top: 0;
+}
+.note-stack:hover .note-card__quote,
+.note-stack:focus-within .note-card__quote,
+.note-stack--pinned .note-card__quote,
+.note-stack:hover .note-card__note,
+.note-stack:focus-within .note-card__note,
+.note-stack--pinned .note-card__note {
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.note-stack:hover .note-card__note,
+.note-stack:focus-within .note-card__note,
+.note-stack--pinned .note-card__note {
+  resize: vertical;
+  min-height: 3.5rem;
+}
+.note-stack:hover .note-card__remove,
+.note-stack:focus-within .note-card__remove,
+.note-stack--pinned .note-card__remove {
+  opacity: 1;
+}
+.note-card:nth-child(odd) {
+  --rot: -0.5deg;
+}
+.note-card:nth-child(even) {
+  --rot: 0.4deg;
+}
+.note-stack:hover .note-card,
+.note-stack:focus-within .note-card,
+.note-stack--pinned .note-card {
+  --rot: 0deg;
+}
+
+/* Dark mode: paleta neón sobre ink negro. Border invertido (cream en
+   dark, ink oscuro en light) para que la pila se delimite cuando hay
+   varias cards apiladas y los bordes se solapen. */
+html[data-theme="dark"] .note-card {
+  --note-from: oklch(0.92 0.21 102);
+  --note-to: oklch(0.86 0.23 96);
+  --note-ink: oklch(0.18 0.04 60);
+  --note-quote-ink: oklch(0.18 0.05 50);
+  /* Border: cream pleno + 1.5px en dark — antes (oklch 0.96 / 1px)
+     se confundía con el halo amarillo. */
+  --note-border: oklch(0.99 0.005 85);
+  --note-border-w: 1.5px;
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.55),
+    0 18px 36px oklch(0.85 0.2 100 / 0.18),
+    0 16px 28px oklch(0 0 0 / 0.45);
+}
+html[data-theme="dark"] .note-card[data-color="mint"] {
+  --note-from: oklch(0.86 0.2 165);
+  --note-to: oklch(0.8 0.22 162);
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.55),
+    0 18px 36px oklch(0.78 0.22 165 / 0.18),
+    0 16px 28px oklch(0 0 0 / 0.45);
+}
+html[data-theme="dark"] .note-card[data-color="rose"] {
+  --note-from: oklch(0.84 0.2 25);
+  --note-to: oklch(0.78 0.22 22);
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.55),
+    0 18px 36px oklch(0.78 0.22 25 / 0.18),
+    0 16px 28px oklch(0 0 0 / 0.45);
+}
+html[data-theme="dark"] .note-card[data-color="lavender"] {
+  --note-from: oklch(0.84 0.18 295);
+  --note-to: oklch(0.78 0.2 292);
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.55),
+    0 18px 36px oklch(0.78 0.2 295 / 0.18),
+    0 16px 28px oklch(0 0 0 / 0.45);
+}
+html[data-theme="dark"] .note-card[data-color="peach"] {
+  --note-from: oklch(0.88 0.2 60);
+  --note-to: oklch(0.82 0.22 55);
+  box-shadow:
+    0 2px 6px oklch(0 0 0 / 0.55),
+    0 18px 36px oklch(0.82 0.22 60 / 0.18),
+    0 16px 28px oklch(0 0 0 / 0.45);
+}
+html[data-theme="dark"] .note-card__quote {
+  color: oklch(0.18 0.05 50);
+  border-left-color: oklch(0.42 0.18 35);
+}
+html[data-theme="dark"] .note-card__note {
+  color: oklch(0.16 0.04 55);
+}
+html[data-theme="dark"] .note-card__note::placeholder {
+  color: oklch(0.3 0.06 55 / 0.7);
+}
+html[data-theme="dark"] .note-card__remove {
+  color: oklch(0.2 0.05 55 / 0.78);
+}
+html[data-theme="dark"] .note-card__remove:hover,
+html[data-theme="dark"] .note-card__remove:focus-visible {
+  background: oklch(0 0 0 / 0.12);
+  color: oklch(0.12 0.05 50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-card {
+    transition: none;
+  }
+}
+
+/* magicui animated-theme-toggler: cuando esta activo, deshabilita la
+   animacion default del root para que el clip-path sea la unica
+   transicion visible. Scopeada a `data-magicui-theme-vt="active"` que
+   el componente setea solo durante el toggle, asi NO matamos el
+   crossfade global de navegacion entre rutas. */
+html[data-magicui-theme-vt="active"]::view-transition-old(root),
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ───────────── Heatmap de contribuciones (admin user detail) ─────────────────
+   Theming de react-calendar-heatmap: la libreria por default usa colores
+   tipo GitHub. Lo enganchamos a los tokens del DS — empty es paper-sunk,
+   los 4 escalones progresivamente saturan accent terracota. En dark mode
+   empty pasa a ink-sunk y la escala invierte tonalidad. */
+.user-heatmap .react-calendar-heatmap text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--ink-3);
+}
+.user-heatmap .react-calendar-heatmap rect {
+  rx: 2;
+  ry: 2;
+}
+.user-heatmap .color-empty {
+  fill: oklch(from var(--bg-sunk) l c h);
+  stroke: oklch(0 0 0 / 0.04);
+  stroke-width: 1;
+}
+.user-heatmap .color-scale-1 {
+  fill: oklch(0.86 0.06 35);
+}
+.user-heatmap .color-scale-2 {
+  fill: oklch(0.76 0.1 35);
+}
+.user-heatmap .color-scale-3 {
+  fill: oklch(0.68 0.13 35);
+}
+.user-heatmap .color-scale-4 {
+  fill: oklch(0.58 0.16 35);
+}
+.user-heatmap .react-calendar-heatmap rect:hover {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.user-heatmap__legend-cell {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+/* Tooltip propio del heatmap — posicionado absolute en el wrapper,
+   centrado horizontalmente (translate -50%) y "flotando" sobre la
+   celda hover. Pequeña flecha al pie para anclar visualmente. */
+.user-heatmap__tooltip {
+  position: absolute;
+  z-index: 50;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px oklch(0 0 0 / 0.18);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+}
+.user-heatmap__tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.user-heatmap__tooltip-count {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.user-heatmap__tooltip-count strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--accent-ink);
+  margin-right: 2px;
+}
+.user-heatmap__tooltip-date {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+.user-heatmap__legend-cell.color-empty {
+  background: oklch(from var(--bg-sunk) l c h);
+}
+.user-heatmap__legend-cell.color-scale-1 {
+  background: oklch(0.86 0.06 35);
+}
+.user-heatmap__legend-cell.color-scale-2 {
+  background: oklch(0.76 0.1 35);
+}
+.user-heatmap__legend-cell.color-scale-3 {
+  background: oklch(0.68 0.13 35);
+}
+.user-heatmap__legend-cell.color-scale-4 {
+  background: oklch(0.58 0.16 35);
+}
+
+html[data-theme="dark"] .user-heatmap .color-empty {
+  fill: oklch(0.14 0.005 70);
+  stroke: oklch(1 0 0 / 0.04);
+}
+html[data-theme="dark"] .user-heatmap .color-scale-1 {
+  fill: oklch(0.32 0.05 35);
+}
+html[data-theme="dark"] .user-heatmap .color-scale-2 {
+  fill: oklch(0.45 0.1 35);
+}
+html[data-theme="dark"] .user-heatmap .color-scale-3 {
+  fill: oklch(0.58 0.14 35);
+}
+html[data-theme="dark"] .user-heatmap .color-scale-4 {
+  fill: oklch(0.72 0.17 35);
+}
+html[data-theme="dark"] .user-heatmap__legend-cell.color-empty {
+  background: oklch(0.14 0.005 70);
+}
+html[data-theme="dark"] .user-heatmap__legend-cell.color-scale-1 {
+  background: oklch(0.32 0.05 35);
+}
+html[data-theme="dark"] .user-heatmap__legend-cell.color-scale-2 {
+  background: oklch(0.45 0.1 35);
+}
+html[data-theme="dark"] .user-heatmap__legend-cell.color-scale-3 {
+  background: oklch(0.58 0.14 35);
+}
+html[data-theme="dark"] .user-heatmap__legend-cell.color-scale-4 {
+  background: oklch(0.72 0.17 35);
+}

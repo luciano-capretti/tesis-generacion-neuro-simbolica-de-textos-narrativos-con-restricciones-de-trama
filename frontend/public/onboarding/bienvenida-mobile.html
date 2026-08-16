@@ -1,0 +1,2243 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bienvenida · Taller de cuentos</title>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: oklch(0.975 0.008 85);
+        --paper-2: oklch(0.955 0.01 85);
+        --surface: oklch(0.995 0.003 85);
+        --ink: oklch(0.14 0.015 75);
+        --ink-mute: oklch(0.42 0.012 75);
+        --accent: oklch(0.52 0.14 38);
+        --accent-ink: oklch(0.42 0.14 38);
+        --accent-soft: oklch(0.94 0.035 38);
+        --font-display: "Fraunces", ui-serif, Georgia, serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-display);
+        overflow: hidden;
+      }
+      .stage {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+      }
+      .frame {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: 100vw;
+        overflow: hidden;
+        background: var(--paper);
+      }
+      /* paper grain overlay */
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.07;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.10  0 0 0 0 0.08  0 0 0 0.6 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 22px 110px;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+      /* common typography */
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+        font-size: clamp(11px, 1.1vw, 14px);
+        color: var(--ink-mute);
+        display: inline-flex;
+        align-items: center;
+        gap: 1.2em;
+      }
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        display: inline-block;
+        height: 1px;
+        width: 2em;
+        background: var(--ink-mute);
+        opacity: 0.55;
+      }
+      h1.display,
+      h2.display {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.022em;
+        line-height: 1.02;
+        margin: 0;
+        color: var(--ink);
+      }
+      h1.display {
+        font-size: clamp(32px, 8.5vw, 46px);
+        white-space: normal !important;
+      }
+      h2.display {
+        font-size: clamp(24px, 6.2vw, 34px);
+      }
+      .subline {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(14px, 3.8vw, 17px);
+        color: var(--ink-mute);
+        max-width: 30ch;
+        margin: 0;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 10.5px !important;
+      }
+
+      /* hairline rule */
+      .rule {
+        display: block;
+        height: 2px;
+        background: var(--accent);
+        width: 80px;
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+
+      /* app mark */
+      .mark {
+        width: clamp(54px, 14vw, 80px);
+        height: auto;
+        color: var(--accent);
+      }
+
+      /* ink bloom */
+      .ink-bloom {
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, var(--accent) 0%, transparent 65%);
+        filter: blur(14px);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -50%) scale(0.4);
+        mix-blend-mode: multiply;
+      }
+
+      /* mouse cursor overlay (S2) — mobile, un poco más grande para legibilidad */
+      .cursor {
+        position: absolute;
+        width: 26px;
+        height: 32px;
+        opacity: 0;
+        pointer-events: none;
+        color: oklch(0.22 0.02 75);
+        filter: drop-shadow(0 4px 6px oklch(0 0 0 / 0.22));
+        z-index: 5;
+        will-change: left, top, transform, opacity;
+        transform: translate(-4px, -2px);
+      }
+      .cursor svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* preset card */
+      .preset-card {
+        background: var(--surface);
+        border: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+        padding: 18px 22px;
+        border-radius: 3px;
+        width: min(340px, 86vw);
+        box-shadow: 0 14px 32px oklch(0 0 0 / 0.08);
+        text-align: left;
+      }
+      .preset-card .label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+      }
+      /* Prefill de la consigna: barras placeholder fijas, sin datos instanciados
+         (mismo lenguaje visual que las ph-line de los cuentos) */
+      .preset-card .cline {
+        display: block;
+        height: 8px;
+        border-radius: 2px;
+        background: color-mix(in oklch, var(--ink) 20%, transparent);
+      }
+      .preset-card .consigna-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-top: 12px;
+      }
+      .preset-card .consigna-cast {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .preset-card .consigna-sep {
+        height: 1px;
+        background: color-mix(in oklch, var(--ink) 10%, transparent);
+        margin: 16px 0 14px;
+      }
+
+      /* letterpress button */
+      .letterpress {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 14px 28px;
+        background: var(--accent);
+        color: var(--paper);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        border: 0;
+        border-radius: 3px;
+        box-shadow:
+          inset 0 0 0 1px oklch(1 0 0 / 0.32),
+          inset 0 0 0 4px var(--accent),
+          inset 0 0 0 5px oklch(1 0 0 / 0.55),
+          0 8px 22px oklch(0 0 0 / 0.18);
+      }
+      .letterpress.big {
+        padding: 18px 36px;
+        font-size: 15px;
+        letter-spacing: 0.26em;
+      }
+
+      /* folio pages — apiladas en mobile */
+      .pages {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 12px;
+        align-items: center;
+        width: 100%;
+      }
+      .page {
+        width: min(88vw, 320px);
+        height: clamp(170px, 26vh, 210px);
+        background: var(--surface);
+        border: 1px solid color-mix(in oklch, var(--ink) 10%, transparent);
+        box-shadow:
+          0 1px 0 oklch(0 0 0 / 0.04),
+          0 16px 32px oklch(0 0 0 / 0.1);
+        position: relative;
+        padding: 14px;
+        overflow: hidden;
+      }
+      .page::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--accent);
+        opacity: 0.85;
+      }
+      .page .folio {
+        font-family: var(--font-display);
+        font-style: italic;
+        color: var(--accent);
+        font-size: 38px;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .page .folio-meta {
+        font-family: var(--font-mono);
+        font-size: 8.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        color: var(--ink-mute);
+        margin-top: 4px;
+      }
+      .placeholder {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 72px;
+        bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .ph-line {
+        position: relative;
+        height: 5px;
+        border-radius: 2px;
+        background: color-mix(in oklch, var(--ink) 10%, transparent);
+        overflow: hidden;
+        opacity: 0;
+      }
+      .ph-fill {
+        position: absolute;
+        inset: 0;
+        background: color-mix(in oklch, var(--ink) 32%, transparent);
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+      /* Pre-filled placeholder (scene 3): lines visible + bars fully drawn at scene start */
+      .placeholder.prefilled .ph-line {
+        opacity: 1;
+      }
+      .placeholder.prefilled .ph-fill {
+        transform: scaleX(1);
+      }
+
+      /* Typewriter caret at end of last placeholder line (scene 2) */
+      .ph-line.last {
+        overflow: visible;
+      }
+      .ph-caret {
+        position: absolute;
+        right: -11px;
+        top: 50%;
+        width: 6px;
+        height: 13px;
+        background: var(--accent);
+        border-radius: 1px;
+        opacity: 0;
+        transform: translateY(-50%);
+      }
+      @keyframes caret-blink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .ph-caret.live {
+        animation: caret-blink 0.55s steps(1) infinite;
+      }
+
+      /* Reading scan: a horizontal accent ruler that crosses the page top-to-bottom */
+      .read-scan {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        height: 16px;
+        top: 80px;
+        border-radius: 8px;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          color-mix(in oklch, var(--accent) 34%, transparent) 50%,
+          transparent 100%
+        );
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        opacity: 0;
+        will-change: top, opacity;
+      }
+
+      /* Stamp cluster: ribbon underneath, seal centered on top (scene 5) */
+      .stamp-cluster {
+        position: relative;
+        width: 90%;
+        margin: 6px auto 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 160px;
+      }
+
+      /* B) Ink mark: huella tenue de tinta absorbida que queda debajo del sello */
+      .ink-mark {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          color-mix(in oklch, var(--accent) 26%, transparent) 0%,
+          color-mix(in oklch, var(--accent) 14%, transparent) 38%,
+          transparent 70%
+        );
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        z-index: 0;
+      }
+
+      /* C) Stamp rays: rayas de impacto que saltan en abanico */
+      .stamp-rays {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .stamp-rays .ray {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3px;
+        height: 22px;
+        background: var(--accent);
+        border-radius: 2px;
+        transform-origin: center 0;
+        opacity: 0;
+      }
+
+      /* Outro: cheatsheet de atajos de teclado — oculto en mobile (touch only) */
+      .shortcuts {
+        display: none !important;
+      }
+      /* (mantenemos las reglas siguientes por si alguna vez se vuelven a habilitar) */
+      .shortcuts-legacy {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        column-gap: 22px;
+        row-gap: 10px;
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+      }
+      .shortcuts .shortcut {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .shortcuts .shortcut + .shortcut::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: color-mix(in oklch, var(--accent) 45%, transparent);
+        margin-right: 14px;
+      }
+      .shortcuts kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 7px;
+        background: color-mix(in oklch, var(--paper) 96%, var(--ink) 4%);
+        color: var(--ink);
+        border: 1px solid color-mix(in oklch, var(--ink) 18%, transparent);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        line-height: 1;
+        letter-spacing: 0;
+        text-transform: none;
+        box-shadow: 0 1px 0 oklch(0 0 0 / 0.04);
+      }
+      .shortcuts kbd.wide {
+        padding: 0 12px;
+      }
+
+      /* D) Línea de cierre narrativa */
+      .closing-line {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: clamp(15px, 1.5vw, 19px);
+        color: var(--ink-mute);
+        text-align: center;
+        margin: 18px 0 0;
+        opacity: 0;
+      }
+      .closing-line::before,
+      .closing-line::after {
+        content: "·";
+        margin: 0 0.7em;
+        color: var(--accent);
+      }
+
+      /* blinded seal */
+      .seal {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: color-mix(in oklch, var(--paper) 92%, var(--accent) 8%);
+        box-shadow:
+          inset 0 0 0 6px var(--paper),
+          inset 0 0 0 7px var(--accent),
+          0 10px 24px oklch(0 0 0 / 0.16);
+        color: var(--accent);
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        line-height: 1.4;
+        opacity: 0;
+      }
+      .seal.big {
+        width: 140px;
+        height: 140px;
+        font-size: 11px;
+      }
+      .seal.big span {
+        font-size: 13px !important;
+        letter-spacing: 0.2em !important;
+      }
+
+      /* scorecard */
+      .scorecard {
+        background: var(--surface);
+        border: 1px solid color-mix(in oklch, var(--ink) 12%, transparent);
+        width: min(92vw, 360px);
+        padding: 12px 16px;
+        box-shadow: 0 12px 28px oklch(0 0 0 / 0.1);
+      }
+      /* Mobile: header oculto, criterio arriba y debajo una fila full-width por
+         cuento (CUENTO A / CUENTO B apilados) — a este ancho dos celdas lado a
+         lado dejaban labels y dots ilegibles */
+      .scorecard-header {
+        display: none;
+      }
+      .scorecard .row {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "crit"
+          "cellA"
+          "cellB";
+        gap: 6px;
+        padding: 7px 0;
+        opacity: 0;
+      }
+      .scorecard .row + .row {
+        border-top: 1px dotted color-mix(in oklch, var(--ink) 18%, transparent);
+      }
+      .scorecard .crit-cell {
+        grid-area: crit;
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+      }
+      .scorecard .crit-cell .num {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--accent);
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+      .scorecard .crit-cell .crit {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 19px;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .scorecard .cell[data-side="a"] {
+        grid-area: cellA;
+      }
+      .scorecard .cell[data-side="b"] {
+        grid-area: cellB;
+      }
+      .scorecard .cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 10px;
+        background: color-mix(in oklch, var(--ink) 3%, transparent);
+        border-radius: 4px;
+        position: relative;
+      }
+      .scorecard .cell::before {
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        font-weight: 500;
+        flex: none;
+        width: 64px;
+      }
+      .scorecard .cell[data-side="a"]::before {
+        content: "Cuento A";
+      }
+      .scorecard .cell[data-side="b"]::before {
+        content: "Cuento B";
+      }
+      /* En el HTML la celda B viene espejada (score antes que dots, herencia del
+         layout simétrico de desktop); acá ambas filas se leen igual: label → dots → score */
+      .scorecard .cell[data-side="b"] .dots {
+        order: 1;
+      }
+      .scorecard .cell[data-side="b"] .score {
+        order: 2;
+      }
+      .row .score {
+        margin-left: auto;
+      }
+      .row .dots {
+        display: inline-flex;
+        gap: 3px;
+      }
+      .row .dot {
+        width: 6.5px;
+        height: 6.5px;
+        border-radius: 50%;
+        background: color-mix(in oklch, var(--ink) 14%, transparent);
+        transform: scale(0.6);
+      }
+      .row .dot.on {
+        background: var(--accent);
+        transform: scale(1);
+      }
+      .row .score {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: 23px;
+        color: var(--accent);
+        text-align: center;
+        letter-spacing: -0.02em;
+        transform: scale(0.6);
+        opacity: 0;
+        min-width: 22px;
+        line-height: 1;
+      }
+
+      /* approval ribbon */
+      .ribbon {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 24%;
+        width: 100%;
+        background: var(--accent);
+        color: var(--paper);
+        padding: 12px 0;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        box-shadow: 0 14px 30px oklch(0 0 0 / 0.18);
+        opacity: 0;
+      }
+
+      /* outro pulse */
+      @keyframes softpulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.025);
+        }
+      }
+      .pulsing {
+        animation: softpulse 2.4s ease-in-out infinite;
+      }
+
+      .help-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.6em;
+        height: 1.6em;
+        background: var(--accent);
+        color: var(--paper);
+        border-radius: 50%;
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 0.85em;
+        margin: 0 0.15em;
+        vertical-align: middle;
+        box-shadow: 0 4px 10px oklch(0 0 0 / 0.18);
+        transform-origin: center center;
+      }
+      @keyframes pillpulse {
+        0% {
+          transform: scale(1);
+          box-shadow:
+            0 4px 10px oklch(0 0 0 / 0.18),
+            0 0 0 0 color-mix(in oklch, var(--accent) 55%, transparent);
+        }
+        45% {
+          transform: scale(1.22);
+          box-shadow:
+            0 4px 10px oklch(0 0 0 / 0.18),
+            0 0 0 14px color-mix(in oklch, var(--accent) 0%, transparent);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow:
+            0 4px 10px oklch(0 0 0 / 0.18),
+            0 0 0 0 color-mix(in oklch, var(--accent) 0%, transparent);
+        }
+      }
+      .help-pill.pulse-once {
+        animation: pillpulse 0.95s ease-out 1;
+      }
+
+      /* controls */
+      .controls {
+        position: fixed;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+      }
+      .controls.tl {
+        top: 14px;
+        left: 14px;
+      }
+      .controls.tr {
+        top: 14px;
+        right: 14px;
+      }
+      .controls button {
+        background: transparent;
+        border: 1px solid color-mix(in oklch, var(--ink) 16%, transparent);
+        color: inherit;
+        font: inherit;
+        padding: 8px 14px;
+        border-radius: 2px;
+        cursor: pointer;
+      }
+      .controls button:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      /* Icon button (mute/unmute) */
+      .icon-btn {
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 0;
+      }
+      .icon-btn svg {
+        display: block;
+        width: 30px;
+        height: 30px;
+      }
+      .icon-btn .wave,
+      .icon-btn .mute-slash {
+        transition:
+          opacity 0.18s ease,
+          transform 0.18s ease;
+        transform-origin: center;
+      }
+      .icon-btn .mute-slash {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      .icon-btn.muted .wave {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      .icon-btn.muted .mute-slash {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Step indicator (paso N/4) + label */
+      .step-indicator {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        pointer-events: none;
+        z-index: 55;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        padding: 0 20px;
+      }
+      .step-label {
+        font-size: 9.5px !important;
+        letter-spacing: 0.24em !important;
+      }
+      .step-indicator.visible {
+        opacity: 1;
+      }
+      .step-dots {
+        display: inline-flex;
+        gap: 11px;
+        align-items: center;
+        justify-content: center;
+      }
+      .step-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: color-mix(in oklch, var(--ink) 20%, transparent);
+        transition:
+          background 0.3s ease,
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .step-dot.done {
+        background: color-mix(in oklch, var(--accent) 55%, transparent);
+      }
+      .step-dot.active {
+        background: var(--accent);
+        transform: scale(1.4);
+        box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 16%, transparent);
+      }
+      .step-label {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        text-align: center;
+      }
+
+      /* VHS-style time bar */
+      .timebar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: color-mix(in oklch, var(--ink) 7%, transparent);
+        pointer-events: none;
+        z-index: 60;
+      }
+      .timebar .fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          color-mix(in oklch, var(--accent) 65%, transparent) 0%,
+          var(--accent) 100%
+        );
+      }
+
+      /* Outro actions: Empezar + Volver a ver — vertical en mobile */
+      .outro-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: min(82vw, 320px);
+      }
+      .letterpress.big {
+        padding: 16px 28px !important;
+        font-size: 14px !important;
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 18px;
+        background: transparent;
+        color: var(--ink-mute);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        border: 1px solid color-mix(in oklch, var(--ink) 18%, transparent);
+        border-radius: 3px;
+        cursor: pointer;
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease,
+          background 0.2s ease;
+      }
+      .btn-secondary:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+        background: color-mix(in oklch, var(--ink) 3%, transparent);
+      }
+      .btn-secondary svg {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Pause overlay (espacio) */
+      .pause-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        background: color-mix(in oklch, var(--paper) 93%, transparent);
+        padding: 12px 22px;
+        border: 1px solid color-mix(in oklch, var(--ink) 16%, transparent);
+        border-radius: 3px;
+        pointer-events: none;
+        z-index: 70;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .pause-overlay.visible {
+        opacity: 1;
+      }
+
+      /* Flying ? pill (clon que viaja al rincón inferior derecho) */
+      .help-pill-fly {
+        position: absolute;
+        z-index: 65;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: var(--accent);
+        color: var(--paper);
+        border-radius: 50%;
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1;
+        box-shadow: 0 6px 16px oklch(0 0 0 / 0.22);
+        pointer-events: none;
+        opacity: 0;
+        top: 0;
+        left: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulsing {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="frame" id="frame" aria-label="Onboarding del evaluador">
+        <!-- SCENE 1 — Cabecera -->
+        <section class="scene" id="s1" style="gap: 22px">
+          <svg
+            class="mark"
+            id="s1-mark"
+            viewBox="0 0 80 80"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M10 18 Q40 12 70 18 L70 62 Q40 56 10 62 Z" />
+            <path d="M40 18 V62" />
+            <path d="M20 30 Q30 28 38 30" />
+            <path d="M42 30 Q50 28 60 30" />
+            <path d="M20 40 Q30 38 38 40" />
+            <path d="M42 40 Q50 38 60 40" />
+          </svg>
+          <span class="rule" id="s1-rule"></span>
+          <h1 class="display" id="s1-title" style="white-space: nowrap"></h1>
+          <span class="eyebrow" id="s1-eye">EVALUADOR · INVITADO</span>
+        </section>
+
+        <!-- SCENE 2 — Generar -->
+        <section class="scene" id="s2" style="gap: 18px">
+          <span class="eyebrow" id="s2-eye">PASO 01 — GENERÁS UN PAR</span>
+          <h2 class="display" id="s2-title" style="text-align: center; max-width: 20ch">
+            Trama y personajes. Dos cuentos.
+          </h2>
+          <div class="preset-card" id="s2-preset">
+            <div class="label">Trama</div>
+            <div class="consigna-lines">
+              <span class="cline" style="width: 96%"></span>
+              <span class="cline" style="width: 72%"></span>
+            </div>
+            <div class="consigna-sep"></div>
+            <div class="label">Personajes</div>
+            <div class="consigna-cast">
+              <span class="cline" style="width: 64px"></span>
+              <span class="cline" style="width: 88px"></span>
+              <span class="cline" style="width: 56px"></span>
+            </div>
+          </div>
+          <button class="letterpress" id="s2-btn" type="button">Generar</button>
+          <div class="pages" id="s2-pages" style="opacity: 0">
+            <div class="page" id="s2-page-a">
+              <div class="folio">I</div>
+              <div class="folio-meta">CUENTO A</div>
+              <div class="placeholder" id="s2-ph-a">
+                <span class="ph-line" style="width: 92%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 88%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 95%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 78%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 90%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 85%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 96%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 72%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 94%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 89%"><span class="ph-fill"></span></span>
+                <span class="ph-line last" style="width: 58%"
+                  ><span class="ph-fill"></span><span class="ph-caret"></span
+                ></span>
+              </div>
+            </div>
+            <div class="page" id="s2-page-b">
+              <div class="folio">II</div>
+              <div class="folio-meta">CUENTO B</div>
+              <div class="placeholder" id="s2-ph-b">
+                <span class="ph-line" style="width: 88%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 94%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 91%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 82%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 96%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 84%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 90%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 76%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 92%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 87%"><span class="ph-fill"></span></span>
+                <span class="ph-line last" style="width: 68%"
+                  ><span class="ph-fill"></span><span class="ph-caret"></span
+                ></span>
+              </div>
+            </div>
+          </div>
+          <div class="cursor" id="s2-cursor">
+            <svg viewBox="0 0 22 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M2 2 L2 22 L7.5 17.2 L11 25.4 L14 24.2 L10.5 16 L18 15.6 Z"
+                fill="#ffffff"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </section>
+
+        <!-- SCENE 3 — Leer (blinded) -->
+        <section class="scene" id="s3" style="gap: 30px">
+          <span class="eyebrow" id="s3-eye">PASO 02 — LEÉS AMBOS, A CIEGAS</span>
+          <h2 class="display" id="s3-title" style="text-align: center; max-width: 22ch">
+            Leés los dos sin saber quién escribió cada uno.
+          </h2>
+          <div class="pages" id="s3-pages" style="position: relative">
+            <div class="page" id="s3-page-a">
+              <div class="folio">I</div>
+              <div class="folio-meta">CUENTO A</div>
+              <div class="placeholder prefilled" id="s3-ph-a">
+                <span class="ph-line" style="width: 92%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 88%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 95%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 78%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 90%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 85%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 96%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 72%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 94%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 89%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 58%"><span class="ph-fill"></span></span>
+              </div>
+              <span class="read-scan" id="s3-scan-a"></span>
+            </div>
+            <div class="page" id="s3-page-b">
+              <div class="folio">II</div>
+              <div class="folio-meta">CUENTO B</div>
+              <div class="placeholder prefilled" id="s3-ph-b">
+                <span class="ph-line" style="width: 88%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 94%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 91%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 82%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 96%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 84%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 90%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 76%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 92%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 87%"><span class="ph-fill"></span></span>
+                <span class="ph-line" style="width: 68%"><span class="ph-fill"></span></span>
+              </div>
+              <span class="read-scan" id="s3-scan-b"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCENE 4 — Puntuar -->
+        <section class="scene" id="s4" style="gap: 22px">
+          <span class="eyebrow" id="s4-eye">PASO 03 — PUNTUÁS 5 CRITERIOS</span>
+          <h2 class="display" id="s4-title" style="text-align: center; max-width: 22ch">
+            Puntuás cada cuento.
+          </h2>
+          <div class="scorecard" id="s4-card">
+            <div class="scorecard-header">
+              <span class="col-head a">Cuento A</span>
+              <span></span>
+              <span class="col-head b">Cuento B</span>
+            </div>
+            <div class="row" data-row="0" data-target-a="8" data-target-b="6">
+              <div class="cell" data-side="a">
+                <span class="dots"></span><span class="score">8</span>
+              </div>
+              <div class="crit-cell"><span class="crit">Sentido</span></div>
+              <div class="cell" data-side="b">
+                <span class="score">6</span><span class="dots"></span>
+              </div>
+            </div>
+            <div class="row" data-row="1" data-target-a="7" data-target-b="9">
+              <div class="cell" data-side="a">
+                <span class="dots"></span><span class="score">7</span>
+              </div>
+              <div class="crit-cell"><span class="crit">Originalidad</span></div>
+              <div class="cell" data-side="b">
+                <span class="score">9</span><span class="dots"></span>
+              </div>
+            </div>
+            <div class="row" data-row="2" data-target-a="9" data-target-b="7">
+              <div class="cell" data-side="a">
+                <span class="dots"></span><span class="score">9</span>
+              </div>
+              <div class="crit-cell"><span class="crit">Naturalidad</span></div>
+              <div class="cell" data-side="b">
+                <span class="score">7</span><span class="dots"></span>
+              </div>
+            </div>
+            <div class="row" data-row="3" data-target-a="6" data-target-b="8">
+              <div class="cell" data-side="a">
+                <span class="dots"></span><span class="score">6</span>
+              </div>
+              <div class="crit-cell"><span class="crit">Personajes</span></div>
+              <div class="cell" data-side="b">
+                <span class="score">8</span><span class="dots"></span>
+              </div>
+            </div>
+            <div class="row" data-row="4" data-target-a="8" data-target-b="7">
+              <div class="cell" data-side="a">
+                <span class="dots"></span><span class="score">8</span>
+              </div>
+              <div class="crit-cell"><span class="crit">Cierre</span></div>
+              <div class="cell" data-side="b">
+                <span class="score">7</span><span class="dots"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCENE 5 — Aprobar -->
+        <section class="scene" id="s5" style="gap: 26px">
+          <span class="eyebrow" id="s5-eye">PASO 04 — ENVIÁS LA EVALUACIÓN</span>
+          <h2 class="display" id="s5-title" style="text-align: center; max-width: 22ch">
+            Tu lectura calibra la herramienta.
+          </h2>
+          <div class="stamp-cluster" id="s5-cluster">
+            <div
+              class="ribbon"
+              id="s5-ribbon"
+              style="position: relative; bottom: auto; left: auto; transform: none; width: 100%"
+            >
+              Enviar evaluación
+            </div>
+            <div class="ink-mark" id="s5-ink"></div>
+            <div
+              class="seal big"
+              id="s5-seal"
+              style="position: absolute; left: 50%; top: 50%; z-index: 2"
+            >
+              <span style="font-size: 17px; letter-spacing: 0.26em">Evaluado</span>
+            </div>
+            <div class="stamp-rays" id="s5-rays" aria-hidden="true">
+              <span class="ray"></span><span class="ray"></span> <span class="ray"></span
+              ><span class="ray"></span> <span class="ray"></span><span class="ray"></span>
+              <span class="ray"></span><span class="ray"></span>
+            </div>
+          </div>
+          <p class="closing-line" id="s5-closing">Tu lectura queda registrada en el taller</p>
+        </section>
+
+        <!-- SCENE 6 — Outro -->
+        <section class="scene" id="s6" style="gap: 18px">
+          <div class="outro-actions" id="s6-actions">
+            <button class="letterpress big pulsing" id="s6-btn" type="button">Empezar</button>
+            <button
+              class="btn-secondary"
+              id="replayBtn"
+              type="button"
+              title="Volver a reproducir desde el inicio (R)"
+              aria-label="Volver a ver el onboarding"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 12 a8.5 8.5 0 1 0 2.6 -6.1" />
+                <path d="M3.5 4 v5 h5" />
+              </svg>
+              Volver a ver
+            </button>
+          </div>
+          <div class="shortcuts" id="s6-sub" aria-label="Atajos de teclado">
+            <span class="shortcut"><kbd class="wide">ESC</kbd><span>Saltar</span></span>
+            <span class="shortcut"><kbd class="wide">Espacio</kbd><span>Pausa</span></span>
+            <span class="shortcut"><kbd>←</kbd><kbd>→</kbd><span>Cambiar paso</span></span>
+            <span class="shortcut"><kbd>R</kbd><span>Replay</span></span>
+          </div>
+          <p
+            class="subline"
+            id="s6-help"
+            style="font-size: 14.5px; line-height: 1.45; max-width: 32ch; margin-top: 14px"
+          >
+            Volvé a verlo cuando quieras desde el botón <span class="help-pill">?</span> abajo a la
+            derecha.
+          </p>
+          <div class="cursor" id="s6-cursor">
+            <svg viewBox="0 0 22 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M2 2 L2 22 L7.5 17.2 L11 25.4 L14 24.2 L10.5 16 L18 15.6 Z"
+                fill="#ffffff"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </section>
+
+        <div class="step-indicator" id="stepIndicator" aria-hidden="true" aria-live="polite">
+          <div class="step-dots">
+            <span class="step-dot" data-step="0"></span>
+            <span class="step-dot" data-step="1"></span>
+            <span class="step-dot" data-step="2"></span>
+            <span class="step-dot" data-step="3"></span>
+          </div>
+          <div class="step-label" id="stepLabel">PASO 01 · GENERÁS UN PAR</div>
+        </div>
+
+        <div class="pause-overlay" id="pauseOverlay" aria-hidden="true">
+          Pausado · espacio para reanudar
+        </div>
+
+        <div class="timebar"><div class="fill" id="timebarFill"></div></div>
+
+        <div class="grain"></div>
+      </div>
+
+      <div class="controls tl">
+        <button
+          id="muteBtn"
+          class="icon-btn"
+          type="button"
+          aria-label="Silenciar sonido"
+          aria-pressed="false"
+          title="Sonido"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 9.5 H7.2 L12 5.6 a0.5 0.5 0 0 1 0.8 0.4 V18 a0.5 0.5 0 0 1 -0.8 0.4 L7.2 14.5 H4 a1 1 0 0 1 -1 -1 V10.5 a1 1 0 0 1 1 -1 Z"
+              fill="currentColor"
+              fill-opacity="0.08"
+            />
+            <path class="wave" d="M15.8 9.2 a4 4 0 0 1 0 5.6" />
+            <path class="wave" d="M18.4 6.6 a8 8 0 0 1 0 10.8" />
+            <path class="mute-slash" d="M16 9 l6 6" />
+            <path class="mute-slash" d="M22 9 l-6 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="controls tr">
+        <button id="skipBtn" type="button">Saltar</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        // ---------- WebAudio synth (typewriter taps, stamp thuds, slide whoosh) ----------
+        let ctx = null;
+        let muted = false;
+        function ensureCtx() {
+          if (!ctx) {
+            try {
+              ctx = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+              ctx = null;
+            }
+          }
+          return ctx;
+        }
+        function tap() {
+          if (muted) return;
+          const c = ensureCtx();
+          if (!c) return;
+          const t = c.currentTime;
+          const buffer = c.createBuffer(1, 256, c.sampleRate);
+          const d = buffer.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+          const src = c.createBufferSource();
+          src.buffer = buffer;
+          const bp = c.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 2400;
+          bp.Q.value = 1.2;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.45, t + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+          src.connect(bp).connect(g).connect(c.destination);
+          src.start(t);
+          src.stop(t + 0.07);
+        }
+        function stamp(strength) {
+          if (muted) return;
+          const c = ensureCtx();
+          if (!c) return;
+          strength = strength || 1;
+          const t = c.currentTime;
+          const o = c.createOscillator();
+          o.type = "sine";
+          o.frequency.setValueAtTime(110 * strength, t);
+          o.frequency.exponentialRampToValueAtTime(40, t + 0.18);
+          const noise = c.createBuffer(1, 4096, c.sampleRate);
+          const nd = noise.getChannelData(0);
+          for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * (1 - i / nd.length);
+          const ns = c.createBufferSource();
+          ns.buffer = noise;
+          const nf = c.createBiquadFilter();
+          nf.type = "lowpass";
+          nf.frequency.value = 1200;
+          const og = c.createGain();
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.exponentialRampToValueAtTime(0.55 * strength, t + 0.01);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+          const ng = c.createGain();
+          ng.gain.setValueAtTime(0.0001, t);
+          ng.gain.exponentialRampToValueAtTime(0.35 * strength, t + 0.005);
+          ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+          o.connect(og).connect(c.destination);
+          ns.connect(nf).connect(ng).connect(c.destination);
+          o.start(t);
+          o.stop(t + 0.25);
+          ns.start(t);
+          ns.stop(t + 0.13);
+        }
+        function whoosh() {
+          if (muted) return;
+          const c = ensureCtx();
+          if (!c) return;
+          const t = c.currentTime;
+          const noise = c.createBuffer(1, c.sampleRate * 0.45, c.sampleRate);
+          const nd = noise.getChannelData(0);
+          for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+          const ns = c.createBufferSource();
+          ns.buffer = noise;
+          const f = c.createBiquadFilter();
+          f.type = "bandpass";
+          f.Q.value = 0.6;
+          f.frequency.setValueAtTime(400, t);
+          f.frequency.exponentialRampToValueAtTime(1400, t + 0.4);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.25, t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+          ns.connect(f).connect(g).connect(c.destination);
+          ns.start(t);
+          ns.stop(t + 0.45);
+        }
+        function typewriterBurst(n, gap) {
+          for (let i = 0; i < n; i++) setTimeout(tap, i * (gap || 60));
+        }
+        function click() {
+          if (muted) return;
+          const c = ensureCtx();
+          if (!c) return;
+          const t = c.currentTime;
+          const buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.06), c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < d.length; i++)
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 1.6);
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const bp = c.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 3400;
+          bp.Q.value = 1.4;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.5, t + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+          src.connect(bp).connect(g).connect(c.destination);
+          src.start(t);
+          src.stop(t + 0.07);
+          const o = c.createOscillator();
+          o.type = "sine";
+          o.frequency.setValueAtTime(180, t);
+          o.frequency.exponentialRampToValueAtTime(90, t + 0.07);
+          const og = c.createGain();
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.exponentialRampToValueAtTime(0.18, t + 0.006);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+          o.connect(og).connect(c.destination);
+          o.start(t);
+          o.stop(t + 0.1);
+        }
+
+        // ---------- Typewriter helper for display titles ----------
+        function typeInto(el, text, perChar) {
+          el.textContent = "";
+          const tokens = text.split("");
+          tokens.forEach((ch, i) => {
+            setTimeout(() => {
+              el.textContent += ch;
+              if (ch.trim() !== "") tap();
+            }, i * perChar);
+          });
+        }
+
+        // ---------- Build scorecard dots ----------
+        // ahora cada row tiene dos celdas (cuento A y B); cada una con 10 dots
+        document.querySelectorAll("#s4-card .row .cell .dots").forEach((dotsWrap) => {
+          for (let i = 0; i < 10; i++) {
+            const d = document.createElement("span");
+            d.className = "dot";
+            dotsWrap.appendChild(d);
+          }
+        });
+
+        // ---------- Step indicator + VHS timebar UI sync ----------
+        const STEPS = [
+          { from: 3.0, to: 9.0, idx: 0, label: "PASO 01 · GENERÁS UN PAR" },
+          { from: 9.0, to: 14.0, idx: 1, label: "PASO 02 · LEÉS AMBOS, A CIEGAS" },
+          { from: 14.0, to: 22.0, idx: 2, label: "PASO 03 · PUNTUÁS 5 CRITERIOS" },
+          { from: 22.0, to: 28.0, idx: 3, label: "PASO 04 · ENVIÁS LA EVALUACIÓN" },
+        ];
+        const stepIndicator = document.getElementById("stepIndicator");
+        const stepLabelEl = document.getElementById("stepLabel");
+        const stepDots = document.querySelectorAll(".step-dot");
+        const timebarFill = document.getElementById("timebarFill");
+        const pauseOverlay = document.getElementById("pauseOverlay");
+
+        function updateUI(t) {
+          // VHS time bar
+          const total = (tl && tl.totalDuration && tl.totalDuration()) || 32;
+          const p = Math.max(0, Math.min(1, t / total));
+          timebarFill.style.width = p * 100 + "%";
+
+          // Step indicator
+          const step = STEPS.find((s) => t >= s.from && t < s.to);
+          if (step) {
+            stepIndicator.classList.add("visible");
+            stepIndicator.setAttribute("aria-hidden", "false");
+            if (stepLabelEl.textContent !== step.label) stepLabelEl.textContent = step.label;
+            stepDots.forEach((dot, i) => {
+              dot.classList.toggle("active", i === step.idx);
+              dot.classList.toggle("done", i < step.idx);
+            });
+          } else {
+            stepIndicator.classList.remove("visible");
+            stepIndicator.setAttribute("aria-hidden", "true");
+            if (t >= 28) {
+              // outro: dejar los 4 dots como "done"
+              stepDots.forEach((dot) => {
+                dot.classList.remove("active");
+                dot.classList.add("done");
+              });
+            } else {
+              // intro (S1): limpiar
+              stepDots.forEach((dot) => {
+                dot.classList.remove("active", "done");
+              });
+            }
+          }
+        }
+
+        // ---------- Master timeline ----------
+        gsap.registerPlugin();
+        const tl = gsap.timeline({
+          paused: false,
+          onUpdate: () => updateUI(tl.time()),
+          onComplete: onFinished,
+        });
+
+        // Helper to crossfade between scenes
+        function showScene(sel, at, dur) {
+          tl.fromTo(
+            sel,
+            { autoAlpha: 0, y: 20 },
+            { autoAlpha: 1, y: 0, duration: dur || 0.5, ease: "power2.out" },
+            at,
+          );
+        }
+        function hideScene(sel, at) {
+          tl.to(sel, { autoAlpha: 0, duration: 0.45, ease: "power2.inOut" }, at);
+        }
+
+        // SCENE 1 (0–3s)
+        showScene("#s1", 0.0, 0.6);
+        tl.call(() => stamp(0.6), [], 0.2);
+        tl.fromTo(
+          "#s1-mark",
+          { scale: 0.6, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" },
+          0.2,
+        );
+        tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 0.5);
+        tl.call(
+          () => typeInto(document.getElementById("s1-title"), "Bienvenido al taller", 55),
+          [],
+          0.9,
+        );
+        tl.fromTo(
+          "#s1-eye",
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+          2.0,
+        );
+        hideScene("#s1", 2.8);
+
+        // SCENE 2 (3–9s) — Generación: la escritura se genera EN VIVO sobre ambas páginas
+        showScene("#s2", 3.0, 0.5);
+        tl.fromTo(
+          "#s2-eye",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+          3.1,
+        );
+        tl.fromTo(
+          "#s2-title",
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          3.3,
+        );
+        tl.fromTo(
+          "#s2-preset",
+          { y: 40, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
+          3.8,
+        );
+        tl.fromTo(
+          "#s2-btn",
+          { scale: 0.94, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" },
+          4.4,
+        );
+        // cursor entra desde abajo-centro (portrait) y viaja hacia el botón antes del click
+        // (posiciones en px calculadas dinámicamente sobre el rect de la escena, sobrevive resize/rotación)
+        tl.call(
+          () => {
+            const scene = document.getElementById("s2");
+            const cur = document.getElementById("s2-cursor");
+            if (!scene || !cur) return;
+            const sr = scene.getBoundingClientRect();
+            gsap.set(cur, {
+              left: sr.width * 0.62 + "px",
+              top: sr.height * 0.92 + "px",
+              scale: 1,
+              opacity: 0,
+            });
+          },
+          [],
+          4.5,
+        );
+        tl.to("#s2-cursor", { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.7);
+        tl.call(
+          () => {
+            const scene = document.getElementById("s2");
+            const btn = document.getElementById("s2-btn");
+            const cur = document.getElementById("s2-cursor");
+            if (!scene || !btn || !cur) return;
+            const sr = scene.getBoundingClientRect();
+            const br = btn.getBoundingClientRect();
+            const targetX = br.left - sr.left + br.width / 2;
+            const targetY = br.top - sr.top + br.height / 2;
+            gsap.to(cur, {
+              left: targetX + "px",
+              top: targetY + "px",
+              duration: 0.7,
+              ease: "power2.inOut",
+            });
+          },
+          [],
+          4.7,
+        );
+        // click feedback: cursor squish + sonido de click
+        tl.to("#s2-cursor", { scale: 0.85, duration: 0.08, ease: "power2.in" }, 5.4);
+        tl.to("#s2-cursor", { scale: 1, duration: 0.22, ease: "back.out(2)" }, 5.48);
+        tl.call(() => click(), [], 5.4);
+        // button tap (hundimiento + rebote, sincronizado con el cursor)
+        tl.to("#s2-btn", { scale: 0.92, duration: 0.12, ease: "power2.in" }, 5.4);
+        tl.to("#s2-btn", { scale: 1, duration: 0.32, ease: "back.out(2)" }, 5.52);
+        // cursor sale mientras emergen las páginas
+        tl.to("#s2-cursor", { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 5.6);
+        // el preset y el botón ya cumplieron su rol → se desvanecen más suavemente
+        // y un poco después del click, para que el ojo registre "se está procesando"
+        tl.to(
+          "#s2-preset, #s2-btn",
+          { opacity: 0, y: -10, scale: 0.94, duration: 0.55, ease: "power2.inOut" },
+          5.85,
+        );
+        tl.set("#s2-preset, #s2-btn", { display: "none" }, 6.42);
+        // suavizar el reflow centrando eyebrow + título hacia arriba en paralelo
+        tl.to("#s2-eye, #s2-title", { y: -12, duration: 0.7, ease: "power2.inOut" }, 5.9);
+        // pages emerge — ahora 0.55s después del click (antes era 0.15s), respiran
+        tl.set("#s2-pages", { opacity: 1 }, 5.9);
+        // en mobile las páginas van apiladas en columna: entran subiendo, sin
+        // desplazamiento horizontal (x:±90 era del layout lado a lado de desktop
+        // y dejaba media página fuera de la pantalla)
+        tl.fromTo(
+          "#s2-page-a",
+          { x: 0, y: 18, scale: 0.94, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.2)" },
+          5.95,
+        );
+        tl.fromTo(
+          "#s2-page-b",
+          { x: 0, y: 18, scale: 0.94, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.2)" },
+          6.08,
+        );
+        tl.call(() => stamp(0.7), [], 6.18);
+        tl.call(() => stamp(0.7), [], 6.32);
+        // typewriter generation: 11 líneas por página rellenan en paralelo cubriendo todo el cuento
+        // (stagger algo más rápido para compensar el delay extra al inicio y no romper S3)
+        ["a", "b"].forEach((side) => {
+          const lines = document.querySelectorAll(`#s2-ph-${side} .ph-line`);
+          const total = lines.length; // 11
+          const stagger = 0.105;
+          lines.forEach((_line, i) => {
+            const at = 6.65 + i * stagger;
+            tl.to(
+              `#s2-ph-${side} .ph-line:nth-child(${i + 1})`,
+              { opacity: 1, duration: 0.16, ease: "power1.out" },
+              at,
+            );
+            tl.to(
+              `#s2-ph-${side} .ph-line:nth-child(${i + 1}) .ph-fill`,
+              { scaleX: 1, duration: 0.42, ease: "power2.out" },
+              at,
+            );
+            // taps cada 2 líneas para no saturar el oído con 22 ráfagas
+            if (i % 2 === 0) tl.call(() => typewriterBurst(2, 32), [], at + 0.04);
+          });
+        });
+        // caret parpadeante al final de la última línea (ambas páginas), cuando ya está toda la página llena
+        const s2CaretAt = 6.65 + 10 * 0.105 + 0.42 + 0.02; // ~8.14s
+        tl.to(
+          "#s2-ph-a .ph-caret, #s2-ph-b .ph-caret",
+          { opacity: 1, duration: 0.12, ease: "power1.out" },
+          s2CaretAt,
+        );
+        tl.call(
+          () => {
+            document
+              .querySelectorAll("#s2-ph-a .ph-caret, #s2-ph-b .ph-caret")
+              .forEach((c) => c.classList.add("live"));
+          },
+          [],
+          s2CaretAt,
+        );
+        // detener parpadeo justo antes del fade-out, para no cargar la siguiente escena
+        tl.call(
+          () => {
+            document
+              .querySelectorAll("#s2-ph-a .ph-caret, #s2-ph-b .ph-caret")
+              .forEach((c) => c.classList.remove("live"));
+          },
+          [],
+          8.55,
+        );
+        hideScene("#s2", 8.6);
+
+        // SCENE 3 (9–15s) — Lectura a ciegas: las páginas vienen pre-llenas, un barrido las "lee"
+        showScene("#s3", 9.0, 0.5);
+        tl.fromTo(
+          "#s3-eye",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+          9.1,
+        );
+        tl.fromTo(
+          "#s3-title",
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          9.3,
+        );
+        // misma corrección que en S2: entrada vertical, sin clipping lateral
+        tl.fromTo(
+          "#s3-page-a",
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+          9.8,
+        );
+        tl.fromTo(
+          "#s3-page-b",
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+          9.95,
+        );
+        // barrido de lectura: recorre TODO el cuento (placeholder completo) de arriba a abajo en paralelo
+        // las páginas vienen pre-llenas con 11 líneas; el scan parte sobre la 1ra y termina pasando la última
+        tl.fromTo(
+          "#s3-scan-a, #s3-scan-b",
+          { opacity: 0, top: "27%" },
+          { opacity: 1, duration: 0.3, ease: "power2.out" },
+          10.5,
+        );
+        tl.to("#s3-scan-a, #s3-scan-b", { top: "93%", duration: 1.95, ease: "sine.inOut" }, 10.7);
+        tl.to("#s3-scan-a, #s3-scan-b", { opacity: 0, duration: 0.3, ease: "power2.in" }, 12.45);
+        // beat de contemplación: las dos páginas se contraen suavemente antes de salir
+        // (simula "cerraste los cuentos y los vas a evaluar")
+        tl.to(
+          "#s3-page-a, #s3-page-b",
+          { scale: 0.96, duration: 0.55, ease: "power2.inOut" },
+          13.05,
+        );
+        hideScene("#s3", 13.8);
+
+        // SCENE 4 (14–22s) — Puntuar AMBOS cuentos (continuidad con S3 que mostraba los dos)
+        showScene("#s4", 14.0, 0.5);
+        tl.fromTo(
+          "#s4-eye",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+          14.1,
+        );
+        tl.fromTo(
+          "#s4-title",
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+          14.3,
+        );
+        tl.fromTo(
+          "#s4-card",
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+          14.8,
+        );
+        // header de columnas (Cuento A / Cuento B) fade-in sutil
+        tl.fromTo(
+          "#s4-card .scorecard-header .col-head",
+          { opacity: 0, y: 4 },
+          { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" },
+          15.1,
+        );
+        // 5 criterios × 2 columnas (A y B se llenan en paralelo)
+        const targets = [
+          { a: 8, b: 6 }, // sentido
+          { a: 7, b: 9 }, // originalidad
+          { a: 9, b: 7 }, // naturalidad
+          { a: 6, b: 8 }, // personajes
+          { a: 8, b: 7 }, // cierre
+        ];
+        targets.forEach((t, i) => {
+          const base = 15.5 + i * 0.7;
+          const rowSel = `#s4-card .row[data-row="${i}"]`;
+          // la fila completa entra
+          tl.fromTo(
+            rowSel,
+            { opacity: 0, x: -12 },
+            { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" },
+            base,
+          );
+          // dots A y B se llenan EN PARALELO (mismo tiempo para reforzar "evaluás los dos juntos")
+          ["a", "b"].forEach((side) => {
+            const target = t[side];
+            const cellSel = `${rowSel} .cell[data-side="${side}"]`;
+            for (let d = 0; d < target; d++) {
+              tl.call(
+                ((idx, sel) => () => {
+                  const dots = document.querySelectorAll(`${sel} .dot`);
+                  if (dots[idx]) dots[idx].classList.add("on");
+                })(d, cellSel),
+                [],
+                base + 0.08 + d * 0.034,
+              );
+            }
+            // sello del score por columna
+            tl.fromTo(
+              `${cellSel} .score`,
+              { scale: 1.4, opacity: 0 },
+              { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" },
+              base + 0.5,
+            );
+          });
+          // un solo burst de teclado y un solo stamp por row (no duplicar el audio entre A y B)
+          tl.call(() => typewriterBurst(3, 42), [], base + 0.08);
+          tl.call(() => stamp(0.55), [], base + 0.5);
+        });
+        hideScene("#s4", 21.6);
+
+        // SCENE 5 (22–28s) — APROBAR: clímax con anticipación, caída con peso y cierre narrativo
+        showScene("#s5", 22.0, 0.5);
+        tl.fromTo(
+          "#s5-eye",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+          22.1,
+        );
+        tl.fromTo(
+          "#s5-title",
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+          22.3,
+        );
+
+        // (1) La cinta entra deslizándose desde abajo
+        tl.call(() => whoosh(), [], 22.9);
+        tl.fromTo(
+          "#s5-ribbon",
+          { opacity: 0, y: 60 },
+          { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+          23.0,
+        );
+
+        // (A) Anticipación: la cinta pulsa una vez como "lista para ser sellada"
+        tl.to("#s5-ribbon", { scale: 1.025, duration: 0.32, ease: "power2.inOut" }, 23.7);
+        tl.to("#s5-ribbon", { scale: 1, duration: 0.32, ease: "power2.inOut" }, 24.02);
+
+        // (A) Caída del sello "Evaluado": desde MÁS ALTO (-260 vs -140), MÁS LENTO (0.6s vs 0.42s)
+        //     y con power3.in para que acelere por gravedad al final, no que rebote como antes
+        tl.fromTo(
+          "#s5-seal",
+          { opacity: 0, xPercent: -50, yPercent: -50, y: -260, scale: 1.85, rotate: -12 },
+          {
+            opacity: 1,
+            xPercent: -50,
+            yPercent: -50,
+            y: 0,
+            scale: 1,
+            rotate: 0,
+            duration: 0.6,
+            ease: "power3.in",
+          },
+          24.25,
+        );
+
+        // (A+C) Momento del IMPACTO: stamp pesado + rayas + sacudida del frame entero
+        const HIT = 24.85;
+        tl.call(() => stamp(1.5), [], HIT);
+        // golpe corto del sello (más profundo que antes)
+        tl.to("#s5-seal", { scale: 0.92, duration: 0.06, ease: "power2.in" }, HIT);
+        tl.to("#s5-seal", { scale: 1, duration: 0.22, ease: "back.out(2)" }, HIT + 0.06);
+
+        // (A) Screen shake: el frame entero vibra brevemente al impacto
+        tl.to("#frame", { x: -5, duration: 0.045, ease: "power1.in" }, HIT);
+        tl.to("#frame", { x: 5, duration: 0.06, ease: "power1.inOut" }, HIT + 0.045);
+        tl.to("#frame", { x: -2, duration: 0.05, ease: "power1.inOut" }, HIT + 0.105);
+        tl.to("#frame", { x: 0, duration: 0.06, ease: "power1.out" }, HIT + 0.155);
+
+        // (B) Ink mark: huella de tinta que aparece DEBAJO del sello como si se hubiese absorbido
+        tl.fromTo(
+          "#s5-ink",
+          { opacity: 0, xPercent: -50, yPercent: -50, scale: 0.5 },
+          {
+            opacity: 0.85,
+            xPercent: -50,
+            yPercent: -50,
+            scale: 1,
+            duration: 0.32,
+            ease: "power2.out",
+          },
+          HIT,
+        );
+        // y se expande/diluye levemente con el tiempo (como tinta sobre papel)
+        tl.to(
+          "#s5-ink",
+          { scale: 1.08, opacity: 0.7, duration: 1.4, ease: "power1.out" },
+          HIT + 0.32,
+        );
+
+        // (C) Stamp rays: 8 rayas terracota saltan en abanico desde el centro del sello
+        tl.call(() => fireStampRays(), [], HIT + 0.01);
+
+        // (D) Línea de cierre narrativa: aparece después del impacto, sutil, en serif itálico
+        tl.fromTo(
+          "#s5-closing",
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" },
+          HIT + 0.7,
+        );
+
+        hideScene("#s5", 27.5);
+
+        // ---------- (C) Stamp rays helper ----------
+        function fireStampRays() {
+          const rays = document.querySelectorAll("#s5-rays .ray");
+          if (!rays.length) return;
+          // resetea por si la escena se rebobinó
+          gsap.killTweensOf(rays);
+          const count = rays.length; // 8
+          const distance = 110; // hasta dónde viajan
+          rays.forEach((ray, i) => {
+            const angle = (i / count) * 360;
+            gsap.set(ray, {
+              rotation: angle,
+              x: 0,
+              y: 0,
+              opacity: 0,
+              scaleY: 0.6,
+              transformOrigin: "center 0",
+            });
+            gsap.to(ray, {
+              opacity: 1,
+              scaleY: 1,
+              duration: 0.08,
+              ease: "power2.out",
+            });
+            gsap.to(ray, {
+              x: Math.cos(((angle - 90) * Math.PI) / 180) * distance,
+              y: Math.sin(((angle - 90) * Math.PI) / 180) * distance,
+              opacity: 0,
+              scaleY: 0.4,
+              duration: 0.42,
+              ease: "power2.out",
+              delay: 0.05,
+            });
+          });
+        }
+
+        // SCENE 6 (28–32s) — Outro: el ? pulsa una vez y luego vuela al rincón inferior derecho
+        showScene("#s6", 28.0, 0.6);
+        tl.fromTo(
+          "#s6-btn",
+          { opacity: 0, scale: 0.9 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" },
+          28.2,
+        );
+        tl.fromTo(
+          "#replayBtn",
+          { opacity: 0, x: -8 },
+          { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" },
+          28.55,
+        );
+        tl.fromTo(
+          "#s6-sub",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.4, ease: "power2.out" },
+          28.85,
+        );
+        tl.fromTo(
+          "#s6-help",
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+          29.05,
+        );
+        // el mismo glifo terracota del HelpFab real, pulsa una vez al aparecer el texto
+        tl.call(
+          () => {
+            const pill = document.querySelector("#s6-help .help-pill");
+            if (!pill) return;
+            pill.classList.remove("pulse-once");
+            void pill.offsetWidth; // reinicia la animación si la escena se rebobinara
+            pill.classList.add("pulse-once");
+          },
+          [],
+          29.5,
+        );
+        // cursor mirror del Paso 01: entra, viaja hacia el ? y lo "clickea" antes de que vuele
+        tl.call(
+          () => {
+            const scene = document.getElementById("s6");
+            const cur = document.getElementById("s6-cursor");
+            if (!scene || !cur) return;
+            const sr = scene.getBoundingClientRect();
+            gsap.set(cur, {
+              left: sr.width * 0.12 + "px",
+              top: sr.height * 0.22 + "px",
+              scale: 1,
+              opacity: 0,
+            });
+          },
+          [],
+          29.6,
+        );
+        tl.to("#s6-cursor", { opacity: 1, duration: 0.3, ease: "power2.out" }, 29.7);
+        tl.call(
+          () => {
+            const scene = document.getElementById("s6");
+            const pill = document.querySelector("#s6-help .help-pill");
+            const cur = document.getElementById("s6-cursor");
+            if (!scene || !pill || !cur) return;
+            const sr = scene.getBoundingClientRect();
+            const pr = pill.getBoundingClientRect();
+            const targetX = pr.left - sr.left + pr.width / 2;
+            const targetY = pr.top - sr.top + pr.height / 2;
+            gsap.to(cur, {
+              left: targetX + "px",
+              top: targetY + "px",
+              duration: 0.65,
+              ease: "power2.inOut",
+            });
+          },
+          [],
+          29.7,
+        );
+        // click feedback: squish + sonido, justo antes del vuelo del pill (que actúa como "release")
+        tl.to("#s6-cursor", { scale: 0.85, duration: 0.08, ease: "power2.in" }, 30.4);
+        tl.to("#s6-cursor", { scale: 1, duration: 0.22, ease: "back.out(2)" }, 30.48);
+        tl.call(() => click(), [], 30.4);
+        // tras el pulso y el click del cursor, el pill ? se desprende del texto y vuela al rincón inferior derecho del frame
+        tl.call(() => flyHelpPill(), [], 30.55);
+        // cursor sale mientras el pill empieza a volar
+        tl.to("#s6-cursor", { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 30.6);
+        // extiende la duración total ~32s para que el timebar termine al final de la animación de vuelo
+        // tras el vuelo del pill (~32s) el outro respira 5s antes del auto-cierre;
+        // estirar la timeline (y no un setTimeout) hace que pausa/replay/seek
+        // durante la espera cancelen o pospongan el cierre solos
+        tl.to({}, { duration: 0.01 }, 37.0);
+
+        function onFinished() {
+          // al terminar el video pasa solo a la app; Empezar queda como atajo
+          // para quien no quiere esperar el final del outro
+          postClose("auto");
+        }
+
+        // ---------- Pill ? flying to the bottom-right corner (HelpFab anchor) ----------
+        function flyHelpPill() {
+          const pill = document.querySelector("#s6-help .help-pill");
+          const frame = document.getElementById("frame");
+          if (!pill || !frame) return;
+          // limpiar clones previos (si la escena se rebobinó)
+          frame.querySelectorAll(".help-pill-fly").forEach((el) => el.remove());
+
+          const pillRect = pill.getBoundingClientRect();
+          const frameRect = frame.getBoundingClientRect();
+          // posición inicial = centro del ? original, relativa al frame
+          const startX = pillRect.left - frameRect.left + pillRect.width / 2;
+          const startY = pillRect.top - frameRect.top + pillRect.height / 2;
+          // posición final = donde estará el HelpFab real (esquina inferior derecha)
+          const margin = Math.max(22, frameRect.width * 0.022);
+          const endX = frameRect.width - margin - 24; // 24 = mitad del clon al tamaño final
+          const endY = frameRect.height - margin - 24;
+
+          const fly = document.createElement("div");
+          fly.className = "help-pill-fly";
+          fly.textContent = "?";
+          fly.setAttribute("aria-hidden", "true");
+          frame.appendChild(fly);
+
+          gsap.set(fly, {
+            xPercent: -50,
+            yPercent: -50,
+            x: startX,
+            y: startY,
+            scale: 1,
+            opacity: 0,
+          });
+          const flyTl = gsap.timeline();
+          flyTl.to(fly, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0);
+          flyTl.to(
+            fly,
+            { x: endX, y: endY, scale: 1.5, duration: 0.95, ease: "power2.inOut" },
+            0.05,
+          );
+          // pulso al aterrizar
+          flyTl.to(fly, { scale: 1.72, duration: 0.16, ease: "power2.out" });
+          flyTl.to(fly, { scale: 1.5, duration: 0.22, ease: "power2.inOut" });
+        }
+
+        // ---------- Controls ----------
+        function postClose(reason) {
+          try {
+            window.parent &&
+              window.parent.postMessage({ type: "onboarding:close", reason: reason }, "*");
+          } catch (e) {}
+        }
+        document.getElementById("skipBtn").addEventListener("click", () => postClose("skip"));
+        document.getElementById("s6-btn").addEventListener("click", () => postClose("done"));
+
+        // Replay: rebobina el video completo y limpia estados acumulados
+        function fullReset() {
+          // limpiar clones del pill volador
+          document.querySelectorAll(".help-pill-fly").forEach((el) => el.remove());
+          // detener parpadeo del caret
+          document.querySelectorAll(".ph-caret").forEach((c) => c.classList.remove("live"));
+          // resetear pulso del pill original
+          const pill = document.querySelector("#s6-help .help-pill");
+          if (pill) pill.classList.remove("pulse-once");
+          // resetear dots de la scorecard
+          document.querySelectorAll("#s4-card .row .dot").forEach((d) => d.classList.remove("on"));
+          // restaurar preset + botón Generar que se ocultaron al final de S2
+          gsap.set("#s2-preset, #s2-btn", { clearProps: "all" });
+          gsap.set("#s2-eye, #s2-title", { clearProps: "y" });
+          // limpiar efectos de S5 (huella de tinta, rayas, frame shake, línea de cierre)
+          gsap.set("#s5-ink, #s5-closing, #s5-rays .ray, #frame", { clearProps: "all" });
+          // limpiar título de S1 para que el typewriter lo escriba de nuevo
+          const s1title = document.getElementById("s1-title");
+          if (s1title) s1title.textContent = "";
+          // limpiar step indicator y timebar
+          hidePauseOverlay();
+          updateUI(0);
+        }
+        function replay() {
+          fullReset();
+          tl.restart();
+        }
+        document.getElementById("replayBtn").addEventListener("click", replay);
+
+        // Pause overlay helpers
+        function showPauseOverlay() {
+          pauseOverlay.classList.add("visible");
+          pauseOverlay.setAttribute("aria-hidden", "false");
+        }
+        function hidePauseOverlay() {
+          pauseOverlay.classList.remove("visible");
+          pauseOverlay.setAttribute("aria-hidden", "true");
+        }
+
+        // Atajos de teclado: espacio (pausa), ← → (escena anterior/siguiente), R (replay), ESC (saltar)
+        const SCENE_STARTS = [0, 3, 9, 14, 22, 28];
+        function currentSceneIdx() {
+          const t = tl.time();
+          for (let i = SCENE_STARTS.length - 1; i >= 0; i--) {
+            if (t >= SCENE_STARTS[i]) return i;
+          }
+          return 0;
+        }
+        function jumpToScene(idx) {
+          const clamped = Math.max(0, Math.min(SCENE_STARTS.length - 1, idx));
+          tl.seek(SCENE_STARTS[clamped]);
+          if (tl.paused()) {
+            tl.play();
+            hidePauseOverlay();
+          }
+        }
+        document.addEventListener("keydown", (e) => {
+          // no interceptar teclas si el usuario está escribiendo en un input
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+          switch (e.key) {
+            case "Escape":
+              postClose("skip");
+              break;
+            case " ":
+            case "Spacebar":
+              e.preventDefault();
+              if (tl.paused()) {
+                tl.play();
+                hidePauseOverlay();
+              } else {
+                tl.pause();
+                showPauseOverlay();
+              }
+              break;
+            case "ArrowRight":
+              e.preventDefault();
+              jumpToScene(currentSceneIdx() + 1);
+              break;
+            case "ArrowLeft":
+              e.preventDefault();
+              // si llevamos <0.6s en la escena actual, retroceder a la anterior; si no, reiniciar la actual
+              {
+                const idx = currentSceneIdx();
+                const into = tl.time() - SCENE_STARTS[idx];
+                jumpToScene(into < 0.6 ? idx - 1 : idx);
+              }
+              break;
+            case "r":
+            case "R":
+              e.preventDefault();
+              replay();
+              break;
+          }
+        });
+
+        // Mute toggle (icon swap: speaker waves ⇄ X)
+        const muteBtn = document.getElementById("muteBtn");
+        muteBtn.addEventListener("click", () => {
+          muted = !muted;
+          muteBtn.classList.toggle("muted", muted);
+          muteBtn.setAttribute("aria-pressed", String(muted));
+          muteBtn.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
+          muteBtn.setAttribute("title", muted ? "Sin sonido" : "Sonido");
+        });
+        // Resume AudioContext on first user gesture (autoplay policy)
+        function unlockAudio() {
+          const c = ensureCtx();
+          if (c && c.state === "suspended") c.resume();
+          document.removeEventListener("click", unlockAudio);
+          document.removeEventListener("touchstart", unlockAudio);
+          document.removeEventListener("keydown", unlockAudio);
+        }
+        document.addEventListener("click", unlockAudio);
+        document.addEventListener("touchstart", unlockAudio);
+        document.addEventListener("keydown", unlockAudio);
+      })();
+    </script>
+  </body>
+</html>

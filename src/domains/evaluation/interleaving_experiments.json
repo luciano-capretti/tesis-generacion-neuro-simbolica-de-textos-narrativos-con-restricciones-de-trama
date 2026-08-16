@@ -1,0 +1,666 @@
+{
+  "version": 3,
+  "description": "12 experimentos = 3 tramas x 4 corridas (interleaving x temperature). Cada preset trae AOIs y personajes con attributes; el runtime sortea el pair_type (0v3 | 0v4 | 3v4) y usa lo que cada modo necesita.",
+  "experiments": [
+    {
+      "id": "exp_t1_01",
+      "title": "faro-ceniza-rr-low",
+      "plot": "Una ciudad costera enfrenta una marea oscura y un grupo de aprendices debe restaurar un faro antiguo antes de que la luz se apague para siempre.",
+      "genre": "fantasia",
+      "arc": "redencion",
+      "characters": [
+        {
+          "name": "Aurelia",
+          "gender": "f",
+          "description": "Aprendiz del faro, obsesionada con descifrar los diarios antiguos de la torre.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Teo",
+          "gender": "m",
+          "description": "Pescador joven, conoce las corrientes pero teme a la marea oscura.",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 5,
+            "astucia": 3,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Nora",
+          "gender": "f",
+          "description": "Herrera del puerto, repara los engranajes del faro con paciencia.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 3
+          }
+        }
+      ],
+      "interleaving_strategy": "round_robin",
+      "temperature": 0.6666,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "JOURNEY",
+        "CONFLICT",
+        "TASK"
+      ]
+    },
+    {
+      "id": "exp_t1_02",
+      "title": "faro-ceniza-rr-high",
+      "plot": "Una ciudad costera enfrenta una marea oscura y un grupo de aprendices debe restaurar un faro antiguo antes de que la luz se apague para siempre.",
+      "genre": "fantasia",
+      "arc": "redencion",
+      "characters": [
+        {
+          "name": "Aurelia",
+          "gender": "f",
+          "description": "Aprendiz del faro, obsesionada con descifrar los diarios antiguos de la torre.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Teo",
+          "gender": "m",
+          "description": "Pescador joven, conoce las corrientes pero teme a la marea oscura.",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 5,
+            "astucia": 3,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Nora",
+          "gender": "f",
+          "description": "Herrera del puerto, repara los engranajes del faro con paciencia.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 3
+          }
+        }
+      ],
+      "interleaving_strategy": "round_robin",
+      "temperature": 1.3333,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "JOURNEY",
+        "CONFLICT",
+        "TASK"
+      ]
+    },
+    {
+      "id": "exp_t1_03",
+      "title": "faro-ceniza-random-low",
+      "plot": "Una ciudad costera enfrenta una marea oscura y un grupo de aprendices debe restaurar un faro antiguo antes de que la luz se apague para siempre.",
+      "genre": "fantasia",
+      "arc": "redencion",
+      "characters": [
+        {
+          "name": "Aurelia",
+          "gender": "f",
+          "description": "Aprendiz del faro, obsesionada con descifrar los diarios antiguos de la torre.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Teo",
+          "gender": "m",
+          "description": "Pescador joven, conoce las corrientes pero teme a la marea oscura.",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 5,
+            "astucia": 3,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Nora",
+          "gender": "f",
+          "description": "Herrera del puerto, repara los engranajes del faro con paciencia.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 3
+          }
+        }
+      ],
+      "interleaving_strategy": "random",
+      "temperature": 0.6666,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "JOURNEY",
+        "CONFLICT",
+        "TASK"
+      ]
+    },
+    {
+      "id": "exp_t1_04",
+      "title": "faro-ceniza-random-high",
+      "plot": "Una ciudad costera enfrenta una marea oscura y un grupo de aprendices debe restaurar un faro antiguo antes de que la luz se apague para siempre.",
+      "genre": "fantasia",
+      "arc": "redencion",
+      "characters": [
+        {
+          "name": "Aurelia",
+          "gender": "f",
+          "description": "Aprendiz del faro, obsesionada con descifrar los diarios antiguos de la torre.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 4,
+            "astucia": 5,
+            "maldad": 1,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Teo",
+          "gender": "m",
+          "description": "Pescador joven, conoce las corrientes pero teme a la marea oscura.",
+          "attributes": {
+            "valentia": 2,
+            "bondad": 5,
+            "astucia": 3,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Nora",
+          "gender": "f",
+          "description": "Herrera del puerto, repara los engranajes del faro con paciencia.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 3
+          }
+        }
+      ],
+      "interleaving_strategy": "random",
+      "temperature": 1.3333,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "JOURNEY",
+        "CONFLICT",
+        "TASK"
+      ]
+    },
+    {
+      "id": "exp_t2_01",
+      "title": "codice-bosque-rr-low",
+      "plot": "Tres investigadores siguen la pista de un manuscrito perdido oculto en ruinas boscosas, mientras un grupo rival se acerca para reclamarlo primero.",
+      "genre": "misterio",
+      "arc": "descubrimiento",
+      "characters": [
+        {
+          "name": "Salomé",
+          "gender": "f",
+          "description": "Experta en escrituras antiguas, rigurosa: lee símbolos donde otros ven manchas.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 2,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Marcos",
+          "gender": "m",
+          "description": "Cartógrafo joven, traza rutas más rápido de lo que piensa.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Elena",
+          "gender": "f",
+          "description": "Ex sacerdotisa del culto que escribió el manuscrito; dejó la orden con secretos sin revelar.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 5
+          }
+        }
+      ],
+      "interleaving_strategy": "round_robin",
+      "temperature": 0.6666,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "PURSUIT",
+        "DONOR",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t2_02",
+      "title": "codice-bosque-rr-high",
+      "plot": "Tres investigadores siguen la pista de un manuscrito perdido oculto en ruinas boscosas, mientras un grupo rival se acerca para reclamarlo primero.",
+      "genre": "misterio",
+      "arc": "descubrimiento",
+      "characters": [
+        {
+          "name": "Salomé",
+          "gender": "f",
+          "description": "Experta en escrituras antiguas, rigurosa: lee símbolos donde otros ven manchas.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 2,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Marcos",
+          "gender": "m",
+          "description": "Cartógrafo joven, traza rutas más rápido de lo que piensa.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Elena",
+          "gender": "f",
+          "description": "Ex sacerdotisa del culto que escribió el manuscrito; dejó la orden con secretos sin revelar.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 5
+          }
+        }
+      ],
+      "interleaving_strategy": "round_robin",
+      "temperature": 1.3333,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "PURSUIT",
+        "DONOR",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t2_03",
+      "title": "codice-bosque-random-low",
+      "plot": "Tres investigadores siguen la pista de un manuscrito perdido oculto en ruinas boscosas, mientras un grupo rival se acerca para reclamarlo primero.",
+      "genre": "misterio",
+      "arc": "descubrimiento",
+      "characters": [
+        {
+          "name": "Salomé",
+          "gender": "f",
+          "description": "Experta en escrituras antiguas, rigurosa: lee símbolos donde otros ven manchas.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 2,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Marcos",
+          "gender": "m",
+          "description": "Cartógrafo joven, traza rutas más rápido de lo que piensa.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Elena",
+          "gender": "f",
+          "description": "Ex sacerdotisa del culto que escribió el manuscrito; dejó la orden con secretos sin revelar.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 5
+          }
+        }
+      ],
+      "interleaving_strategy": "random",
+      "temperature": 0.6666,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "PURSUIT",
+        "DONOR",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t2_04",
+      "title": "codice-bosque-random-high",
+      "plot": "Tres investigadores siguen la pista de un manuscrito perdido oculto en ruinas boscosas, mientras un grupo rival se acerca para reclamarlo primero.",
+      "genre": "misterio",
+      "arc": "descubrimiento",
+      "characters": [
+        {
+          "name": "Salomé",
+          "gender": "f",
+          "description": "Experta en escrituras antiguas, rigurosa: lee símbolos donde otros ven manchas.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 2,
+            "carisma": 3
+          }
+        },
+        {
+          "name": "Marcos",
+          "gender": "m",
+          "description": "Cartógrafo joven, traza rutas más rápido de lo que piensa.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 4,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Elena",
+          "gender": "f",
+          "description": "Ex sacerdotisa del culto que escribió el manuscrito; dejó la orden con secretos sin revelar.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 5
+          }
+        }
+      ],
+      "interleaving_strategy": "random",
+      "temperature": 1.3333,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "PURSUIT",
+        "DONOR",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t3_01",
+      "title": "dos-casas-rr-low",
+      "plot": "Dos familias enfrentadas y una mediadora cansada deben reconciliarse después de una tragedia que ninguna quiere reconocer como propia.",
+      "genre": "drama",
+      "arc": "reconciliacion",
+      "characters": [
+        {
+          "name": "Alfonsina",
+          "gender": "f",
+          "description": "Mediadora sensible y firme, cansada de tanto pelear.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 5
+          }
+        },
+        {
+          "name": "Iván",
+          "gender": "m",
+          "description": "Hermano mayor de la casa Castro, orgulloso y herido por una pérdida vieja.",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 3,
+            "astucia": 3,
+            "maldad": 3,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Cora",
+          "gender": "f",
+          "description": "Matriarca de la casa Pintos, dura por fuera y arrepentida por dentro.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 4
+          }
+        }
+      ],
+      "interleaving_strategy": "round_robin",
+      "temperature": 0.6666,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "RIVALRY",
+        "REPENTANCE",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t3_02",
+      "title": "dos-casas-rr-high",
+      "plot": "Dos familias enfrentadas y una mediadora cansada deben reconciliarse después de una tragedia que ninguna quiere reconocer como propia.",
+      "genre": "drama",
+      "arc": "reconciliacion",
+      "characters": [
+        {
+          "name": "Alfonsina",
+          "gender": "f",
+          "description": "Mediadora sensible y firme, cansada de tanto pelear.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 5
+          }
+        },
+        {
+          "name": "Iván",
+          "gender": "m",
+          "description": "Hermano mayor de la casa Castro, orgulloso y herido por una pérdida vieja.",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 3,
+            "astucia": 3,
+            "maldad": 3,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Cora",
+          "gender": "f",
+          "description": "Matriarca de la casa Pintos, dura por fuera y arrepentida por dentro.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 4
+          }
+        }
+      ],
+      "interleaving_strategy": "round_robin",
+      "temperature": 1.3333,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "RIVALRY",
+        "REPENTANCE",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t3_03",
+      "title": "dos-casas-random-low",
+      "plot": "Dos familias enfrentadas y una mediadora cansada deben reconciliarse después de una tragedia que ninguna quiere reconocer como propia.",
+      "genre": "drama",
+      "arc": "reconciliacion",
+      "characters": [
+        {
+          "name": "Alfonsina",
+          "gender": "f",
+          "description": "Mediadora sensible y firme, cansada de tanto pelear.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 5
+          }
+        },
+        {
+          "name": "Iván",
+          "gender": "m",
+          "description": "Hermano mayor de la casa Castro, orgulloso y herido por una pérdida vieja.",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 3,
+            "astucia": 3,
+            "maldad": 3,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Cora",
+          "gender": "f",
+          "description": "Matriarca de la casa Pintos, dura por fuera y arrepentida por dentro.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 4
+          }
+        }
+      ],
+      "interleaving_strategy": "random",
+      "temperature": 0.6666,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "RIVALRY",
+        "REPENTANCE",
+        "CONFLICT"
+      ]
+    },
+    {
+      "id": "exp_t3_04",
+      "title": "dos-casas-random-high",
+      "plot": "Dos familias enfrentadas y una mediadora cansada deben reconciliarse después de una tragedia que ninguna quiere reconocer como propia.",
+      "genre": "drama",
+      "arc": "reconciliacion",
+      "characters": [
+        {
+          "name": "Alfonsina",
+          "gender": "f",
+          "description": "Mediadora sensible y firme, cansada de tanto pelear.",
+          "attributes": {
+            "valentia": 3,
+            "bondad": 5,
+            "astucia": 4,
+            "maldad": 1,
+            "carisma": 5
+          }
+        },
+        {
+          "name": "Iván",
+          "gender": "m",
+          "description": "Hermano mayor de la casa Castro, orgulloso y herido por una pérdida vieja.",
+          "attributes": {
+            "valentia": 5,
+            "bondad": 3,
+            "astucia": 3,
+            "maldad": 3,
+            "carisma": 4
+          }
+        },
+        {
+          "name": "Cora",
+          "gender": "f",
+          "description": "Matriarca de la casa Pintos, dura por fuera y arrepentida por dentro.",
+          "attributes": {
+            "valentia": 4,
+            "bondad": 3,
+            "astucia": 5,
+            "maldad": 3,
+            "carisma": 4
+          }
+        }
+      ],
+      "interleaving_strategy": "random",
+      "temperature": 1.3333,
+      "selection_policies": [
+        "mean"
+      ],
+      "interleaving_aois": [
+        "RIVALRY",
+        "REPENTANCE",
+        "CONFLICT"
+      ]
+    }
+  ]
+}

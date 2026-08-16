@@ -1,0 +1,8 @@
+dist/
+node_modules/
+coverage/
+storybook-static/
+src/types/api.gen.ts
+pnpm-lock.yaml
+package-lock.json
+.playwright-mcp/

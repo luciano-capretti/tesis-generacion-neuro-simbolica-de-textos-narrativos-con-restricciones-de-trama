@@ -1,0 +1,29 @@
+.venv
+.env
+.vscode
+__pycache__
+llm_clients/__pycache__
+.mypy_cache/
+.ruff_cache/
+
+# Deps de Node. El node_modules real vive en frontend/ (ya ignorado por
+# frontend/.gitignore); este patrón cubre cualquier node_modules stray en la
+# raíz (p. ej. el .vite/vitest cache que crea vitest si se corre desde acá).
+node_modules/
+
+# Runtime data generada por la app (evaluaciones, features, cuentos
+# generados, etc). Esto es output de cada corrida y no corresponde
+# versionar — se regenera al usar la app.
+data/
+# Exception: components/data/ del FE es código fuente (DataTable,
+# MetricCard, ContributionHeatmap, ChartConfigs), no runtime data.
+!frontend/src/components/data/
+
+# Carpeta local que genera @playwright/mcp con snapshots/screenshots
+# por sesion. No es asset del proyecto.
+.playwright-mcp/
+
+# Resultados de la matriz de experimentos (CSV/JSONL por corrida).
+# Se regeneran con tools/experiments/run_storygen_matrix.py.
+tools/experiments/results/
+backups/

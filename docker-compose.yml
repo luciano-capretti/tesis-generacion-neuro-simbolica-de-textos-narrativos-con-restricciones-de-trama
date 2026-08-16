@@ -1,0 +1,73 @@
+# Stack alineado a producción (Railway): CMD del Dockerfile, frontend/dist de la imagen.
+# Sin bind mount.
+#
+# Desarrollo local (código montado + --reload); necesitás frontend/dist en el host:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#
+# Si el build falla con "snapshot ... does not exist" / finalize (bug de caché de BuildKit en Docker Desktop):
+#   docker builder prune -f
+#   docker compose build --no-cache web
+# O en una sola línea sin BuildKit: DOCKER_BUILDKIT=0 docker compose build --no-cache web
+
+services:
+  db:
+    # Pineado al parche EXACTO del server de Railway (hoy 18.4) para que el local
+    # sea idéntico a prod, no solo el mismo major (pg_dump/pg_restore requieren
+    # versiones compatibles). Cuando Railway suba de parche/major: confirmar la
+    # versión de prod (`pg_dump`/`select version()`), actualizar este tag a la
+    # par, y recrear el volumen local si cambió el major.
+    image: postgres:18.4-alpine
+    container_name: tesis_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tesis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tesis}
+      POSTGRES_DB: ${POSTGRES_DB:-tesis}
+    volumes:
+      # PG 18+ (imagen oficial) guarda los datos en un subdir por major bajo
+      # /var/lib/postgresql; el mount va en ese root, NO en .../data (que en 16-
+      # era el PGDATA directo). Ver docker-library/postgres#37.
+      - tesis_pgdata:/var/lib/postgresql
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    # Target `dev`: incluye pytest/ruff/mypy para correr tests y lint en local
+    # (`docker compose exec web pytest ...`). Railway buildea el último stage del
+    # Dockerfile (`prod`, sin dev deps). Mismo runtime, distinta caja de herramientas.
+    build:
+      context: .
+      target: dev
+    container_name: tesis_web
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Persiste generaciones, features y evaluaciones en tu carpeta ./data (no solo dentro de la imagen).
+      - ./data:/app/data
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      PORT: "8000"
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://tesis:tesis@db:5432/tesis}
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request, sys; r = urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=5); sys.exit(0 if r.status == 200 else 1)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  tesis_pgdata:

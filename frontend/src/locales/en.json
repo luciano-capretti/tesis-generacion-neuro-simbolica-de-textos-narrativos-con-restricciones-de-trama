@@ -1,0 +1,1610 @@
+{
+  "cmdk": {
+    "placeholder": "Search a story, jump to a page, toggle theme…",
+    "empty": "No results.",
+    "nav": "Navigation",
+    "stories": "My stories",
+    "actions": "Actions",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme",
+    "go": {
+      "home": "Home",
+      "requerimiento": "Write a story · Requirements",
+      "evaluadores": "Evaluate a mode · Evaluators",
+      "evaluacion": "Evaluation",
+      "mygen": "My generations",
+      "docs": "Documentation",
+      "admin": "Admin"
+    }
+  },
+  "common": {
+    "navAria": "Main",
+    "loading": "Loading…",
+    "skipToContent": "Skip to content",
+    "navMenuToggle": "Open or close menu",
+    "navMenuClose": "Close menu",
+    "generationProgressLead": "This may take a few seconds while the model generates the text.",
+    "refineProgressLead": "Applying your request to the selected passage.",
+    "generationProgressAria": "Generation progress",
+    "generationStalled": "This is taking longer than usual.",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "errorGeneric": "Error",
+    "dataTable": {
+      "empty": "No data to display.",
+      "page": "Page {{current}} of {{total}}",
+      "prev": "Previous page",
+      "next": "Next page"
+    }
+  },
+  "footer": {
+    "name": "Storytelling workshop"
+  },
+  "bookToolbar": {
+    "page": "Page",
+    "ofTotal": "· of {{total}}",
+    "prevPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "book": {
+    "pageOf": "Page {{n}} of {{total}}",
+    "cover": {
+      "brand": "Storytelling · workshop",
+      "storyBy": "a story by {{author}}"
+    },
+    "backCover": {
+      "colophon": "Closing · colophon",
+      "rubric": "Rubric",
+      "reader": "Reader",
+      "judge": "Judge",
+      "stats": "{{pages}} pp · {{words}} words",
+      "notEvaluated": "This work has not been evaluated yet."
+    }
+  },
+  "export": {
+    "trigger": "Export",
+    "menuAria": "Export options",
+    "markdown": "Download Markdown",
+    "markdownHint": "Download the story in .md format.",
+    "pdf": "Download PDF",
+    "pdfHint": "Save the story in PDF format.",
+    "pdfError": "We couldn't generate the PDF. Please try again in a moment."
+  },
+  "routeError": {
+    "eyebrow": "Taller de cuentos",
+    "notFoundTitle": "This page doesn't exist",
+    "notFoundBody": "The address you tried doesn't hold any story. It may have been removed or the link changed.",
+    "staleTitle": "A new version is available",
+    "staleBody": "We shipped an update while you were browsing. Reload to pull the latest build.",
+    "genericTitle": "Something came apart",
+    "genericBody": "We couldn't finish loading this page. Head back home or try reloading.",
+    "goHome": "Back to home",
+    "reload": "Reload"
+  },
+  "nav": {
+    "home": "Home",
+    "requirements": "Requirements",
+    "evaluators": "Evaluators",
+    "evaluation": "Evaluation",
+    "docs": "Docs",
+    "login": "Sign in",
+    "register": "Register",
+    "logout": "Sign out",
+    "changePassword": "Change password",
+    "myStories": "Generations",
+    "admin": "Panel",
+    "userMenuAria": "Account menu"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginLead": "Sign in with your email and password.",
+    "registerTitle": "Create account",
+    "registerLead": "Register with email and password.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHelp": "At least 8 characters",
+    "passwordConfirm": "Confirm password",
+    "passwordConfirmHelp": "Must match the password above exactly.",
+    "passwordMismatch": "Passwords do not match.",
+    "errors": {
+      "emailRequired": "Email is required.",
+      "emailInvalid": "That email has an invalid format.",
+      "passwordTooShort": "Password must be at least 8 characters long.",
+      "currentPasswordRequired": "Enter your current password.",
+      "newPasswordSameAsCurrent": "The new password must be different from the current one."
+    },
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "displayNameOptional": "Display name (optional)",
+    "loginCta": "Sign in",
+    "registerCta": "Register",
+    "working": "Working…",
+    "switchToRegisterButton": "Create account",
+    "myGenerationsTitle": "My generations",
+    "registerSuccessHint": "Account created. Sign in with your email and password above to continue.",
+    "changePasswordTitle": "Change password",
+    "changePasswordLead": "Update your password. You'll need to sign in again with the new one.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "newPasswordHelp": "At least 8 characters, different from the current one.",
+    "newPasswordConfirm": "Confirm new password",
+    "changePasswordCta": "Update password",
+    "changePasswordSuccess": "Password updated. Sign in with your new password.",
+    "tabsAria": "Sign in or create account"
+  },
+  "welcome": {
+    "eyebrow": "Thesis · evaluation tool",
+    "title": "Welcome to the study",
+    "p1": "This application is part of a thesis research project on story generation and evaluation with language models.",
+    "p2": "If you were invited through the call for participants, you are joining as an evaluator using this platform for the study.",
+    "specimen": {
+      "mode": "Mode 03",
+      "aoi": "aoi-direct",
+      "tokens": "gpt-4 · 842 tk",
+      "avg": "Average · 5 criteria"
+    }
+  },
+  "brand": {
+    "taller": "Story",
+    "deCuentos": "workshop"
+  },
+  "theme": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "home": {
+    "eyebrow": "Issue 003 · new session",
+    "heroTitle": "Generate, read, and <1>score</1> stories <2>in one place</2>.",
+    "heroLead": "Build a story from scratch or load a preset experiment from the backend. Then <1>rate</1> each story against the rubric and compare them.",
+    "flowsAria": "Choose a flow",
+    "flows": {
+      "manualTitle": "Create your <1>own</1> story",
+      "manualDesc": "Free plot, characters, arc, and AOIs you define. Ideal for drafting quickly.",
+      "guidedTitle": "Run an <1>experiment</1>",
+      "guidedDesc": "Preset cases to compare modes, strategies, and models."
+    },
+    "ctaStart": "Start",
+    "specimenAria": "Sample output",
+    "preview": {
+      "badge": "Specimen · output",
+      "category": "Mode 03 · aoi-direct · interleaving A",
+      "storyId": "gpt-5.5 · 842 tk",
+      "avgLabel": "Score · simple average",
+      "title": "The lighthouse that <1>spoke</1> to the ocean",
+      "excerpt": "In a small village surrounded by mountains, an apprentice botanist named Teo discovered that the valley flowers reacted to music. At first he thought it was chance: the wind moved the petals, bees drew routes he mistook for answers.",
+      "criteria": {
+        "sensicality": "Sense",
+        "novelty": "Originality",
+        "pragmaticality": "Flow",
+        "desarrollo_personajes": "Characters",
+        "cierre_resolucion": "Ending"
+      },
+      "notes": {
+        "n1": {
+          "quote": "the valley's flowers responded to the music",
+          "body": "'Nature' AOI well dramatized here — it becomes the plot's engine."
+        }
+      }
+    },
+    "pipelineLabel": "How it works",
+    "pipeline": {
+      "step1Num": "Step 01",
+      "step1Strong": "Configure",
+      "step1Title": "Choose <1>mode</1>, model, and parameters",
+      "step1Body": "Creation mode, LLM model, interleaving strategy, and which AOIs to enable.",
+      "step2Num": "Step 02",
+      "step2Strong": "Generate",
+      "step2Title": "The backend <1>builds</1> the story",
+      "step2Body": "Plot, characters, genre, and arc are assembled and sent to the LLM with the schema.",
+      "step3Num": "Step 03",
+      "step3Strong": "Evaluate",
+      "step3Title": "Score <1>against</1> the rubric",
+      "step3Body": "0–10 per criterion. The final score is a simple average and is archived."
+    },
+    "bitacora": {
+      "folio": "Your workshop",
+      "logbook": "Logbook",
+      "title": "What you've written",
+      "kpiStories": "Stories",
+      "delta": "+{{n}} this week",
+      "kpiWords": "Words",
+      "kpiTopMode": "Most used mode",
+      "storiesFoot": "Last {{n}} runs",
+      "wordsPages": "≈ {{n}} pages",
+      "wordsNouvelle": "{{pct}}% of a novella",
+      "modeFoot": "{{runs}} runs · {{modes}} modes"
+    },
+    "library": {
+      "folio": "What you write stays",
+      "title": "Each story, an <1>edition</1> in your library.",
+      "lede": "Write, score and they pile up on their own: each run leaves a spine colored by mode and genre, numbered with your REQ-XXX series. Re-read, annotate and re-score anytime.",
+      "linkLibrary": "See my library",
+      "linkShelf": "Open the shelf",
+      "stack": [
+        "The lighthouse that spoke",
+        "The watchmaker's shadow",
+        "Letters for a village",
+        "Three winters"
+      ],
+      "shelf": [
+        "Lighthouse",
+        "Shadow",
+        "Three winters",
+        "Letters",
+        "The memory",
+        "The pact",
+        "Root and song"
+      ]
+    },
+    "flowChosen": "Chosen flow"
+  },
+  "formAside": {
+    "orderInProgress": "Order in progress",
+    "sections": "Sections",
+    "completion": "Completion",
+    "legend": {
+      "complete": "Complete",
+      "current": "Current",
+      "pending": "Pending"
+    }
+  },
+  "character": {
+    "placeholderName": "Character name…",
+    "placeholderRole": "character role",
+    "reorderTitle": "Reorder",
+    "protagonist": "Protagonist",
+    "markProtagonist": "Mark as protagonist",
+    "remove": "remove",
+    "traits": {
+      "valentia": "courage",
+      "carisma": "charisma",
+      "bondad": "kindness",
+      "astucia": "cunning",
+      "maldad": "shadow"
+    },
+    "statTitle": "dominant stat: {{n}}/5",
+    "traitBarLabel": "{{trait}} for {{who}}",
+    "genderLabel": "Character gender",
+    "gender": {
+      "m": "Masculine",
+      "f": "Feminine"
+    }
+  },
+  "eval": {
+    "titleFallback": "Generated story",
+    "runEyebrow": "Run",
+    "runFallback": "no run",
+    "emptyEyebrow": "Reading desk",
+    "emptyTitle": "The desk is <1>empty</1>",
+    "emptyBody": "Without a manuscript the rubric waits. Generate a story — from the <1>requirements</1> flow or from <1>evaluators</1> — and it will appear here ready to score by criterion.",
+    "emptySteps": {
+      "step1": "Define the <1>plot</1>, mode and characters.",
+      "step2": "The backend generates the story and returns here.",
+      "step3": "Score the <1>five criteria</1> and leave margin notes."
+    },
+    "linkRequirements": "Write a story",
+    "linkEvaluators": "Evaluate a mode",
+    "gridEyebrow": "Evaluated library",
+    "gridTitle": "Stories you've <1>already scored</1>",
+    "gridCount_one": "{{count}} cover",
+    "gridCount_other": "{{count}} covers",
+    "gridCta": "Want to keep evaluating? Generate a new one or open the evaluators flow.",
+    "hoverEvaluation": "Evaluation",
+    "hoverAvg": "Average",
+    "hoverNotes": "Notes",
+    "hoverMoreNotes": "more",
+    "hoverNoNotes": "No margin notes.",
+    "regenerate": "Regenerate",
+    "saveEval": "Save evaluation",
+    "saving": "Saving…",
+    "savedOk": "Evaluation saved.",
+    "saveError": "Could not save the evaluation.",
+    "metaTitle": "Run details",
+    "rubricTitle": "Evaluate the story",
+    "rubricCriteriaCount": "5 criteria · /10",
+    "scoreFinal": "Final score",
+    "notesTitle": "Reviewer highlights",
+    "notesPlaceholder": "Your note about this passage…",
+    "notesHint": "Select a passage to annotate",
+    "notesCount_one": "{{count}} mark",
+    "notesCount_other": "{{count}} marks",
+    "notesStackAria": "Reviewer highlights stack",
+    "notesRemove": "Remove mark",
+    "notesColorAria": "Post-it color",
+    "notesPin": "Keep expanded",
+    "notesUnpin": "Stack again",
+    "candidatesNote": "This response includes {{count}} candidates evaluated on the backend. Showing the main selected story.",
+    "meta": {
+      "runId": "run id",
+      "judgeModel": "judge model",
+      "modo": "mode",
+      "modelo": "model",
+      "aois": "aois",
+      "interleaving": "interleaving",
+      "arc": "arc",
+      "genre": "genre",
+      "fecha": "date"
+    },
+    "criteria": {
+      "sensicality": "Sense",
+      "novelty": "Originality",
+      "pragmaticality": "Flow",
+      "desarrollo_personajes": "Character development",
+      "cierre_resolucion": "Ending / resolution"
+    }
+  },
+  "unsavedChanges": {
+    "title": "Leave without saving",
+    "description": "You have unsaved changes. Leave anyway?",
+    "leave": "Leave",
+    "keepEditing": "Keep editing",
+    "titleNeverSaved": "Leave without saving?",
+    "bodyNeverSaved": "You have unsaved changes. If you leave now, they will be lost.",
+    "titleSinceSave": "Discard changes?",
+    "bodySinceSave": "You have unsaved changes since your last save. If you leave now, those edits will be lost.",
+    "titleLeave": "Unsaved changes",
+    "bodySaveOrDiscard": "You can save before leaving, or discard your changes and continue where you were going.",
+    "discard": "Discard and leave",
+    "discardOnly": "Discard",
+    "saveAndLeave": "Save",
+    "savingLeave": "Saving…",
+    "pendingCount_one": "{{count}} save queued:",
+    "pendingCount_other": "{{count}} saves queued:",
+    "pendingOffline": "you're offline; they'll be sent once connection is back.",
+    "pendingRetrying": "they're being retried in the background."
+  },
+  "myGen": {
+    "listEyebrow": "History",
+    "listRunColumn": "Run",
+    "listLead": "Open a run to read, edit, highlight or underline passages, and save a draft. From there you can open rubric evaluation or go back to requirements to regenerate.",
+    "emptyEyebrow": "Empty library",
+    "emptyList": "Your shelf is empty",
+    "emptyListBody": "Generate your first story and it will show up here as a spine on the shelf, ready to read, edit and evaluate.",
+    "emptyCtaRequerimiento": "Generate a story",
+    "emptyCtaEvaluadores": "Evaluate a mode",
+    "densityAria": "List density",
+    "densityComfy": "Comfy",
+    "densityCompact": "Compact",
+    "viewAria": "Library view",
+    "viewList": "List",
+    "viewShelf": "Shelf",
+    "paginationAria": "History pagination",
+    "paginationPrev": "Previous",
+    "paginationNext": "Next",
+    "paginationStatus": "Page {{page}} of {{total}} · {{items}} generations",
+    "filterSearchLabel": "Search your generations",
+    "filterSearchPlaceholder": "Search text…",
+    "filterModeLabel": "Filter by mode",
+    "filterModeAll": "All modes",
+    "filterRangeAria": "Filter by date",
+    "filterRangeAll": "All",
+    "filterRangeToday": "Today",
+    "filterRange7d": "7 days",
+    "filterRange30d": "30 days",
+    "filterMonthAria": "Filter by month",
+    "filterMonthPlaceholder": "Month",
+    "filterMonthClear": "Clear month filter",
+    "filterOrderAria": "List order",
+    "filterOrderDesc": "Newest",
+    "filterOrderAsc": "Oldest",
+    "emptyFilteredTitle": "No matches",
+    "emptyFilteredBody": "No generations match the current filters.",
+    "emptyFilteredCta": "Clear filters",
+    "backToList": "Back to history",
+    "bookTitleLabel": "Book title",
+    "bookTitlePlaceholder": "Optional — how you want to title this story",
+    "bookTitleInputAria": "Book title (does not change the run identifier)",
+    "runIdLabel": "Run",
+    "metaToggleAria": "View technical details (mode, model, date…)",
+    "metaPanelTitle": "Technical details for this generation",
+    "metaEmpty": "No further technical details to show.",
+    "detailErrorTitle": "Could not load this generation",
+    "detailErrorBody": "The link may be invalid or you may not have access.",
+    "saveDraft": "Save draft",
+    "savedOk": "Changes saved.",
+    "savedOkNotes": "General notes saved.",
+    "savedOkMarksWithNote": "Highlights with note saved.",
+    "savedOkMarksWithoutNote": "Highlights saved.",
+    "saveError": "Could not save. Try again.",
+    "savedOffline": "Saved locally. Will be sent to the server when connection is back.",
+    "noDocument": "This generation has no editable document (older record). You can still regenerate if the request is available.",
+    "markBubbleTitle": "Mark as underline",
+    "markHint": "Select a passage of the story: the right-hand panel lets you regenerate it with the model or save it as a mark. Press Escape to clear the selection.",
+    "viewEdit": "Edit",
+    "viewPreview": "Preview",
+    "viewBook": "Book",
+    "loadingBook": "loading book…",
+    "untitled": "Untitled",
+    "viewHistory": "History",
+    "storyViewToggleAria": "Edit or preview story mode",
+    "markNoteLabel": "Note for this mark",
+    "markNotePlaceholder": "Why you marked it, what to review…",
+    "refineWithLlm": "Regenerate",
+    "refineDialogTitle": "Improve passage with the model",
+    "refineInstructions": "Instructions for the model",
+    "refineInstructionsPh": "e.g. slower pacing, fewer adjectives, more natural dialogue…",
+    "refineWorking": "Generating…",
+    "refineBubbleBack": "Back",
+    "refineGenerate": "Generate proposal",
+    "refinePreviewTitle": "Proposed change",
+    "refinePreviewLead": "Same reading flow as the story: old span in red (not struck through), proposal in editable green; bottom-right to keep or discard.",
+    "refineFloatingReject": "Discard",
+    "refineFloatingAccept": "Accept change",
+    "refineRetry": "Retry",
+    "refineProposalTitle": "Model proposal",
+    "refineDelta": "{{count}} words Δ",
+    "refineSummaryOut": "out {{count}} words",
+    "refineSummaryIn": "in {{count}} words",
+    "refineSummaryRest": "the rest of the story is unchanged",
+    "refineRemovedLabel": "Removing",
+    "refineNewLabel": "New text",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "filterFavorites": "Favorites",
+    "filterFavoritesAria": "Filter by favorites",
+    "refineBackToPrompt": "Back to instructions",
+    "refineRangeError": "The selection no longer matches the story. Close this dialog and select the passage again.",
+    "dialogMarkNote": "Associated note (optional)",
+    "dialogMarkNotePh": "Reminder or comment about this passage…",
+    "dialogCancel": "Cancel",
+    "dialogSaveMark": "Add",
+    "evalBarAria": "Evaluation rubric",
+    "storyEditorAria": "Story text",
+    "previewMarks": "Preview with underlines",
+    "previewMarkNoteEyebrow": "Note",
+    "sidebarEyebrow": "Annotations",
+    "sidebarTitle": "Notes and marks",
+    "notesLabel": "General notes",
+    "notesPlaceholder": "Ideas, questions, reminders for evaluation…",
+    "marksList": "Marks in the text",
+    "marksEmpty": "No marks yet.",
+    "marksHint": "Select a passage to annotate",
+    "criteriaCount": "{{count}} criteria",
+    "panelTabsAria": "Annotation panel",
+    "tabRegenerar": "Regenerate",
+    "tabNotas": "Notes",
+    "tabSubrayados": "Marks",
+    "regenerarEmptyHint": "Select a passage of the story to regenerate it with the model.",
+    "refineFragmentLabel": "Chosen fragment",
+    "refineRemoveSelection": "Clear selection",
+    "refineSaveAsMark": "Save as mark",
+    "refineKbdHint": "⌘⏎ generate · Esc cancel",
+    "removeMark": "Remove"
+  },
+  "revisions": {
+    "timeline": {
+      "aria": "Document revision history",
+      "eyebrow": "History",
+      "empty": "No revisions saved yet. Every save adds a point on the line.",
+      "revLabel": "Rev {{n}}",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "author": {
+        "user": "You",
+        "llm": "LLM",
+        "system": "System"
+      },
+      "field": {
+        "body": "Body",
+        "aux": "Notes/marks",
+        "title": "Title"
+      }
+    },
+    "diff": {
+      "initialEyebrow": "Initial creation",
+      "metaChanges": "Changes outside the body",
+      "titleLabel": "Title",
+      "marksLabel": "Marks",
+      "bodyEyebrow": "Body changes",
+      "noBodyChange": "No changes in the story body.",
+      "emptyBody": "Empty body so far.",
+      "pickOne": "Pick a revision from the history to see the diff.",
+      "minimapAria": "Change map — click a band to jump to the passage"
+    }
+  },
+  "ev": {
+    "sessionEyebrow": "Evaluator view",
+    "headTitle": "Describe the <1>story</1>",
+    "headSub": "Only plot, optional characters, and genre. No technical options — you generate and read the story.",
+    "orderStamp": "Request",
+    "loading": "Loading…",
+    "configErrorTitle": "Could not reach the backend",
+    "generateError": "Could not generate the story",
+    "validation": {
+      "plotMin": "The plot description must be at least 5 characters.",
+      "genre": "Please enter a genre."
+    },
+    "steps": {
+      "modo": "Mode",
+      "plot": "Plot",
+      "characters": "Characters",
+      "genre": "Genre",
+      "aois": "AOIs"
+    },
+    "sections": {
+      "modo": {
+        "name": "Creation mode",
+        "hint": "Mode 3 · axes / Mode 4 · attributes"
+      },
+      "plot": {
+        "name": "Plot description",
+        "hint": "What happens and where"
+      },
+      "genre": {
+        "name": "Genre",
+        "hint": "Tone and register"
+      }
+    },
+    "fields": {
+      "mode": "Creation mode",
+      "plot": "Plot",
+      "plotChars": "{{count}} characters",
+      "plotPlaceholder": "In a few sentences, set the situation and the conflict…",
+      "genre": "Narrative genre",
+      "genrePlaceholder": "e.g. urban fantasy",
+      "preset": "Load preset",
+      "presetPlaceholder": "Pick a preset…",
+      "presetHint": "Replaces plot, characters and AOIs. You can edit everything afterwards.",
+      "presetPrev": "Previous",
+      "presetNext": "Next"
+    },
+    "footer": {
+      "generate": "Generate story",
+      "generating": "Generating…",
+      "backEdit": "Back to editing"
+    },
+    "receipt": {
+      "view": "View order",
+      "summary": "completion {{pct}}%"
+    },
+    "drawer": {
+      "title": "Order preview",
+      "live": "live",
+      "desc": "Summary of the order before generating: mode, genre, plot, cast and AOIs."
+    },
+    "preview": {
+      "mode": "mode",
+      "genre": "genre",
+      "arc": "arc",
+      "plot": "Plot",
+      "chars": "Cast",
+      "aois": "Active AOIs",
+      "noName": "Unnamed",
+      "protagonist": "protagonist",
+      "secondary": "supporting",
+      "emDash": "—"
+    }
+  },
+  "req": {
+    "steps": {
+      "config": "Configuration",
+      "plot": "Plot",
+      "characters": "Characters",
+      "forma": "Shape",
+      "aois": "AOIs"
+    },
+    "arcs": {
+      "viaje": "Hero's journey",
+      "viaje_del_heroe": "Hero's journey (exp. key)",
+      "maduracion": "Coming of age",
+      "busqueda": "Quest",
+      "tragedia": "Classical tragedy",
+      "espiral": "Downward spiral",
+      "redencion": "Redemption"
+    },
+    "sessionRestore": "Restore order",
+    "sessionGuided": "Experiment · guided session",
+    "sessionManual": "New order · manual session",
+    "headTitle": "Build your story <1>request</1>",
+    "headSub": "Set the parameters. The side panel shows a summary as you fill the form.",
+    "modeLabelFallback": "Mode {{id}}",
+    "modeNames": {
+      "0": "Mode 0 · Direct generation",
+      "1": "Mode 1 · Schema-assisted generation",
+      "2": "Mode 2 · Neuro-symbolic pipeline",
+      "3": "Mode 3 · Axis-based composition",
+      "4": "Mode 4 · Attribute-based composition"
+    },
+    "modeCard": {
+      "eyebrow": "Mode {{n}}"
+    },
+    "modeDesc": {
+      "0": "Direct LLM prompt: plot, genre, and narrative arc. Characters are optional (if you leave names empty, the model invents everything from the plot).",
+      "1": "Like mode 0, but the prompt includes a Plot Schema (JSON) built from AOIs and your chosen strategy—structure without hand-writing the schema. Characters optional.",
+      "2": "Two-call LLM pipeline: the model first plans a Plot Schema by integrating the Plot Spans of the AOIs you pick, then writes the story from that schema. Characters optional.",
+      "3": "You choose AOIs and interleaving; the Plot Schema is generated automatically and drives the story. Characters optional (if empty, the backend uses placeholders).",
+      "4": "Same AOI/interleaving as 3, but each character has 1–5 traits (courage, kindness, etc.) so names from the form map better to schema roles. Requires at least one named character."
+    },
+    "mode0Caption": "Only the plot you write below and the model you pick are sent. Genre, arc, characters, and AOIs are not used.",
+    "mode1Caption": "A Plot Schema is built with your strategy and selected AOIs (if none are selected, the backend proposes axes with an extra model call). Plot, genre, and arc feed the schema description and the prompt.",
+    "orderStamp": "Order",
+    "loading": "Loading backend options…",
+    "configErrorTitle": "Could not connect to the backend",
+    "configErrorLine": "Make sure FastAPI is running at {{host}} ({{cmd}} from the tesis project root).",
+    "experimentFallback": "Experiment",
+    "nextExperiment": "Next experiment",
+    "noExperiments": "No experiments configured in the backend.",
+    "validation": {
+      "plotMin": "The plot must be at least 5 characters.",
+      "aois34": "Choose at least one AOI for modes 3 and 4.",
+      "mode4Chars": "Mode 4 requires at least one named character.",
+      "genre": "Fill in the genre in the Shape section."
+    },
+    "generateError": "Error while generating",
+    "sections": {
+      "config": {
+        "name": "Configuration",
+        "hint": "mode · model · strategy",
+        "hintMode0": "mode · model",
+        "hintMode1": "mode · model · Plot Schema strategy"
+      },
+      "plot": {
+        "name": "Plot",
+        "hint": "premise · min. 5 chars",
+        "hintMode0": "put the full story brief here (min. 5 characters)",
+        "hintMode1": "story backbone; the schema adds structure via AOIs"
+      },
+      "characters": {
+        "name": "Characters",
+        "hintOptional": "Optional in modes 0–3: add name and role if you want a fixed cast; you can clear cards or keep them as a guide.",
+        "hintMode4": "Required: at least one name. Tune the 1–5 traits so the backend maps schema roles."
+      },
+      "forma": {
+        "name": "Shape",
+        "hint": "genre · arc · length"
+      },
+      "aois": {
+        "name": "AOIs",
+        "hint": "registry names",
+        "hintMode1": "Optional: if none are selected, the backend picks axes via a model call (from plot, genre, arc)."
+      }
+    },
+    "fields": {
+      "mode": "Creation mode",
+      "model": "LLM model",
+      "modelDefault": "(default)",
+      "judgeModel": "Judge model",
+      "judgeModelDefault": "(default)",
+      "genMethod": "Generation method",
+      "genMethodPlaceholder": "Choose one…",
+      "strategyBase": "Base strategy",
+      "temperature": "Temperature",
+      "temperatureMin": "deterministic",
+      "temperatureMax": "creative",
+      "plotLabel": "Plot description",
+      "plotChars": "{{count}} characters",
+      "plotPlaceholder": "Describe the plot…",
+      "genre": "Genre",
+      "genrePlaceholder": "Fantasy, mystery, sci-fi…",
+      "arc": "Narrative arc",
+      "aoisActive": "Active axes",
+      "aoisSelected": "{{count}} selected",
+      "storyTitle": "Story title",
+      "storyTitleHint": "optional · used in the saved run name",
+      "storyTitlePlaceholder": "e.g. The lighthouse and the tide",
+      "preset": "Load interleaving preset",
+      "presetPlaceholder": "Pick a preset…",
+      "presetHint": "Replaces plot and characters with the preset's. You can edit everything afterwards.",
+      "presetPrev": "Previous preset",
+      "presetNext": "Next preset"
+    },
+    "addCharacter": "Add another character",
+    "preview": {
+      "headLabel": "Request preview",
+      "live": "live",
+      "mode": "mode",
+      "model": "model",
+      "judgeModel": "judge",
+      "strategy": "strategy",
+      "allStrategies": "all (compared)",
+      "plot": "Plot",
+      "chars": "Cast",
+      "aois": "Active AOIs",
+      "noName": "Unnamed",
+      "protagonist": "protagonist",
+      "secondary": "supporting",
+      "confirmReview": "Confirm below to send for review.",
+      "generating": "Generating story…",
+      "defaultModel": "(default)",
+      "emDash": "—"
+    },
+    "footer": {
+      "backEdit": "Back to editing",
+      "confirmGenerate": "Confirm and generate"
+    },
+    "receipt": {
+      "view": "View order",
+      "summary": "completion {{pct}}%"
+    },
+    "drawer": {
+      "title": "Order preview",
+      "live": "live",
+      "desc": "Summary of the story request before generating: mode, model, plot, cast and AOIs."
+    }
+  },
+  "doc": {
+    "tocIndex": "On this page",
+    "breadcrumbTaller": "Workshop",
+    "breadcrumbDoc": "Documentation",
+    "headerTitle": "Documentation of the <1>workshop</1>.",
+    "headerLead": "This page gathers concepts you will see throughout the app: generation modes, evaluation criteria, axes of interest, and narrative arcs. Meant to be read once end-to-end, then consulted as needed.",
+    "search": {
+      "placeholder": "Search the docs…",
+      "kbd": "⌘K"
+    },
+    "scope": {
+      "heading": "In this document",
+      "sections": "sections",
+      "terms": "terms",
+      "modes": "modes",
+      "flows": "flows"
+    },
+    "toc": {
+      "glosario": "Glossary",
+      "modos": "Generation modes",
+      "rubrica": "Evaluation rubric",
+      "aois": "Axis of Interest",
+      "arcs": "Narrative arcs",
+      "experimentos": "Experiments"
+    },
+    "glossary": {
+      "eyebrow": "01 · Concepts",
+      "title": "Glossary",
+      "lede": "Minimum vocabulary for both flows. Terms match forms, evaluation, and backend responses.",
+      "items": [
+        {
+          "term": "Mode 1",
+          "strong": "Free text.",
+          "def": "Plot + characters as a direct LLM prompt, no schema. Maximum freedom, minimum structure."
+        },
+        {
+          "term": "Mode 2",
+          "strong": "Grammar or AOI direct.",
+          "def": "JSON schema describing AOIs and values. Structured response."
+        },
+        {
+          "term": "Mode 3",
+          "strong": "Interleaved spans.",
+          "def": "Fragments from several AOIs with a configurable combination strategy."
+        },
+        {
+          "term": "Mode 4",
+          "strong": "Characters with attributes.",
+          "def": "Each character has numeric traits 1–5 (courage, curiosity, etc.)."
+        },
+        {
+          "term": "AOI",
+          "strong": "Axis of Interest.",
+          "def": "Thematic axis (nature, bonds, loss…) on a 0–1 scale."
+        },
+        {
+          "term": "Arc",
+          "strong": "Narrative structure.",
+          "def": "Template: hero's journey, maturation, quest, revenge, tragedy, redemption."
+        },
+        {
+          "term": "Rubric",
+          "strong": "5 criteria, 1–10 scale.",
+          "def": "Sense, originality, flow, character development, ending. Averaged."
+        },
+        {
+          "term": "Experiment",
+          "strong": "Preset case.",
+          "def": "Plot + AOIs + arc + mode combination stored in the backend."
+        },
+        {
+          "term": "Run",
+          "strong": "One execution.",
+          "def": "LLM call + resulting story + evaluation. Comparable unit."
+        }
+      ]
+    },
+    "modes": {
+      "eyebrow": "02 · Flows",
+      "title": "Generation modes",
+      "lede": "The five modes represent increasing levels of symbolic structure passed to the LLM. From the direct prompt to the pipeline that plans the plot schema before writing.",
+      "items": [
+        {
+          "num": "Mode 0",
+          "title": "Direct generation.",
+          "body": [
+            "Direct prompt to the LLM with the plot, genre and narrative arc. Characters are optional: without names, the model invents everything from the plot. Serves as the baseline with no symbolic structure."
+          ],
+          "io": "Input: plot, genre, arc · Output: text/plain",
+          "meta": "When to use — Baseline, quick prototyping, style exploration."
+        },
+        {
+          "num": "Mode 1",
+          "title": "Assisted narrative schema.",
+          "body": [
+            "Like mode 0, but the prompt includes a Plot Schema (JSON) built automatically from the AOIs and strategy you pick: it guides the structure without writing the schema by hand."
+          ],
+          "io": "Input: plot, aois[], strategy · Output: text/plain",
+          "meta": "When to use — Guided structure in a single model call."
+        },
+        {
+          "num": "Mode 2",
+          "title": "Neuro-symbolic pipeline.",
+          "body": [
+            "Two model calls: first it plans a Plot Schema integrating the Plot Spans of the chosen AOIs, then writes the story from that schema."
+          ],
+          "io": "Input: plot, aois[], arc · Output: text/plain + metadata",
+          "meta": "When you want to separate plot planning from its writing."
+        },
+        {
+          "num": "Mode 3",
+          "title": "Axis composition.",
+          "body": [
+            "You pick the AOIs and the interleaving strategy (sequential, alternating, weighted); the Plot Schema is generated on its own and the story comes from it. Supports direct AOI generation or via grammar."
+          ],
+          "io": "Params: aois[], strategy, generation_method",
+          "meta": "Stories with tension across multiple axes."
+        },
+        {
+          "num": "Mode 4",
+          "title": "Attribute composition.",
+          "body": [
+            "Same as mode 3 for AOIs and interleaving, but each character carries 1–5 attributes (courage, kindness, cunning, malice, charisma) that guide name-to-role assignment in the schema and are dramatized in action and dialogue. Requires at least one named character."
+          ],
+          "io": "Extra input: characters[].traits{}",
+          "meta": "Focus on characters and internal consistency."
+        }
+      ],
+      "calloutLabel": "Note",
+      "calloutBody": "Modes are not exclusive: one experiment can compare the same plot in mode 0 vs mode 4 to measure structure impact on scores."
+    },
+    "rubric": {
+      "eyebrow": "03 · Evaluation",
+      "title": "Rubric criteria",
+      "lede": "Five criteria, integer 1–10 scale, averaged for the final score. The same rubric applies to human and automatic (judge) evaluation. The example shows what costs points in each criterion.",
+      "penaltyLabel": "Costs:",
+      "items": [
+        {
+          "num": "01",
+          "name": "Sense",
+          "desc": "Does the story stand on its own, without contradictions or logical leaps?",
+          "lowAnchor": "nonsense",
+          "highAnchor": "crystal-clear prose",
+          "penalty": "contradictions, logical leaps or characters that change name."
+        },
+        {
+          "num": "02",
+          "name": "Originality",
+          "desc": "Does it offer fresh images, ideas or twists, avoiding clichés?",
+          "lowAnchor": "cliché",
+          "highAnchor": "surprises",
+          "penalty": "predictable twists, worn images and telegraphed endings."
+        },
+        {
+          "num": "03",
+          "name": "Naturalness",
+          "desc": "Does it flow naturally? Do the parts fit one another and the plot?",
+          "lowAnchor": "robotic",
+          "highAnchor": "invisible transitions",
+          "penalty": "tone shifts, forced transitions and AI filler."
+        },
+        {
+          "num": "04",
+          "name": "Character development",
+          "desc": "Do characters have depth, clear motivations and an arc of their own?",
+          "lowAnchor": "flat",
+          "highAnchor": "complete arc",
+          "penalty": "extras with no motivation that only push the plot."
+        },
+        {
+          "num": "05",
+          "name": "Closure / resolution",
+          "desc": "Does the ending close the tensions it opened and feel satisfying?",
+          "lowAnchor": "cuts off",
+          "highAnchor": "closes elegantly",
+          "penalty": "dangling endings, abrupt cuts or \"it was all a dream\"."
+        }
+      ]
+    },
+    "aoiGroups": {
+      "eyebrow": "04 · Taxonomy",
+      "title": "Axis of Interest",
+      "lede": "Current AOI inventory by family. They can be combined freely; each run declares which subset to use.",
+      "groups": [
+        {
+          "title": "Family · bonds",
+          "chips": [
+            [
+              "v01",
+              "Friendship"
+            ],
+            [
+              "v02",
+              "Family"
+            ],
+            [
+              "v03",
+              "Couple"
+            ],
+            [
+              "v04",
+              "Mentor–student"
+            ],
+            [
+              "v05",
+              "Rivalry"
+            ]
+          ]
+        },
+        {
+          "title": "Family · world",
+          "chips": [
+            [
+              "m01",
+              "Nature"
+            ],
+            [
+              "m02",
+              "Village"
+            ],
+            [
+              "m03",
+              "City"
+            ],
+            [
+              "m04",
+              "Journey"
+            ],
+            [
+              "m05",
+              "Border"
+            ]
+          ]
+        },
+        {
+          "title": "Family · inner conflict",
+          "chips": [
+            [
+              "i01",
+              "Grief"
+            ],
+            [
+              "i02",
+              "Guilt"
+            ],
+            [
+              "i03",
+              "Curiosity"
+            ],
+            [
+              "i04",
+              "Fear"
+            ],
+            [
+              "i05",
+              "Calling"
+            ]
+          ]
+        },
+        {
+          "title": "Family · society",
+          "chips": [
+            [
+              "s01",
+              "Justice"
+            ],
+            [
+              "s02",
+              "Power"
+            ],
+            [
+              "s03",
+              "Tradition"
+            ],
+            [
+              "s04",
+              "Change"
+            ],
+            [
+              "s05",
+              "Work"
+            ]
+          ]
+        }
+      ]
+    },
+    "arcs": {
+      "eyebrow": "05 · Structure",
+      "title": "Narrative arcs",
+      "lede": "Available progression templates. The chosen arc shapes tension distribution across the tale — the curve shows that shape.",
+      "axisStart": "start",
+      "axisEnd": "end",
+      "items": [
+        {
+          "term": "Hero's journey",
+          "def": "Call · trial · return. Classic three-act structure; tension peaks in the second."
+        },
+        {
+          "term": "Maturation",
+          "def": "From naïveté to awareness. Cumulative progression without a single climax."
+        },
+        {
+          "term": "Quest",
+          "def": "Concrete goal · obstacles · resolution. Linear arc focused on the desired object."
+        },
+        {
+          "term": "Revenge",
+          "def": "Wrong · planning · execution. Often ends ambiguously about the cost."
+        },
+        {
+          "term": "Tragedy",
+          "def": "Rise · fall. The protagonist loses through an internal flaw, not an antagonist."
+        },
+        {
+          "term": "Redemption",
+          "def": "Fall · recognition · repair. Natural counterweight to tragedy."
+        }
+      ]
+    },
+    "experiments": {
+      "eyebrow": "06 · Guided flow",
+      "title": "Preset experiments",
+      "lede": "An experiment is a configuration stored in the backend that preloads form fields. Designed to systematically compare the same plot across modes, or different AOI distributions under the same mode.",
+      "calloutLabel": "Tip",
+      "calloutBody": "From the landing page, <1>Guided flow</1> loads an experiment then opens the form with fields prefilled — you can edit them before running."
+    }
+  },
+  "admin": {
+    "eyebrow": "Control panel · observability",
+    "titlePart1": "Workshop",
+    "titlePart2": "administered",
+    "lead": "Live product metrics: users, generated stories, human and judge evaluations, and async pipeline health.",
+    "refresh": "Refresh",
+    "live": "Live",
+    "toolbar": {
+      "clearSearch": "Clear search"
+    },
+    "backToList": "Back to table",
+    "userDetailEyebrow": "profile",
+    "userDetailJoined": "joined",
+    "userDetailContribEyebrow": "Contributions · 12 months",
+    "userDetailContribTitle": "Activity map",
+    "userDetailShelfEyebrow": "Library",
+    "userDetailShelfTitle": "Shelf",
+    "userDetailShelfCount": "{{n}} books",
+    "userDetailNoBooks": "This user hasn't generated any stories yet.",
+    "nav": {
+      "pairs": "Evaluated pairs",
+      "balance": "Balancing"
+    },
+    "loadError": "Error loading the panel",
+    "activityLoadError": "Error loading activity",
+    "usersLoadError": "Error loading users",
+    "roleChangeError": "Error changing role",
+    "selfRevokeError": "You can't revoke your own role",
+    "roleGranted": "{{email}} was granted admin",
+    "roleRevoked": "{{email}} is no longer admin",
+    "range": {
+      "1d": "1d",
+      "2d": "2d",
+      "4d": "4d",
+      "7d": "7d",
+      "30d": "30d",
+      "90d": "90d",
+      "days1": "1 day",
+      "days2": "2 days",
+      "days4": "4 days",
+      "days7": "7 days",
+      "days30": "30 days",
+      "days90": "90 days"
+    },
+    "stats": {
+      "users": "Users",
+      "generations": "Generations",
+      "evaluations": "Evaluations",
+      "activeJobs": "Active jobs",
+      "usersHint": "active 30d: {{active}}",
+      "generationsHint": "last 7d: {{last7d}}",
+      "evaluationsHint": "human {{human}} · judge {{judge}}",
+      "jobsHint": "queue: {{queued}} · run: {{running}}"
+    },
+    "series": {
+      "eyebrow": "Daily series",
+      "titlePart1": "Generations",
+      "titlePart2": "and",
+      "titlePart3": "evaluations",
+      "rangeLabel": "last {{days}} days · {{label}}",
+      "generations": "Generations",
+      "evaluations": "Evaluations"
+    },
+    "breakdown": {
+      "eyebrow": "Breakdown",
+      "bySource": "By source",
+      "byModel": "By model",
+      "empty": "No data yet",
+      "count": "Stories"
+    },
+    "jobs": {
+      "eyebrow": "Async pipeline",
+      "title": "Job health",
+      "completed24h": "Completed 24h",
+      "queued": "Queued",
+      "running": "Running",
+      "failed24h": "Failed 24h"
+    },
+    "tabs": {
+      "activity": "Recent activity",
+      "users": "Users",
+      "endpoints": "Errors",
+      "stories": "Stories",
+      "summary": "Summary",
+      "experiment": "Experiment",
+      "collection": "Collection",
+      "system": "System",
+      "pairs": "Pairs",
+      "balance": "Balancing",
+      "loading": "loading…",
+      "live": "live"
+    },
+    "experiment": {
+      "empty": "No evaluated pairs yet.",
+      "modeLabel": "Mode {{mode}}",
+      "sampleN": "n={{n}}",
+      "ties": "Ties",
+      "winRate": {
+        "eyebrow": "Results · head-to-head",
+        "title": "Win-rate by pair type"
+      },
+      "dimensions": {
+        "eyebrow": "Averages · rubric",
+        "title": "Dimensions by group",
+        "groupBy": "Group by"
+      },
+      "by": {
+        "mode": "Mode",
+        "method": "Method",
+        "strategy": "Strategy",
+        "model": "Model"
+      }
+    },
+    "collection": {
+      "empty": "No collection data yet.",
+      "funnel": {
+        "eyebrow": "Funnel · pairs",
+        "title": "Created vs evaluated",
+        "byPairType": "By pair type",
+        "created": "Created",
+        "evaluated": "Evaluated",
+        "pending": "Pending",
+        "conversion": "Conversion",
+        "createdHint": "pairs from the public flow",
+        "evaluatedHint": "answered by evaluators",
+        "pendingHint": "awaiting evaluator",
+        "conversionHint": "evaluated / created"
+      },
+      "evaluators": {
+        "eyebrow": "Evaluators",
+        "timesTitle": "Time spent per segment",
+        "unique": "Unique",
+        "repeat": "Repeat",
+        "total": "Evaluations",
+        "anonymous": "No fingerprint",
+        "perEvaluatorHint": "by browser fingerprint (approx.)",
+        "configSegment": "Plot + characters",
+        "readevalSegment": "Read + rate",
+        "suspicious": "{{n}} evaluation(s) under {{secs}}s",
+        "noTiming": "No timing telemetry yet."
+      },
+      "surveys": {
+        "eyebrow": "Survey",
+        "title": "Comments",
+        "count": "{{n}} responses",
+        "liked": "Liked",
+        "disliked": "Disliked",
+        "comments": "Comments",
+        "empty": "No comments yet.",
+        "noComments": "No comments"
+      },
+      "buckets": {
+        "lt30": "< 30 s",
+        "b30_60": "30–60 s",
+        "b1_2m": "1–2 min",
+        "b2_5m": "2–5 min",
+        "gt5m": "> 5 min"
+      }
+    },
+    "system": {
+      "tokens": {
+        "eyebrow": "Tokens · usage",
+        "title": "Token usage (30 days)",
+        "total": "Total",
+        "prompt": "Prompt",
+        "completion": "Completion",
+        "model": "Model",
+        "generations": "Generations",
+        "empty": "No tokens recorded yet."
+      },
+      "failures": {
+        "eyebrow": "Failures · finish_reason",
+        "title": "Cutoffs and refusals",
+        "summary": "{{rate}}% failures ({{failed}}/{{total}}) · {{unknown}} without finish_reason",
+        "model": "Model",
+        "total": "Total",
+        "failed": "Failed",
+        "unknown": "Unknown",
+        "rate": "Rate",
+        "empty": "No generations yet."
+      },
+      "latency": {
+        "eyebrow": "Latency · generation",
+        "title": "Latency by model",
+        "note": "Model latency writing the story (excludes evaluator time).",
+        "model": "Model",
+        "empty": "No latency data yet."
+      }
+    },
+    "storiesLoadError": "Could not load stories",
+    "stories": {
+      "eyebrow": "Generated stories",
+      "totalLabel": "{{n}} total",
+      "empty": "No stories generated yet",
+      "headStory": "Story",
+      "headUser": "User",
+      "publicUser": "(public)",
+      "headMode": "Mode",
+      "headGenModel": "Creator model",
+      "headJudgeModel": "Judge model",
+      "headJudgeScores": "Judge scores",
+      "headHumanScores": "Human scores",
+      "judgeAvg": "avg",
+      "humanAvg": "avg",
+      "noJudge": "no evaluation",
+      "noHuman": "no rubric",
+      "filterGen": "Creator model",
+      "filterJudge": "Judge model",
+      "filterMode": "Mode",
+      "searchPlaceholder": "Search story…"
+    },
+    "filters": {
+      "activityPlaceholder": "Search by email or path…",
+      "activityAria": "Search activity",
+      "usersPlaceholder": "Search by email or name…",
+      "usersAria": "Search users",
+      "all": "All",
+      "status": "Status",
+      "admins": "Admins",
+      "usersOnly": "Users",
+      "clear": "Clear"
+    },
+    "activity": {
+      "eyebrow": "Last 24 hours",
+      "title": "API activity",
+      "headTimestamp": "Timestamp",
+      "openGeneration": "Open generation",
+      "headUser": "User",
+      "headMethod": "Method",
+      "headPath": "Path",
+      "headStatus": "Status",
+      "headDuration": "Duration",
+      "empty": "No results for the selected filters"
+    },
+    "users": {
+      "headEmail": "Email",
+      "headName": "Name",
+      "headGens": "Stories",
+      "headEvals": "Evals",
+      "headJoined": "Joined",
+      "headRole": "Role",
+      "headActions": "Actions",
+      "roleAdmin": "admin",
+      "roleUser": "user",
+      "authorize": "Authorize",
+      "revoke": "Revoke",
+      "cannotRevokeSelf": "You can't revoke your own role",
+      "viewActivity": "Activity",
+      "viewActivityTitle": "View this user's activity",
+      "openDrilldown": "View details for {{email}}",
+      "empty": "No results for the selected filters"
+    },
+    "pagination": {
+      "empty": "0 results",
+      "range": "{{from}}–{{to}} of {{total}}",
+      "prev": "Previous page",
+      "next": "Next page"
+    },
+    "topEndpoints": {
+      "eyebrow": "Last 24 hours",
+      "title": "Top endpoints",
+      "empty": "No requests in the last 24 hours",
+      "headPath": "Path",
+      "headCount": "Count",
+      "headAvg": "Avg",
+      "headErrors": "Errors"
+    },
+    "pairs": {
+      "title": "Public evaluation pairs",
+      "eyebrow": "Public evaluation",
+      "panelTitle": "Generated pairs",
+      "backToAdmin": "← Admin",
+      "loading": "Loading…",
+      "count": "{{n}} pairs generated from the public flow",
+      "loadError": "Could not load pairs",
+      "empty": "No pairs yet.",
+      "colPairType": "Type",
+      "colPreset": "Preset",
+      "colAMode": "A (mode)",
+      "colBMode": "B (mode)",
+      "colJudgeA": "LaaJ A",
+      "colJudgeB": "LaaJ B",
+      "colHumanA": "Human A",
+      "colHumanB": "Human B",
+      "colCreatedAt": "Generated",
+      "colDetail": "Detail",
+      "colView": "View"
+    },
+    "balance": {
+      "title": "Evaluator balancing",
+      "eyebrow": "Evaluator · Balancing",
+      "titlePart1": "Tune the",
+      "titlePart2": "split",
+      "mustSum": "must add up to 100%",
+      "backToAdmin": "← Admin",
+      "lead": "Tune which presets, pair types and model the public evaluator leans toward. By default it spreads evenly on its own; customize a dimension to bias it toward the distribution you want (must add up to 100%).",
+      "loading": "Loading…",
+      "loadError": "Could not load the balancing config",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Balancing config updated",
+      "saveError": "Could not save the config",
+      "customize": "Customize",
+      "autoTag": "Automatic · even split",
+      "summary": "{{n}} of {{total}} dimensions customized",
+      "tabCustom": "Customized",
+      "tabInvalid": "Check: doesn't add up to 100%",
+      "sum": "Σ {{n}}%",
+      "normalize": "Normalize to 100%",
+      "normalizeHint": "Rescales the current values keeping their proportions so they add up to 100%.",
+      "equalize": "Make equal",
+      "actual": "actual {{n}}%",
+      "targetFor": "Target for {{option}}",
+      "invalidSums": "Each customized dimension must add up to 100%.",
+      "tab": {
+        "presets": "Presets",
+        "pairTypes": "Pair type",
+        "models": "Model"
+      },
+      "dim": {
+        "presets": "Presets (plot)",
+        "pairTypes": "Pair type",
+        "models": "Generator model"
+      },
+      "desc": {
+        "presets": "How much weight each catalog preset gets.",
+        "pairTypes": "Split across 0v3 / 0v4 / 3v4.",
+        "models": "Split across the pool models (OpenAI / Gemini)."
+      }
+    },
+    "drilldown": {
+      "generations": "Stories",
+      "humanEvals": "Human evals",
+      "judgeEvals": "Judge evals",
+      "lastEvaluations": "Last human evaluations",
+      "recent": "Recent",
+      "noEvaluations": "No evaluations yet",
+      "lastActivity": "Recent activity",
+      "apiRecent": "API · last 20",
+      "noActivity": "No activity recorded"
+    },
+    "heatmap": {
+      "title": "Contributions · last 12 months",
+      "totals": "{{total}} stories · peak {{peak}}",
+      "less": "Less",
+      "more": "More",
+      "story": "story",
+      "stories": "stories",
+      "empty": "No generation activity yet."
+    }
+  },
+  "adminStoryDetail": {
+    "back": "Back to admin",
+    "mode": "Mode",
+    "creator": "Creator",
+    "judge": "Judge",
+    "judgeSection": "Judge evaluation",
+    "judgeAvg": "Judge average",
+    "judgeSummary": "Judge summary",
+    "humanSection": "Human evaluations",
+    "storySection": "Generated story",
+    "whyScore": "Why this score",
+    "missingForTen": "What's missing to reach 10",
+    "noRationale": "The judge did not provide rationale for this dimension.",
+    "noJudge": "No judge evaluation yet.",
+    "noHuman": "No human evaluations yet.",
+    "publicEvalTitle": "Public evaluator · pair {{pairType}} · story {{side}}",
+    "noScores": "No saved scores",
+    "emptyStory": "(no text)",
+    "loadError": "Could not load story detail",
+    "comparisonSection": "Strategy comparison",
+    "comparisonHint": "The backend generated one story per interleaving strategy and the judge picked the winner. Switch tabs to see the story and the judge rationale for each.",
+    "winnerBadge": "Winner",
+    "candidateStrategy": "Strategy",
+    "candidateNoStory": "(this candidate did not return text)"
+  },
+  "adminPairDetail": {
+    "loading": "Loading…",
+    "loadError": "Error loading pair",
+    "back": "Back",
+    "backToList": "List",
+    "headerTitle": "Pair {{pairType}}",
+    "modesHint": "A: mode {{aMode}} · B: mode {{bMode}}",
+    "storyHeader": "Story {{side}} · mode {{mode}} · {{model}}",
+    "temperature": "Temperature",
+    "interleaving": "Interleaving",
+    "judgeLabel": "LaaJ",
+    "humanLabel": "Human",
+    "noText": "(no text)",
+    "surveyHeading": "Reviewer survey",
+    "survey": {
+      "liked": "Liked",
+      "disliked": "Disliked",
+      "comments": "Comments"
+    },
+    "generated": "generated",
+    "userInput": {
+      "heading": "User input",
+      "title": "Plot & cast",
+      "plot": "Plot",
+      "characters": "Characters",
+      "noPlot": "(no plot)",
+      "noCharacters": "(no characters)"
+    }
+  },
+  "evaluator": {
+    "brand": {
+      "taller": "Story",
+      "deCuentos": "workshop"
+    },
+    "steps": {
+      "consigna": "Prompt",
+      "generando": "Generating",
+      "leer": "Read + rate",
+      "encuesta": "Survey",
+      "gracias": "Thanks",
+      "despedida": "Goodbye"
+    },
+    "topbar": {
+      "skip": "Skip"
+    },
+    "landing": {
+      "eyebrow": "Welcome · invited reviewer",
+      "eyebrowRight": "Before generating",
+      "title": "Your reading sets the course.",
+      "lead1": "As a reviewer, you'll generate pairs of short stories from the workshop and rate them on five criteria. Your perspective helps us calibrate the tool and will be key to the analyses that follow.",
+      "lead2": "The stories arrive without labels — you won't know under which setup each was written. Your evaluation stays anonymous.",
+      "h1": "Your prompt",
+      "sublead": "Review the plot and characters before generating. You can adjust anything you see if you want to steer the generation.",
+      "loadingPresets": "Loading prompts…",
+      "presetLabel": "Prompt",
+      "presetPrev": "Previous prompt",
+      "presetNext": "Next prompt",
+      "presetCount": "{{i}} of {{n}}",
+      "tramaLabel": "Plot",
+      "tramaPlaceholder": "Edit the plot if you want.",
+      "charactersLabel": "Characters",
+      "characterDescPlaceholder": "Describe this character in one sentence (optional).",
+      "cta": "Generate both stories",
+      "ctaNote": "Generation takes about a minute",
+      "steps": {
+        "1": "Review the prompt",
+        "2": "Read both stories",
+        "3": "Rate 5 criteria"
+      }
+    },
+    "generating": {
+      "eyebrow": "The workshop at work",
+      "title": "Writing your pair of stories…",
+      "sub": "Same prompt, two different pens. Don't close the tab.",
+      "bookA": "Story A",
+      "bookB": "Story B",
+      "fases": {
+        "consigna": "Assembling the prompt",
+        "cuentoA": "Writing story A",
+        "cuentoB": "Writing story B",
+        "lectura": "Preparing the reading"
+      },
+      "percent": "{{n}} %"
+    },
+    "context": {
+      "eyebrow": "The prompt you picked",
+      "tramaUsed": "Plot",
+      "characters": "Characters"
+    },
+    "story": {
+      "titleA": "Story A",
+      "titleB": "Story B",
+      "readMark": "I read it",
+      "readDone": "Read",
+      "eyebrow": "Your pair · ready",
+      "sectionTitle": "Read both stories",
+      "sectionSub": "Take your time. The rubric is waiting below.",
+      "tabsLabel": "Choose story",
+      "shortA": "A",
+      "shortB": "B"
+    },
+    "refcon": {
+      "summary": "Recall the prompt"
+    },
+    "rubric": {
+      "title": "Your evaluation",
+      "subtitle": "Rate each story on the five criteria.",
+      "criterion": "Criterion",
+      "labels": {
+        "sensicality": "Sense",
+        "novelty": "Originality",
+        "pragmaticality": "Flow",
+        "desarrollo_personajes": "Character development",
+        "cierre_resolucion": "Closure / Resolution"
+      },
+      "hints": {
+        "sensicality": "Does the story make sense on its own, without contradictions or logical gaps?",
+        "novelty": "Does it offer fresh images, ideas or twists, avoiding clichés?",
+        "pragmaticality": "Does it flow naturally? Do the parts fit together and with the plot?",
+        "desarrollo_personajes": "Do the characters have depth, clear motivations and their own arc?",
+        "cierre_resolucion": "Does the ending resolve the tensions raised and feel satisfying?"
+      },
+      "missing": "{{n}} of 10 ratings missing",
+      "ready": "Ready to submit",
+      "submit": "Submit evaluation",
+      "submitting": "Submitting…",
+      "confirmTitle": "Submit evaluation?",
+      "confirmLead": "Once submitted, you can't change your scores. Data stays linked anonymously to this browser.",
+      "confirmBack": "Go back",
+      "confirmSend": "Yes, submit",
+      "unrated": "Unrated",
+      "scored": "Rated"
+    },
+    "sendbar": {
+      "sub": "Rate each story on the five criteria",
+      "readySub": "All ten folios are scored"
+    },
+    "toast": {
+      "thanks": "Thanks for your evaluation!",
+      "alreadyEvaluated": "This pair was already evaluated. Generate a new one.",
+      "errGen": "Couldn't generate the pair. Please try again.",
+      "errSubmit": "Couldn't submit the evaluation.",
+      "errPresets": "Couldn't load the prompts.",
+      "surveyError": "Couldn't save the survey, but your evaluation was recorded."
+    },
+    "help": {
+      "fab": "See how it works"
+    },
+    "thanks": {
+      "eyebrow": "Evaluation received",
+      "issueMark": "Folio Nº {{n}}",
+      "seal": "Note filed",
+      "title": "Thank you for reading.",
+      "titleDone": "Folio complete. Thank you.",
+      "lead1": "Your evaluation is now saved in the workshop. It helps us calibrate the tool and feed the analyses that follow.",
+      "lead2": "What you sent is anonymous and cannot be edited.",
+      "goalLabel": "Your session · goal of {{n}} folios",
+      "progressEncourage": "If you can do one more round, it would help a lot. {{remaining}} to go to reach the goal.",
+      "progressLastOne": "Just one more to reach the goal. It means a lot.",
+      "progressDone": "You reached the goal. If you want to keep reading, double thanks.",
+      "ctaAgain": "Evaluate another pair",
+      "ctaAgainAfterGoal": "Evaluate one more",
+      "ctaFinish": "Wrap up for now",
+      "farewellEyebrow": "Up to here",
+      "farewellTitle": "Thanks for your time.",
+      "farewellLead": "You can close the tab safely: everything you sent is archived. If you feel like one more round, we're here.",
+      "farewellAgain": "Back to the workshop"
+    },
+    "survey": {
+      "eyebrow": "Last step",
+      "title": "One last thing before you finish",
+      "lead": "Three quick questions about your experience. They help us improve the tool.",
+      "progress": "{{n}} of {{total}} answered",
+      "placeholder": "Write whatever comes to mind…",
+      "liked": "What did you like?",
+      "disliked": "What didn't you like?",
+      "comments": "Comments",
+      "cta": "Send and finish",
+      "skipFull": "Skip the survey"
+    }
+  }
+}
