@@ -1,6 +1,6 @@
 # Generación neuro-simbólica de textos narrativos con restricciones de trama
 
-Repositorio de la tesis de María Sofía Camacho, Luciano Capretti y Juan Pablo Conde, bajo la tutoría de Santiago Góngora y Luis Chiruzzo — Facultad de Ingeniería, Universidad de la República (UdelaR), 2026. El artefacto de software es **Taller de cuentos**: una aplicación para generar y evaluar relatos con modelos de lenguaje — **API en FastAPI** y **interfaz en React** (TypeScript, Vite). El backend expone rutas bajo `/api/*` y, en despliegue o con Docker, sirve también el build estático del frontend desde `frontend/dist`.
+El artefacto de software es **Taller de cuentos**: una aplicación para generar y evaluar relatos con modelos de lenguaje — **API en FastAPI** y **interfaz en React** (TypeScript, Vite). El backend expone rutas bajo `/api/*` y, en despliegue o con Docker, sirve también el build estático del frontend desde `frontend/dist`.
 
 ## Qué hace
 
